@@ -11,8 +11,9 @@
 .valley {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   color: #12162d;
-  background: #ffaa80;
+  background: linear-gradient(#ffaa80 92%, var(--paper));
   min-height: clamp(465px, 35vw, 675px);
 }
 .landscape {
@@ -20,17 +21,39 @@
   inset: auto 0 0;
   z-index: -1;
   width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: cover;
+  aspect-ratio: 3;
   mask-image: linear-gradient(transparent, black 16%);
   pointer-events: none;
+}
+.wind-farm,
+.road-panorama > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wind-farm .east-ridge {
+  display: none;
+}
+@media (max-width: 364px) {
+  .east-ridge > g:first-child {
+    display: none;
+  }
+}
+.rotor {
+  animation: turn-turbine linear infinite;
+}
+@keyframes turn-turbine {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .valley::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: auto 0 -1px;
+  inset: auto 0 0;
   height: 3%;
   background: linear-gradient(transparent, var(--paper) 93%);
 }
@@ -150,7 +173,7 @@
   .valley h1 {
     font-size: 9.6vw;
   }
-  .village span {
+  .village > span {
     display: none;
   }
   .shelves {
@@ -190,11 +213,6 @@
   .valley .github-link {
     margin: 0;
   }
-  .landscape {
-    width: 100%;
-    height: auto;
-    mask-image: linear-gradient(transparent, black 16%);
-  }
 }
 @media (max-width: 620px) {
   .valley {
@@ -218,10 +236,16 @@
   }
   .landscape {
     height: 64%;
-    min-height: 0;
-    object-fit: cover;
-    object-position: 96.5% bottom;
+    inset: auto auto 0 96.5%;
+    width: auto;
+    transform: translateX(-96.5%);
     mask-image: linear-gradient(transparent, black 24%);
+  }
+  .wind-farm .west-ridge {
+    display: none;
+  }
+  .wind-farm .east-ridge {
+    display: block;
   }
   .shelves {
     padding-top: 20px;
@@ -301,7 +325,8 @@
   height: 118px;
   background: url("/2027/meadow.svg") center bottom / 1152px 144px repeat-x;
 }
-.meadow i {
+.meadow i,
+.road-lights i {
   position: absolute;
   background: #ffdf88;
   box-shadow: 0 0 7px 2px #ffa54270;
@@ -363,7 +388,7 @@
     opacity: 0;
   }
 }
-.village:hover .blackbird,
+.motion-toggle:is(:hover, :focus-visible) .blackbird,
 .home-bird:is(:focus-visible, :hover) .blackbird {
   animation: hop 0.48s steps(7) both;
 }
@@ -452,7 +477,8 @@
     background-size: 768px 96px;
     background-position: 72% bottom;
   }
-  .meadow i {
+  .meadow i,
+  .road-lights i {
     width: 2px;
     height: 2px;
   }
@@ -461,7 +487,182 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .meadow i {
+  .meadow i,
+  .road-lights i {
     opacity: 0.55;
+  }
+}
+
+.motion-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+.motion-toggle span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 4px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.motion-toggle:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.belmonte:has(.motion-toggle[aria-pressed="true"]) * {
+  animation-play-state: paused !important;
+}
+@media (max-width: 700px) {
+  .belmonte .biography {
+    grid-template-columns: clamp(90px, 24vw, 106px) minmax(0, 1fr);
+  }
+}
+.road {
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.road-panorama {
+  position: relative;
+  min-width: 690px;
+  aspect-ratio: 3;
+  left: 55%;
+  transform: translateX(-55%);
+  color: #100f28;
+}
+.road-panorama img,
+.landscape img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.road-lights i:nth-child(1) {
+  left: 18%;
+  bottom: 32%;
+}
+.road-lights i:nth-child(2) {
+  left: 31%;
+  bottom: 20%;
+  animation-delay: -2.3s;
+}
+.road-lights i:nth-child(3) {
+  left: 40%;
+  bottom: 28%;
+  animation-delay: -4s;
+}
+.road-lights i:nth-child(4) {
+  left: 60%;
+  bottom: 25%;
+  animation-delay: -1.6s;
+}
+.road-lights i:nth-child(5) {
+  left: 80%;
+  bottom: 30%;
+  animation-delay: -3.2s;
+}
+.road .flying {
+  opacity: 0;
+}
+.road .perched path:last-child {
+  fill: #ffb254;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .road.arriving .arrival {
+    animation: fly-home 4.2s linear both;
+  }
+  .road.arriving .perched {
+    animation: land 4.2s step-end both;
+  }
+  .road.arriving .flying {
+    animation: glide 4.2s step-end both;
+  }
+  .road.arriving .wing-up {
+    animation: upstroke 0.23s step-end 18;
+  }
+  .road.arriving .wing-down {
+    animation: downstroke 0.23s step-end 18;
+  }
+}
+@keyframes glide {
+  0% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes land {
+  0% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes upstroke {
+  0% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes downstroke {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fly-home {
+  0% {
+    transform: translate(-1070px, -260px) scale(0.48);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(-902px, -279px) scale(0.54);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(-685px, -224px) scale(0.62);
+  }
+  44% {
+    transform: translate(-487px, -209px) scale(0.73);
+  }
+  58% {
+    transform: translate(-332px, -158px) scale(0.79);
+  }
+  75% {
+    transform: translate(-150px, -105px) scale(0.88);
+  }
+  88% {
+    transform: translate(-42px, -64px) scale(0.98);
+  }
+  94% {
+    transform: translate(-10px, -30px);
+  }
+  98% {
+    transform: translate(0, 0);
+  }
+  99% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translate(0, 0);
   }
 }

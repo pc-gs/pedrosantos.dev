@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { Blackbird } from "./blackbird";
+import { Evening } from "./evening";
 import { profile } from "@/content/profile";
 import { github, mailto, type Edition } from "./data";
 
@@ -111,13 +112,7 @@ export function Colophon({ edition }: { edition: Edition }) {
             Back to top <ArrowUp size={16} />
           </a>
         </div>
-        <div className="meadow" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
+        <Evening />
       </footer>
     );
   return (
@@ -141,8 +136,8 @@ export function Colophon({ edition }: { edition: Edition }) {
 
 const portraits: Record<Edition, { src: string; alt: string }> = {
   belmonte: {
-    src: "pedro-melro.webp",
-    alt: "Ink portrait of Pedro with a blackbird on his shoulder",
+    src: "pedro-serra.webp",
+    alt: "Pixel portrait of Pedro with a blackbird on his shoulder",
   },
   journal: { src: "pedro-ink.webp", alt: "A blue ink portrait of Pedro" },
   studio: { src: "pedro.jpg", alt: "Pedro Santos" },

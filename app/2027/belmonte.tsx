@@ -3,9 +3,8 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { About, Navigation, AppIcon } from "./shared";
 import { getPreviews, work, dateLabel } from "./data";
-import { LocalTime } from "./local-time";
-
-import { Blackbird } from "./blackbird";
+import { LocalTime, MotionToggle } from "./local-time";
+import { WindFarm } from "./wind-farm";
 
 function Glyph({ folder = false }: { folder?: boolean }) {
   return (
@@ -73,18 +72,20 @@ export function Belmonte() {
   return (
     <>
       <div className="valley">
-        <Image
-          src="/2027/belmonte.webp"
-          priority
-          unoptimized
-          width={2172}
-          height={724}
-          alt=""
-          className="landscape"
-        />
+        <div className="landscape">
+          <Image
+            src="/2027/belmonte.webp"
+            priority
+            unoptimized
+            width={2172}
+            height={724}
+            alt="Sunset over Belmonte, with the castle above the terracotta roofs and wind turbines on the distant ridge."
+          />
+          <WindFarm />
+        </div>
         <Navigation edition="belmonte">
           <div className="village">
-            <Blackbird />
+            <MotionToggle />
             <span>
               Belmonte, PT <LocalTime />
             </span>

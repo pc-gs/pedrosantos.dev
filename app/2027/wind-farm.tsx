@@ -1,0 +1,59 @@
+// Coordinates use the original 2172 × 724 panorama. The mobile crop sees
+// the eastern end of the ridge, just below the sun.
+function Turbine({
+  x,
+  y,
+  scale,
+  period,
+  offset,
+}: {
+  x: number;
+  y: number;
+  scale: number;
+  period: number;
+  offset: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path d="M-3 0L-1.6-60H2L3.5 0Z" fill="#965470" />
+      <path d="M1 0V-59H2L3.5 0Z" fill="#ffd493" />
+      <path d="M-6-63H3V-57H-6Z" fill="#a75b73" />
+      <path d="M-5-64H3V-62H-5Z" fill="#ffe2af" />
+      <g transform="translate(0 -60)">
+        <g
+          className="rotor"
+          style={{
+            animationDuration: period + "s",
+            animationDelay: -offset + "s",
+          }}
+        >
+          {[0, 120, 240].map((angle) => (
+            <g key={angle} transform={`rotate(${angle})`}>
+              <path d="M-1 0L-3-11 -1-28 1-41 2-41 2-11 1 0Z" fill="#a05d74" />
+              <path d="M0-5L1-41H2V-11L1-5Z" fill="#ffe4ae" />
+            </g>
+          ))}
+        </g>
+        <rect x="-3" y="-3" width="6" height="6" fill="#89506b" />
+        <rect x="-1" y="-3" width="4" height="4" fill="#ffe2a1" />
+      </g>
+    </g>
+  );
+}
+
+export function WindFarm() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 2172 724" className="wind-farm">
+      <g className="west-ridge">
+        <Turbine x={988} y={478} scale={0.82} period={8.8} offset={2.2} />
+        <Turbine x={1086} y={456} scale={1.02} period={9.8} offset={0.5} />
+        <Turbine x={1190} y={468} scale={0.73} period={8.4} offset={4} />
+      </g>
+      <g className="east-ridge">
+        <Turbine x={1269} y={445} scale={1} period={9.8} offset={0.5} />
+        <Turbine x={1370} y={459} scale={0.84} period={9.2} offset={2.2} />
+        <Turbine x={1449} y={472} scale={0.58} period={8.3} offset={5} />
+      </g>
+    </svg>
+  );
+}

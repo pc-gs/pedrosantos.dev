@@ -25,7 +25,9 @@ A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua 
 
 [Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. O rodapé e o melro respeitam a preferência do sistema por movimento reduzido.
 
-O retrato a preto e branco do Belmonte e o retrato a tinta azul do Journal partem da fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
+As eólicas são uma camada SVG sobre a capa original. O botão do melro no topo pausa as animações. Ao chegar ao rodapé, o melro atravessa o vale até à calçada de pedra. O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
+
+O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, com o cabelo preso e o melro no ombro. Apenas a ilustração é distribuída com o site. O retrato a tinta azul do Journal parte da fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
 
 ## Publicar um projeto e contar a história
 
