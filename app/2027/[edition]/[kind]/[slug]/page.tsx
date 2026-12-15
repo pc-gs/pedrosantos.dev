@@ -10,12 +10,12 @@ import {
   belmonteWork,
   work,
   dateLabel,
-  draft,
   mailto,
   type Edition,
   type Entry,
 } from "../../../data";
 import { AppIcon, BelmonteNav } from "../../../shared";
+import { CopyAction } from "../../../copy-action";
 import { MiraDemo } from "../../../mira-demo";
 import "../../../reader.css";
 
@@ -30,11 +30,11 @@ export function generateStaticParams() {
   ];
 }
 
-function findItem({ kind, slug }: Path) {
+function findItem({ kind, slug }: Path, writing = getWriting()) {
   const item =
     kind === "work"
       ? work.find((p) => p.slug === slug)
-      : getWriting().find((p) => p.slug === slug && p.kind === kind);
+      : writing.find((p) => p.slug === slug && p.kind === kind);
   if (!item) notFound();
   return item;
 }
@@ -64,7 +64,10 @@ function CaseStudy({
   return (
     <>
       <div className="story-label">
-        {period} · {stack.join(" / ")}
+        <span>
+          {period} · {stack.join(" / ")}
+        </span>
+        {edition === "belmonte" && <CopyAction />}
       </div>
       <div className="project-title">
         <AppIcon slug={slug} />
@@ -135,8 +138,11 @@ function Piece({ item, home }: { item: Entry; home: string }) {
   return (
     <>
       <div className="story-label">
-        <time dateTime={item.date}>{dateLabel(item.date)}</time> ·{" "}
-        {item.readingTime} {item.draft && " · Draft"}
+        <span>
+          <time dateTime={item.date}>{dateLabel(item.date)}</time> ·{" "}
+          {item.readingTime} {item.draft && " · Draft"}
+        </span>
+        {home === "/2027/belmonte" && <CopyAction />}
       </div>
       <h1>{item.title}</h1>
       <div className="reader-body" dangerouslySetInnerHTML={{ __html: body }} />
@@ -160,12 +166,13 @@ function Piece({ item, home }: { item: Entry; home: string }) {
 export default async function Story({ params }: Props) {
   const path = await params;
   const { edition, kind, slug } = path;
-  const item = findItem(path);
+  const writing = getWriting();
+  const item = findItem(path, writing);
   const home = "/2027/" + edition;
   const projects = kind === "work";
   const back = home + (projects ? "#projects" : "#writing");
   const projectList = edition === "belmonte" ? belmonteWork : work;
-  const list = projects ? projectList : getWriting();
+  const list = projects ? projectList : writing;
   const next =
     list[
       (list.findIndex(
@@ -176,7 +183,13 @@ export default async function Story({ params }: Props) {
     ];
   const nextLink =
     next && `${home}/${"kind" in next ? next.kind : "work"}/${next.slug}`;
-  const mira = projects && slug === "mira";
+  const relatedPosts = projects
+    ? writing.filter((post) => post.project === slug)
+    : [];
+  const relatedProject =
+    "project" in item
+      ? work.find((project) => project.slug === item.project)
+      : undefined;
   return (
     <>
       {edition === "belmonte" ? (
@@ -202,15 +215,21 @@ export default async function Story({ params }: Props) {
           )}
         </article>
         <nav className="related" aria-label="Read next">
-          {mira && (
-            <Link href={home + "/blog/" + draft}>
-              Who gets the click in Mira?
+          {relatedPosts.map((entry) => (
+            <Link
+              key={entry.kind + entry.slug}
+              href={home + "/" + entry.kind + "/" + entry.slug}
+            >
+              <span>
+                {entry.title}
+                {entry.draft && " · Draft"}
+              </span>
               <ArrowRight />
             </Link>
-          )}
-          {kind === "blog" && slug === draft && (
-            <Link href={home + "/work/mira"}>
-              Explore Mira and its source code
+          ))}
+          {relatedProject && (
+            <Link href={home + "/work/" + relatedProject.slug}>
+              Explore {relatedProject.title}
               <ArrowRight />
             </Link>
           )}

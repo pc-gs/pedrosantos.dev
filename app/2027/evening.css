@@ -442,14 +442,6 @@ main:has(.homeward) + .meadow-footer .meadow {
     clip-path: none;
   }
 }
-.belmonte:has(.motion-toggle[aria-pressed="true"]) .cameo,
-.belmonte:has(.motion-toggle[aria-pressed="true"]) .cameo img {
-  visibility: visible;
-  animation: none;
-}
-.belmonte:has(.motion-toggle[aria-pressed="true"]) :is(.returning, .replay) {
-  display: none;
-}
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .portrait .replay {
     display: none;

@@ -11,6 +11,8 @@ import {
   BookOpen,
 } from "lucide-react";
 import Image from "next/image";
+import { PerchedBird } from "./blackbird";
+import { CopyAction } from "./copy-action";
 import { profile } from "@/content/profile";
 import { github, mailto, type Edition } from "./data";
 
@@ -170,12 +172,15 @@ export function About({ edition }: { edition: keyof typeof portraits }) {
   );
 }
 
-export function Connections() {
+export function Connections({ copyEmail = false }: { copyEmail?: boolean }) {
   return (
     <div className="connections">
-      <a href={mailto}>
-        <Mail size={17} /> Email me
-      </a>
+      <div className="email-contact">
+        <a href={mailto}>
+          <Mail size={17} /> Email me
+        </a>
+        {copyEmail && <CopyAction email={profile.email} />}
+      </div>
       {profile.socials
         .filter((s) => s.icon === "linkedin" || s.icon === "github")
         .map((s) => (
@@ -184,6 +189,31 @@ export function Connections() {
           </a>
         ))}
     </div>
+  );
+}
+
+export function Glyph({ folder = false }: { folder?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 18"
+      width="27"
+      height="25"
+      fill="currentColor"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+    >
+      {folder ? (
+        <path
+          fillRule="evenodd"
+          d="M1 2h7v1h2v1h8v2h1v9h-1v1H2v-1H1zm2 2v3h14V6H9V5H7V4z"
+        />
+      ) : (
+        <path
+          fillRule="evenodd"
+          d="M2 3h2V1h12v1h1v14H5v-1H2zm2 1v10h1V4zm4 1v1h6V5zm0 3v1h6V8zm0 3v1h4v-1z"
+        />
+      )}
+    </svg>
   );
 }
 
@@ -202,15 +232,7 @@ export function AppIcon({ slug }: { slug: string }) {
   if (slug === "melro-io")
     return (
       <span aria-hidden="true" className="app-icon ico-melro-io">
-        <svg width="62%" viewBox="0 0 25 19" shapeRendering="crispEdges">
-          <path
-            fill="currentColor"
-            d="M13 1h6v1h2v2h1v5h-2v3h-2v2h-4v2h2v1h-4v-3h-2v2h1v1H7v-1h1v-3H6v-2H4v-1H2V8H0V6h3v1h3v1h2V6h3V3h2z"
-          />
-          <path d="M7 10h4V9h3V7h-3v1H9v1H7z" fill="#484567" />
-          <path fill="#fff3cd" d="M17 3h2v2h-2z" />
-          <path fill="#cb4c14" d="M21 5h2v1h2v1h-4z" />
-        </svg>
+        <PerchedBird />
       </span>
     );
   const Icon =

@@ -1,38 +1,14 @@
 import "./evening.css";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { Navigation, AppIcon, Connections } from "./shared";
+import { ArrowRight } from "lucide-react";
+import { Navigation, AppIcon, Connections, Glyph } from "./shared";
 import { Evening } from "./evening";
 import { profile } from "@/content/profile";
 import { belmontePicks, getWriting, dateLabel } from "./data";
-import { SupportDesk, MotionToggle } from "./interactions";
+import { SupportDesk } from "./interactions";
+import { GreetingBird } from "./blackbird";
 import { WindFarm } from "./wind-farm";
-
-function Glyph({ folder = false }: { folder?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 20 18"
-      width="27"
-      height="25"
-      fill="currentColor"
-      aria-hidden="true"
-      shapeRendering="crispEdges"
-    >
-      {folder ? (
-        <path
-          fillRule="evenodd"
-          d="M1 2h7v1h2v1h8v2h1v9h-1v1H2v-1H1zm2 2v3h14V6H9V5H7V4z"
-        />
-      ) : (
-        <path
-          fillRule="evenodd"
-          d="M2 3h2V1h12v1h1v14H5v-1H2zm2 1v10h1V4zm4 1v1h6V5zm0 3v1h6V8zm0 3v1h4v-1z"
-        />
-      )}
-    </svg>
-  );
-}
 
 function Shelf({
   id,
@@ -80,10 +56,13 @@ export function Belmonte() {
           <WindFarm />
         </div>
         <Navigation edition="belmonte" />
-        <MotionToggle />
         <div className="intro measure">
           <h1 aria-label="Hi, I’m Pedro Santos.">
-            <span>Hi,</span> <span>I’m</span> <span>Pedro.</span>
+            <span>Hi,</span> <span>I’m</span>{" "}
+            <span className="greeting-name">
+              Pedro.
+              <GreetingBird />
+            </span>
           </h1>
           <p>
             I’m a software engineer in Belmonte, Portugal.{" "}
@@ -123,7 +102,7 @@ export function Belmonte() {
                     <h3>{item.title}</h3>
                     <p>{item.tagline}</p>
                   </div>
-                  <ArrowUpRight aria-hidden="true" size={18} />
+                  <ArrowRight aria-hidden="true" size={18} />
                 </Link>
               </li>
             ))}
@@ -143,6 +122,7 @@ export function Belmonte() {
                       </time>{" "}
                       · {item.kind === "blog" ? "Essay" : "Note"} ·{" "}
                       {item.readingTime}
+                      {item.draft && " · Draft"}
                     </p>
                   </div>
                   <ArrowRight aria-hidden="true" size={18} />
@@ -164,6 +144,7 @@ function Letter() {
       <div className="letter">
         <h2 id="about-title">
           <svg
+            className="letter-icon"
             viewBox="0 0 24 20"
             fill="currentColor"
             aria-hidden="true"
@@ -173,6 +154,7 @@ function Letter() {
           >
             <path d="M1 4h22v14H1z" fill="#db7953" />
             <path
+              className="letter-flap"
               d="M1 4h22v2h-3v2h-3v2h-3v2h-4v-2H7V8H4V6H1z"
               fill="#ffd396"
             />
@@ -195,7 +177,7 @@ function Letter() {
           shares its name with <a href={profile.founded.url}>Melro.io</a>, the
           software studio Amanda and I run here in Belmonte.
         </p>
-        <Connections />
+        <Connections copyEmail />
       </div>
       <Evening />
     </section>

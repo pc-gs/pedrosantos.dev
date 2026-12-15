@@ -40,6 +40,7 @@ export type Project = {
 
 export type BlogPost = {
   slug: string;
+  project?: string;
   title: string;
   description: string;
   date: string;
@@ -59,6 +60,7 @@ export type BlogPost = {
 
 export type LogEntry = {
   slug: string;
+  project?: string;
   title: string;
   description: string;
   date: string;

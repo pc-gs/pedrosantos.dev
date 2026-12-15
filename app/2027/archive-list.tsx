@@ -34,9 +34,31 @@ export function ArchiveList({ rows, section, filters }: Props) {
       );
       setQuery(params.get("q") || "");
     }
+    function focusSearch(event: KeyboardEvent) {
+      if (
+        event.key !== "/" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.defaultPrevented
+      )
+        return;
+      if (
+        event.target instanceof HTMLElement &&
+        (event.target.isContentEditable ||
+          event.target.matches("input, textarea, select"))
+      )
+        return;
+      event.preventDefault();
+      search.current?.focus();
+    }
     restore();
     window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
+    window.addEventListener("keydown", focusSearch);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("keydown", focusSearch);
+    };
   }, [rows]);
 
   function update(group: string, text: string) {
@@ -83,9 +105,17 @@ export function ArchiveList({ rows, section, filters }: Props) {
                 : "Title or topic"
             }
             type="search"
+            aria-keyshortcuts="/"
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              if (query) update(filter, "");
+              else event.currentTarget.blur();
+            }}
             value={query}
             onChange={(event) => update(filter, event.currentTarget.value)}
           />
+          {!query && <kbd aria-hidden="true">/</kbd>}
           {query && (
             <button
               aria-label="Clear search"
@@ -99,9 +129,27 @@ export function ArchiveList({ rows, section, filters }: Props) {
           )}
         </div>
       </div>
-      <p role="status" className="sr-only">
-        {results.length} {results.length === 1 ? "result" : "results"}
-      </p>
+      <div className="archive-feedback" role="status">
+        {(query.trim() || filter !== "all") && (
+          <>
+            <span>
+              {results.length} of {rows.length}{" "}
+              {section === "writing" ? "posts" : "projects"}
+            </span>
+            {results.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  update("all", "");
+                  search.current?.focus();
+                }}
+              >
+                Clear filters <X size={14} />
+              </button>
+            )}
+          </>
+        )}
+      </div>
       {results.length ? (
         <ul>
           {results.map((row) => (
@@ -112,6 +160,7 @@ export function ArchiveList({ rows, section, filters }: Props) {
         <div className="empty-archive">
           <p>No matches in {section}.</p>
           <button
+            type="button"
             onClick={() => {
               update("all", "");
               search.current?.focus();

@@ -23,7 +23,7 @@ bun run dev --hostname 127.0.0.1 --port 3277
 
 A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua em [belmonte.webp](public/2027/belmonte.webp). A [alternativa](public/2027/belmonte-serra.webp) mantém a luz do entardecer e a escala do casario. As fotografias, o vídeo de drone e a [Melro](https://melro.io/#about) serviram de referência para os campos e a muralha de pedra sem bandeiras. A fachada branca voltada para a Covilhã fica fora do enquadramento. A vista é uma interpretação em pixel art.
 
-[Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. O rodapé e o melro respeitam a preferência do sistema por movimento reduzido.
+[Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. Prime `/` para pesquisar e Esc para limpar a pesquisa. As páginas individuais de Belmonte têm a opção “Copy link”.
 
 A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O campo `status: "ongoing"` em [content/projects.ts](content/projects.ts) identifica o trabalho atual. Hoje são Mira e Melro.io. Os projetos anteriores mantêm as páginas individuais e os links para o código. Quando só se conhece o ano de início, a página indica “Started in” sem atribuir uma data de fim.
 
@@ -33,7 +33,9 @@ A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O 
 
 A abertura apresenta Pedro e Belmonte. A história do primeiro botão começa no suporte técnico e retoma a ideia no convite por email. O computador junto à introdução responde a um clique ou a Enter. O exemplo de aprendizagem com IA parte do [README do Mira](https://github.com/pc-gs/MIRA).
 
-As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. O botão no canto inferior direito da paisagem pausa as animações. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
+As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. Na entrada, o melro pousa por um instante no P de Pedro e volta a voar. A página respeita a preferência por movimento reduzido do sistema. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
+
+Na carta, “Email me” abre a aplicação de correio. O ícone ao lado copia o endereço ou permite selecioná-lo à mão. A prévia não envia mensagens. Uma opção futura é responder à carta na própria página e aproveitar a [rota de email com Resend](app/api/send-email/route.ts). Antes de a ligar, rever os filtros existentes, limitar a frequência dos envios e validar a proteção contra bots no servidor.
 
 O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
 
@@ -43,7 +45,7 @@ O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, co
 
 1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. Usa `status: "ongoing"` para trabalho ativo em Belmonte. O Studio destaca os primeiros dois projetos com `featured: true`, mesmo que já tenham sido concluídos.
 2. Faz a descrição responder a uma pergunta simples. O que consegue fazer alguém que abre a aplicação pela primeira vez? No estudo de caso, explica o problema, uma decisão técnica e o resultado que conseguiste observar.
-3. Para uma nota curta, cria um ficheiro em [content/log](content/log). Para um artigo, usa [content/blog](content/blog). O nome do ficheiro determina o endereço. Usa a data real, em formato `YYYY-MM-DD`, entre aspas. Inclui no texto uma ligação para o ficheiro ou exemplo que o leitor pode experimentar.
+3. Para uma nota curta, cria um ficheiro em [content/log](content/log). Para um artigo, usa [content/blog](content/blog). O nome do ficheiro determina o endereço. Usa a data real, em formato `YYYY-MM-DD`, entre aspas. Inclui no texto uma ligação para o ficheiro ou exemplo que o leitor pode experimentar. Para associar o texto a um projeto, adiciona o respetivo slug no cabeçalho YAML, por exemplo `project: "mira"`. Isto liga as duas páginas e permite pesquisar pelo nome do projeto em “Writing”.
 4. Faz a revisão antes de remover `draft: true`. O [artigo sobre o Mira](content/blog/inside-mira.md) permanece um rascunho. É a única exceção incluída nas três prévias de produção, definida em [data.ts](app/2027/data.ts). O blog e o RSS públicos continuam a excluí-lo em produção. O modo de desenvolvimento já mostrava rascunhos no site antigo.
 5. Valida com `bun run typecheck`, `bun run lint` e `bun run build`. Os dados são locais e entram na compilação. Criar um repositório no GitHub por si só não altera o portfólio.
 

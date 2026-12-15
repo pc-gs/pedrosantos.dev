@@ -1,39 +1,6 @@
 "use client";
 import { useState } from "react";
 
-export function MotionToggle() {
-  const [paused, setPaused] = useState(false);
-  return (
-    <button
-      type="button"
-      className="motion-toggle"
-      aria-label="Pause animations"
-      aria-pressed={paused}
-      onClick={() => setPaused((wasPaused) => !wasPaused)}
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        aria-hidden="true"
-        shapeRendering="crispEdges"
-      >
-        <path
-          d={
-            paused
-              ? "M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"
-              : "M3 2h4v12H3zm6 0h4v12H9z"
-          }
-        />
-      </svg>
-      <span aria-hidden="true">
-        {paused ? "Resume motion" : "Pause motion"}
-      </span>
-    </button>
-  );
-}
-
 export function SupportDesk() {
   const [restarts, setRestarts] = useState(0);
   const happy = restarts % 2 === 1;

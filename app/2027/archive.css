@@ -4,9 +4,18 @@
   min-height: 68vh;
 }
 .archive h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  animation: introduce 0.34s ease-out;
   font-size: clamp(58px, 7vw, 92px);
   line-height: 0.9;
   margin-bottom: clamp(26px, 3vw, 40px);
+}
+.archive h1 svg {
+  color: var(--accent);
+  width: 0.56em;
+  height: 0.5em;
 }
 .archive-tools,
 .archive-tools [role="group"],
@@ -74,6 +83,42 @@
 .belmonte .archive-search input:focus-visible {
   outline: none;
 }
+.archive-search kbd {
+  padding: 1px 6px;
+  border: 1px solid #49516c;
+  border-radius: 4px;
+  margin-right: 10px;
+  font: 13px var(--font-jetbrains);
+}
+.archive-search:focus-within kbd {
+  visibility: hidden;
+}
+@media (pointer: coarse) {
+  .archive-search kbd {
+    display: none;
+  }
+}
+.archive-feedback:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--secondary);
+  border-bottom: 1px solid var(--line);
+}
+.archive-feedback button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+.archive-feedback button:hover,
+.empty-archive button:hover {
+  color: var(--ink);
+}
 .archive li + li {
   border-top: 1px solid var(--line);
 }
@@ -88,6 +133,8 @@
 }
 .archive-entry > div {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .archive-entry > svg {
   flex-shrink: 0;
@@ -123,6 +170,7 @@
   margin-top: 8px;
 }
 .archive .source-link {
+  flex-shrink: 0;
   font-size: 14px;
   min-height: 44px;
   justify-content: center;
@@ -190,5 +238,16 @@
   }
   .archive-entry {
     gap: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .belmonte .archive-entry h2 {
+    font-size: 17px;
+  }
+  .archive-entry p {
+    font-size: 14px;
+  }
+  .archive-entry small {
+    font-size: 12px;
   }
 }

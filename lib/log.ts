@@ -12,6 +12,7 @@ marked.setOptions({
 });
 
 type Frontmatter = {
+  project?: string;
   title?: string;
   description?: string;
   date?: string;
@@ -40,6 +41,7 @@ function loadEntryFile(fileName: string): LogEntry | null {
 
   return {
     slug,
+    project: typeof fm.project === "string" ? fm.project : undefined,
     title: fm.title ?? slug,
     description: fm.description ?? "",
     date: fm.date ?? "",

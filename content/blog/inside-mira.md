@@ -2,6 +2,7 @@
 title: "Who gets the click in Mira?"
 description: "A pen that sits above every window has to know when to get out of the way. Here’s how Mira handles a live demo across multiple displays."
 date: "2026-12-15"
+project: "mira"
 tags: ["Tauri", "macOS", "React"]
 draft: true
 coWritten: true

@@ -2,6 +2,7 @@
 title: "TIL: Tauri is a webview, not a browser"
 description: "Shipping a Tauri app taught me why 'it works in Chrome' is not the same as 'it works in Tauri'."
 date: "2026-09-09"
+project: "melro-io"
 tags: ["tauri", "desktop", "rust"]
 aiAssisted: false
 ---
