@@ -45,6 +45,33 @@ function Turbine({
 export function WindFarm() {
   return (
     <svg aria-hidden="true" viewBox="0 0 2172 724" className="wind-farm">
+      <defs>
+        <radialGradient id="sunlight">
+          <stop offset="50%" stopColor="#fff5ad" stopOpacity="0.52" />
+          <stop offset="100%" stopColor="#ffde7f" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle
+        className="sun-haze"
+        cx="1486"
+        cy="349"
+        r="115"
+        fill="url(#sunlight)"
+      />
+      <g className="high-clouds" shapeRendering="crispEdges">
+        <path
+          fill="#ffc288"
+          d="M1080 172h38v-4h17v-6h44v4h23v5h53v4h-175zm179 5h24v3h-24z"
+        />
+        <path fill="#ffd28c" d="M1110 173h74v3h-74zm86-4h33v3h-33z" />
+      </g>
+      <g className="low-clouds" shapeRendering="crispEdges">
+        <path
+          fill="#ffc38d"
+          d="M1593 315h33v-3h26v-4h41v4h17v3h42v3h-159zm-37 5h30v2h-30z"
+        />
+        <path fill="#ffe59a" d="M1609 317h83v3h-83zm94-3h12v3h-12z" />
+      </g>
       <Flock />
       <g className="river-glints" fill="#ffefb0" shapeRendering="crispEdges">
         <path d="M789 652h13v3h-13zM817 647h7v2h-7zM719 619h16v2h-16z" />

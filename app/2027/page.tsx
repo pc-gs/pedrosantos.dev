@@ -10,7 +10,7 @@ const designs = [
     path: "belmonte",
     name: "Belmonte",
     summary:
-      "A paisagem de Belmonte em pixel art. Os projetos e os textos mais recentes ficam lado a lado.",
+      "A paisagem de Belmonte em pixel art. A história do Pedro, os projetos em curso e as notas do que vai aprendendo.",
   },
   {
     path: "journal",

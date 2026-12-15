@@ -16,7 +16,6 @@ export const belmonteWork = [
   ...work.filter((p) => p.status !== "ongoing"),
 ];
 export const belmontePicks = activeWork.slice(0, 2);
-export const demoProject = belmontePicks.find((p) => p.slug === "mira");
 export const draft = "inside-mira";
 
 export function getWriting() {

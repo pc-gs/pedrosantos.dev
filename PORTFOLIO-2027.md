@@ -27,11 +27,13 @@ A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua 
 
 A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O campo `status: "ongoing"` em [content/projects.ts](content/projects.ts) identifica o trabalho atual. Hoje são Mira e Melro.io. Os projetos anteriores mantêm as páginas individuais e os links para o código. Quando só se conhece o ano de início, a página indica “Started in” sem atribuir uma data de fim.
 
-“Writing” dá prioridade às duas publicações técnicas mais recentes. Um artigo ou nota com a etiqueta `meta` aparece no arquivo completo, acessível em “View all”. O destaque do Mira inclui a demonstração enquanto o projeto estiver entre os dois primeiros ativos.
+“Writing” dá prioridade às duas publicações técnicas mais recentes. Um artigo ou nota com a etiqueta `meta` aparece no arquivo completo, acessível em “All writing”. A demonstração vive no estudo de caso do Mira. A versão anterior com o mapa na capa ficou guardada no commit local `7904acb`.
 
-[Experimentar o Mira](http://127.0.0.1:3277/2027/belmonte#demo) abre uma demonstração de desenho no navegador. Escolhe uma cor e traça o caminho da ponte ao castelo com o rato ou o dedo. Para voltar a deslocar a página sobre o mapa, escolhe a seta ou prime Esc. O desenho fica apenas na página e desaparece ao recarregar.
+[Experimentar o Mira](http://127.0.0.1:3277/2027/belmonte/work/mira#demo) abre uma demonstração de desenho no navegador. Escolhe uma cor e traça o caminho da ponte ao castelo com o rato ou o dedo. Para voltar a deslocar a página sobre o mapa, escolhe a seta ou prime Esc. O desenho fica apenas na página e desaparece ao recarregar.
 
-As eólicas, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. O botão no canto inferior direito da paisagem pausa as animações. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
+A abertura apresenta Pedro e Belmonte. A história do primeiro botão começa no suporte técnico e retoma a ideia no convite por email. O computador junto à introdução responde a um clique ou a Enter. O exemplo de aprendizagem com IA parte do [README do Mira](https://github.com/pc-gs/MIRA).
+
+As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. O botão no canto inferior direito da paisagem pausa as animações. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
 
 O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
 

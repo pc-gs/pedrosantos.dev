@@ -20,7 +20,7 @@ export function Navigation({
   active,
 }: {
   edition: Edition;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   active?: "projects" | "writing";
 }) {
   return (

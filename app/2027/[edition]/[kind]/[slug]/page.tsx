@@ -8,7 +8,6 @@ import type { Project } from "@/lib/types";
 import {
   getWriting,
   belmonteWork,
-  demoProject,
   work,
   dateLabel,
   draft,
@@ -17,6 +16,7 @@ import {
   type Entry,
 } from "../../../data";
 import { AppIcon, BelmonteNav } from "../../../shared";
+import { MiraDemo } from "../../../mira-demo";
 import "../../../reader.css";
 
 type Path = { edition: Edition; kind: string; slug: string };
@@ -72,10 +72,10 @@ function CaseStudy({
       </div>
       <p className="lead">{project.summary}</p>
       <div className="repo-links">
-        {edition === "belmonte" && slug === demoProject?.slug && (
-          <Link className="repo" href="/2027/belmonte#demo">
+        {edition === "belmonte" && slug === "mira" && (
+          <a className="repo" href="#demo">
             Try the demo <ArrowRight size={17} />
-          </Link>
+          </a>
         )}
         {links.map((link) => (
           <a key={link.href} className="repo" href={link.href}>
@@ -115,6 +115,7 @@ function CaseStudy({
           ),
         )}
       </div>
+      {edition === "belmonte" && slug === "mira" && <MiraDemo />}
     </>
   );
 }

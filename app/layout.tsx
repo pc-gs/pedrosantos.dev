@@ -4,10 +4,8 @@ import {
   Geist,
   JetBrains_Mono,
 } from "next/font/google";
-import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Toaster } from "@/components/ui/sonner";
 import { JsonLd } from "@/components/layout/json-ld";
 import {
@@ -106,23 +104,19 @@ export default function RootLayout({
   const websiteStructuredData = generateWebSiteStructuredData();
 
   return (
-    <ViewTransitions>
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <JsonLd data={personStructuredData} />
-          <JsonLd data={websiteStructuredData} />
-        </head>
-        <body
-          className={`${geistSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans antialiased`}
-        >
-          <ThemeProvider>
-            <SmoothScroll>
-              {children}
-            </SmoothScroll>
-            <Toaster />
-          </ThemeProvider>
-        </body>
-      </html>
-    </ViewTransitions>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <JsonLd data={personStructuredData} />
+        <JsonLd data={websiteStructuredData} />
+      </head>
+      <body
+        className={`${geistSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans antialiased`}
+      >
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
+      </body>
+    </html>
   );
 }

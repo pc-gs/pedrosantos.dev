@@ -4,16 +4,9 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Navigation, AppIcon, Connections } from "./shared";
 import { Evening } from "./evening";
-import { MiraDemo } from "./mira-demo";
 import { profile } from "@/content/profile";
-import {
-  belmontePicks,
-  demoProject,
-  work,
-  getWriting,
-  dateLabel,
-} from "./data";
-import { LocalTime, MotionToggle } from "./local-time";
+import { belmontePicks, getWriting, dateLabel } from "./data";
+import { SupportDesk, MotionToggle } from "./interactions";
 import { WindFarm } from "./wind-farm";
 
 function Glyph({ folder = false }: { folder?: boolean }) {
@@ -44,12 +37,10 @@ function Glyph({ folder = false }: { folder?: boolean }) {
 function Shelf({
   id,
   title,
-  count,
   children,
 }: {
   id: "projects" | "writing";
   title: string;
-  count: number;
   children: React.ReactNode;
 }) {
   return (
@@ -59,17 +50,9 @@ function Shelf({
           <Glyph folder={id === "projects"} />
           {title}
         </h2>
-        <Link
-          className="text-action"
-          href={"/2027/belmonte/" + id}
-          aria-label={
-            "View all " +
-            count +
-            " " +
-            (id === "projects" ? "projects" : "posts")
-          }
-        >
-          View all <ArrowRight size={16} />
+        <Link className="text-action" href={"/2027/belmonte/" + id}>
+          {id === "projects" ? "All projects" : "All writing"}{" "}
+          <ArrowRight size={16} />
         </Link>
       </div>
       <ul>{children}</ul>
@@ -96,39 +79,39 @@ export function Belmonte() {
           />
           <WindFarm />
         </div>
-        <Navigation edition="belmonte">
-          <div className="village">
-            <svg
-              width="17"
-              height="19"
-              viewBox="0 0 16 18"
-              fill="currentColor"
-              shapeRendering="crispEdges"
-              aria-hidden="true"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5 0h6v1h2v2h2v7h-2v2h-1v2h-2v2H9v2H7v-2H6v-2H4v-2H3v-2H1V3h2V1h2zm1 4v1H5v4h1v1h4V9h1V5h-1V4z"
-              />
-            </svg>
-            <span>
-              Belmonte<span className="country">, PT</span>
-            </span>
-            <LocalTime />
-          </div>
-        </Navigation>
+        <Navigation edition="belmonte" />
         <MotionToggle />
         <div className="intro measure">
-          <h1>Pedro Santos</h1>
+          <h1 aria-label="Hi, I’m Pedro Santos.">
+            <span>Hi,</span> <span>I’m</span> <span>Pedro.</span>
+          </h1>
           <p>
-            I’m a software engineer in Portugal. I build apps
-            <br className="wide-break" /> and write about the code behind them.
+            I’m a software engineer in Belmonte, Portugal.{" "}
+            <br className="wide-break" />I build apps and write about what I
+            learn.
           </p>
         </div>
       </div>
       <main id="content">
+        <div className="origin measure">
+          <SupportDesk />
+          <div className="origin-copy">
+            <p>
+              I started out in tech support. Every so often I’d think,{" "}
+              <em>“I wish there were a button for that.”</em> Then I learned I
+              could build the button. I was hooked.
+            </p>
+            <p>
+              These days, AI helps me try out those ideas faster. I’m learning
+              Tauri by building{" "}
+              <Link href="/2027/belmonte/work/mira">Mira</Link>, a little tool
+              that lets me draw on my screen instead of saying “No, your other
+              left.”
+            </p>
+          </div>
+        </div>
         <div className="shelves measure">
-          <Shelf id="projects" title="Projects" count={work.length}>
+          <Shelf id="projects" title="Building now">
             {belmontePicks.map((item) => (
               <li key={item.slug}>
                 <Link
@@ -145,7 +128,7 @@ export function Belmonte() {
               </li>
             ))}
           </Shelf>
-          <Shelf id="writing" title="Writing" count={writing.length}>
+          <Shelf id="writing" title="Writing">
             {recent.map((item) => (
               <li key={item.slug}>
                 <Link
@@ -168,13 +151,6 @@ export function Belmonte() {
             ))}
           </Shelf>
         </div>
-        {demoProject && (
-          <MiraDemo
-            source={
-              demoProject.links.find((link) => link.kind === "source")?.href
-            }
-          />
-        )}
         <Letter />
       </main>
     </>
@@ -212,8 +188,7 @@ function Letter() {
           A note from Belmonte
         </h2>
         <p>
-          I started out in tech support. When I build an app, I still think
-          about the person on the other end of the call.
+          What’s one button you wish existed? I’d love to hear what it would do.
         </p>
         <p>
           The blackbird on my shoulder is a <em>melro</em> in Portuguese. It

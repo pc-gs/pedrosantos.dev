@@ -1,16 +1,7 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Pencil,
-  RotateCcw,
-  Trash2,
-  Undo2,
-  MousePointer2,
-} from "lucide-react";
+import { Pencil, RotateCcw, Trash2, Undo2, MousePointer2 } from "lucide-react";
 
 const inks = [
   { name: "Chalk", color: "#fffbea" },
@@ -31,7 +22,7 @@ function point(event: PointerEvent<SVGSVGElement>) {
   );
 }
 
-export function MiraDemo({ source }: { source?: string }) {
+export function MiraDemo() {
   const [ink, setInk] = useState<string | null>(null);
   const [paths, setPaths] = useState(example);
   const pen = useRef<SVGPathElement>(null);
@@ -70,11 +61,7 @@ export function MiraDemo({ source }: { source?: string }) {
   }
 
   return (
-    <section
-      className="mira-feature measure"
-      id="demo"
-      aria-labelledby="demo-title"
-    >
+    <section className="mira-feature" id="demo" aria-labelledby="demo-title">
       <div className="mira-caption">
         <h2 id="demo-title">
           <svg
@@ -90,25 +77,12 @@ export function MiraDemo({ source }: { source?: string }) {
               d="M12 0h2v1h2v2h2v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H4v1H0v-4h1v-3h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM9 5l4 4 1-1-4-4zM2 16l4-1-3-3z"
             />
           </svg>
-          Try Mira
+          Try the pen
         </h2>
-        <p>
-          I built Mira with Tauri so I could circle a button on a shared screen,
-          then click straight through the ink.
-        </p>
         <p id="demo-help">
-          Pick a pen and draw a route from the bridge to the castle.
+          Pick a pen and draw a route from the bridge to the castle. This
+          browser demo keeps the ink on the map until you clear it.
         </p>
-        <div className="mira-links">
-          <Link href="/2027/belmonte/work/mira">
-            How it works <ArrowRight size={16} />
-          </Link>
-          {source && (
-            <a href={source}>
-              GitHub <ArrowUpRight size={16} />
-            </a>
-          )}
-        </div>
       </div>
       <div className="map-demo">
         <div className="map-surface">
