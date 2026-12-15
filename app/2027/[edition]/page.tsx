@@ -13,12 +13,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: "Software engineer in Belmonte, Portugal",
     alternates: { canonical: "/" },
     description:
-      "Pedro Santos builds developer tools and Mac apps, and writes about the code behind them.",
+      "Pedro Santos builds cross-platform apps and developer tools, and writes about the code behind them.",
     openGraph: {
       title: "Pedro Santos — Software Engineer",
       images: [
         "/2027/" +
-          { belmonte: "belmonte", studio: "key", journal: "etch" }[edition] +
+          { belmonte: "belmonte-serra", studio: "key", journal: "etch" }[
+            edition
+          ] +
           ".webp",
       ],
     },

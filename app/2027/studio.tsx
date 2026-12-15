@@ -69,11 +69,11 @@ export function Studio() {
       <main id="content" className="studio-main">
         <DrawingDesk>
           <h1>
-            Software engineer
+            I build apps and
             <br />
-            building{" "}
+            write about{" "}
             <span>
-              Mac apps.
+              code.
               <svg viewBox="0 0 360 28" fill="none" aria-hidden="true">
                 <path
                   d="M5 22Q146 -4 354 10Q188 5 107 23"
@@ -155,7 +155,7 @@ export function Studio() {
             </Link>
           ))}
         </section>
-        <About />
+        <About edition="studio" />
       </main>
     </>
   );

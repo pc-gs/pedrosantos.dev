@@ -170,8 +170,18 @@
 .impression span {
   padding: 0 4px;
 }
+.journal .biography {
+  border-top: 4px double var(--ink);
+  grid-template-columns: minmax(0, 38em) 134px;
+}
+.journal .biography h2 {
+  font-size: 34px;
+  font-style: italic;
+  color: var(--accent);
+}
 .journal .biography img {
-  filter: grayscale(100%);
+  grid-column: 2;
+
   mix-blend-mode: multiply;
 }
 @media (max-width: 850px) {
@@ -201,6 +211,19 @@
   }
 }
 @media (max-width: 700px) {
+  .journal .biography {
+    grid-template-columns: 1fr 84px;
+  }
+  .journal .biography img {
+    grid-row: 1;
+  }
+  .journal .biography h2 {
+    grid-area: 1/1;
+    font-size: 29px;
+  }
+  .journal .biography p {
+    font-size: 18px;
+  }
   .journal .folio-top {
     gap: 8px;
     min-height: 78px;

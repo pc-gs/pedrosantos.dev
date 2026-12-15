@@ -22,9 +22,9 @@ export function Journal() {
               <em>my workbench.</em>
             </h1>
             <p>
-              I’m Pedro, a software engineer in Belmonte, Portugal. Here I write
-              about the tools I build, from a pen for screen sharing to a
-              dictation app for the Mac.
+              I’m Pedro, a software engineer in Belmonte, Portugal. I write
+              about the tools I build, from a pen for screen sharing to an app
+              that turns speech into text.
             </p>
             <a className="write-back" href={mailto}>
               Write to me <ArrowUpRight size={18} />
@@ -57,7 +57,7 @@ export function Journal() {
             </ol>
           </section>
         </div>
-        <About />
+        <About edition="journal" />
       </main>
     </>
   );

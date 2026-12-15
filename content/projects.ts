@@ -6,14 +6,14 @@ export const projects: Project[] = [
     title: "Mira",
     tagline: "Draw on your screen during a call.",
     summary:
-      "A screen annotation tool for macOS. Hold Option to draw over a live demo, then let go to keep using the app underneath.",
+      "A drawing layer for live demos, built with Tauri. Mark a detail on screen and keep using the app underneath.",
     role: "Creator",
     status: "ongoing",
     period: "2026 — present",
     year: 2026,
     featured: true,
     order: 1,
-    tags: ["macOS", "Presentations"],
+    tags: ["Desktop", "Presentations"],
     stack: ["Tauri", "Rust", "React", "TypeScript"],
     links: [
       {
@@ -30,28 +30,28 @@ export const projects: Project[] = [
       },
       approach: {
         thesis: "Give each display its own transparent window.",
-        body: "A small React toolbar owns the drawing settings. Rust positions a window over each monitor and relays events to the canvases. In presenter mode, holding Option lets the overlay take the pointer. Releasing it gives control back to the app.",
+        body: "A small React toolbar owns the drawing settings. Rust positions a window over each monitor and relays events to the canvases. On macOS, holding Option in presenter mode lets the overlay take the pointer. Releasing it gives control back to the app.",
       },
       outcome: {
         thesis: "The ink fades as the conversation moves on.",
-        body: "You can highlight a line, zoom into small text or leave a temporary trail with the laser pointer. Share the entire display so the audience can see the overlay. Mira currently runs from source on macOS.",
+        body: "You can highlight a line, zoom into small text or leave a temporary trail with the laser pointer. Share the entire display so the audience can see the overlay. The public repository includes instructions for running the macOS version from source.",
       },
     },
   },
   {
     slug: "cordel",
     title: "Cordel",
-    tagline: "Dictate into any text field on a Mac.",
+    tagline: "Turn speech into text at your cursor.",
     summary:
-      "A macOS menu bar app that turns a spoken thought into text at your cursor. The name comes from literatura de cordel, the Brazilian tradition of printing stories passed on by voice.",
+      "A desktop dictation app named after literatura de cordel, a Brazilian tradition of printing stories passed on by voice. Speak a sentence and it appears where you were typing.",
     role: "Creator",
     status: "experimental",
     period: "2026",
     year: 2026,
     featured: true,
     order: 2,
-    tags: ["macOS", "Dictation"],
-    stack: ["Swift", "Whisper", "Groq"],
+    tags: ["Desktop", "Dictation"],
+    stack: ["Tauri", "Whisper", "Groq", "Swift"],
     links: [
       {
         label: "Source",
@@ -67,11 +67,11 @@ export const projects: Project[] = [
       },
       approach: {
         thesis: "Keep the recording visible at the edge of the screen.",
-        body: "Press Command + Shift + Space and a waveform appears by the MacBook notch. Press the shortcut again and Cordel sends the recording to Whisper through Groq using your own API key. Escape cancels before the audio leaves the Mac.",
+        body: "I’ve been building Cordel with Tauri. The public repository contains the Swift version for macOS. There, Command + Shift + Space starts recording and shows a waveform at the top of the screen. Press it again to transcribe with Whisper through Groq.",
       },
       outcome: {
         thesis: "The transcript lands in the active app.",
-        body: "Cordel puts the result on the clipboard and pastes it at the cursor. It lives in the menu bar and needs macOS Accessibility permission to paste on your behalf.",
+        body: "Cordel puts the result on the clipboard and pastes it at the cursor. If you change your mind, Escape discards the recording before it leaves your computer.",
       },
     },
   },
@@ -264,46 +264,33 @@ export const projects: Project[] = [
   {
     slug: "melro-io",
     title: "Melro.io",
-    tagline: "Custom software for local businesses.",
+    tagline: "Our independent software studio in Belmonte.",
     summary:
-      "I run Melro.io alongside my engineering work. I meet local business owners, figure out which part of their day costs them time and build software around that task.",
-    role: "Founder & engineer",
+      "Amanda and I started Melro.io building software for local businesses. Today we also design, build and run our own products from Belmonte, Portugal.",
+    role: "Co-founder & engineer",
     status: "ongoing",
     period: "2023 — present",
     year: 2023,
     featured: false,
     order: 7,
-    tags: ["Founder", "Side project", "Long-term"],
+    tags: ["Product studio", "Independent software"],
     stack: ["React", "Next.js", "TypeScript", "Node.js"],
-    links: [{ label: "melro.io", href: "https://melro.io", kind: "live" }],
+    links: [{ label: "Melro.io", href: "https://melro.io", kind: "live" }],
     caseStudy: {
-      tldr: "A deliberately small, deliberately local side company — the place I practice the full product loop, not just the engineering.",
+      tldr: "A two-person studio building software in Portugal’s Beira Interior.",
       problem: {
-        thesis:
-          "I wanted the full loop of building for real users — finding the problem, not just implementing tickets — without quitting my day job.",
-        body: "I wanted to understand the full loop of building software for real users — not just implementing tickets, but finding the problem, talking to people, shipping something small, and watching it survive contact with reality. A side company was the most honest way to practice that without quitting my day job.",
+        thesis: "Which problems are worth coming back to?",
+        body: "A local business usually comes to us with a specific task in mind. With our own products, we get to pick a problem and keep working on it after the first release. Amanda leads product and operations. I look after engineering.",
       },
       approach: {
-        thesis:
-          "Deliberately small and local — I wear every hat, and the engineering is the easy part.",
-        body: "Melro.io is deliberately small and deliberately local. I work with local businesses on customized software, which means I wear every hat: scoping, building, supporting, and occasionally saying no. The engineering is the easy part — the real work is figuring out what's actually worth building and what a small business will actually use.\n\nI treat it as a long-running experiment rather than a startup with a growth curve. The goal isn't scale; it's learning to think in product and ownership terms.",
+        thesis: "Start with a task we can try ourselves.",
+        body: "Take Parallax. Open a busy Jira board after a few days away and it’s hard to tell what moved. Our browser extension compares the board with an earlier snapshot, keeping the data on your device.",
       },
       outcome: {
-        thesis:
-          "Still going — and the biggest shift is in how I approach my day-job work, not the codebase.",
-        body: "Still going. The biggest shift isn't in the codebase — it's in how I approach my day-job work. Founding on the side makes you ask better questions: who is this for, what happens after we ship, what's the smallest thing that's actually useful. That perspective is worth more than any single feature I've built.",
+        thesis: "Some ideas start close to home.",
+        body: "With oJOB, we’re working on a way to find someone nearby for a small job like assembling a desk. The first pilot is planned for Covilhã and the Serra da Estrela region.",
       },
-      learnings: [
-        "The hardest part of building a product isn't building — it's deciding what not to build.",
-        "Local, small, and slow is a valid strategy when the goal is learning, not scale.",
-        "Founder thinking compounds: it makes you a better engineer at your day job, not a distracted one.",
-      ],
     },
-    highlights: [
-      "Ongoing founder experiment since 2023",
-      "Customized software for local businesses",
-      "Funds itself; doesn't compete with day-job focus",
-    ],
   },
 ];
 

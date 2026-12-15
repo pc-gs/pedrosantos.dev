@@ -1,0 +1,140 @@
+.landscape-compare {
+  background: #10152d;
+  color: #fff5e3;
+  color-scheme: dark;
+  min-height: 100svh;
+  padding: clamp(18px, 3vw, 44px) 5vw;
+}
+.landscape-compare > div {
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.landscape-compare :is(nav, header, a, [role="group"]) {
+  display: flex;
+  align-items: center;
+}
+.landscape-compare nav,
+.landscape-compare header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.landscape-compare nav {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #39405b;
+}
+.landscape-compare header {
+  margin: clamp(26px, 3vw, 48px) 0 16px;
+}
+.landscape-compare h1 {
+  font-size: clamp(38px, 5vw, 74px);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.landscape-compare a {
+  width: fit-content;
+  gap: 7px;
+  min-height: 44px;
+}
+.landscape-compare :is(a, button, p) {
+  font-size: 15px;
+}
+.landscape-compare a:hover {
+  color: #ffb174;
+}
+.landscape-compare [role="group"] {
+  gap: 24px;
+}
+.landscape-compare button {
+  color: #b1b5cd;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.landscape-compare button:hover {
+  color: #fff5e3;
+}
+.landscape-compare button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: #ffb174;
+}
+.landscape-compare :focus-visible {
+  outline: 2px solid #fff5e3;
+  outline-offset: 3px;
+}
+.panoramas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.panoramas img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/1;
+}
+.overlaid {
+  grid-template-rows: auto auto;
+  gap: 0;
+}
+.overlaid figure {
+  display: contents;
+}
+.overlaid figcaption {
+  grid-row: 1;
+}
+.overlaid figure:last-of-type figcaption {
+  justify-self: end;
+}
+.overlaid img,
+.split-control {
+  grid-area: 2/1/3/3;
+}
+.split-control {
+  position: relative;
+  overflow: hidden;
+}
+.split-control input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  opacity: 0;
+  margin: 0;
+}
+.split-control:focus-within {
+  outline: 2px solid #ffb174;
+  outline-offset: 4px;
+}
+.split-control span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff5e3;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 0;
+  justify-content: center;
+}
+.split-control svg {
+  background: #fff5e3;
+  color: #10152d;
+  border-radius: 50%;
+  padding: 6px;
+}
+.landscape-compare p {
+  color: #b1b5cd;
+  text-align: center;
+  margin-top: 18px;
+}
+@media (max-width: 860px) {
+  .panoramas:not(.overlaid) {
+    grid-template-columns: 1fr;
+  }
+  .landscape-compare header {
+    margin-bottom: 12px;
+  }
+}

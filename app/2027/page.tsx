@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Columns2 } from "lucide-react";
 import { Miniature } from "./miniature";
 import "./chooser.css";
 
@@ -13,16 +13,16 @@ const designs = [
       "A paisagem de Belmonte em pixel art. Os projetos e os textos mais recentes ficam lado a lado.",
   },
   {
-    path: "studio",
-    name: "Studio",
-    summary:
-      "Os projetos em primeiro plano. Escolhe a caneta do Mira e experimenta desenhar sobre o título.",
-  },
-  {
     path: "journal",
     name: "Journal",
     summary:
       "Um caderno de engenharia. Filtra as notas e os artigos ou explora os projetos na coluna lateral.",
+  },
+  {
+    path: "studio",
+    name: "Studio",
+    summary:
+      "Os projetos em primeiro plano. Escolhe a caneta do Mira e experimenta desenhar sobre o título.",
   },
 ];
 
@@ -48,6 +48,11 @@ export default function Compare() {
                 </h2>
                 <p>{d.summary}</p>
               </Link>
+              {d.path === "belmonte" && (
+                <Link href="/2027/paisagem" className="compare-views">
+                  <Columns2 size={16} /> Comparar com a paisagem original
+                </Link>
+              )}
             </li>
           ))}
         </ul>

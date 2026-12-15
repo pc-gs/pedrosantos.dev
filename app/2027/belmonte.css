@@ -75,7 +75,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(48px, 7vw, 100px);
-  padding-block: clamp(25px, 3vw, 54px) clamp(55px, 6.6vw, 95px);
+  padding-block: clamp(25px, 3vw, 54px) clamp(36px, 3.5vw, 56px);
 }
 .shelves .section-line {
   margin-bottom: 5px;
@@ -220,7 +220,7 @@
     height: 64%;
     min-height: 0;
     object-fit: cover;
-    object-position: 90% bottom;
+    object-position: 96.5% bottom;
     mask-image: linear-gradient(transparent, black 24%);
   }
   .shelves {

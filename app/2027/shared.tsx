@@ -72,40 +72,49 @@ export function Colophon({ edition }: { edition: Edition }) {
   );
 }
 
-export function About() {
+const portraits: Record<Edition, { src: string; alt: string }> = {
+  belmonte: {
+    src: "pedro-pixel.webp",
+    alt: "Pixel art of Pedro with a blackbird on his shoulder",
+  },
+  journal: { src: "pedro-ink.webp", alt: "A blue ink portrait of Pedro" },
+  studio: { src: "pedro.jpg", alt: "Pedro Santos" },
+};
+
+export function About({ edition }: { edition: Edition }) {
+  const { src, alt } = portraits[edition];
   return (
-    <section id="about" className="measure biography">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="measure biography"
+    >
       <Image
         unoptimized
-        src="/2027/pedro.jpg"
-        alt="Pedro Santos"
-        width={160}
-        height={160}
+        src={`/2027/${src}`}
+        alt={alt}
+        width={136}
+        height={136}
       />
-      <div>
-        <h2>About me</h2>
-        <p>
-          I started in tech support. I moved into engineering because I wanted
-          to fix the problems people were calling about.
-        </p>
-        <p>
-          These days I work with React and GraphQL from {profile.location}. I
-          also run <a href={profile.founded.url}>Melro.io</a>, where I build
-          software for local businesses. I’m open to remote roles and contract
-          work in European time zones.
-        </p>
-        <div className="connections">
-          <a href={mailto}>
-            <Mail size={17} /> Email me
-          </a>
-          {profile.socials
-            .filter((s) => s.icon === "linkedin" || s.icon === "github")
-            .map((s) => (
-              <a key={s.name} href={s.href}>
-                {s.name} <ArrowUpRight size={16} />
-              </a>
-            ))}
-        </div>
+      <h2 id="about-title">
+        {edition === "journal" ? "About the author" : "About me"}
+      </h2>
+      <p>
+        I started in tech support. Now I build apps for Windows, Linux and macOS
+        with Tauri. Amanda and I run <a href={profile.founded.url}>Melro.io</a>,
+        our independent software studio in Belmonte.
+      </p>
+      <div className="connections">
+        <a href={mailto}>
+          <Mail size={17} /> Email me
+        </a>
+        {profile.socials
+          .filter((s) => s.icon === "linkedin" || s.icon === "github")
+          .map((s) => (
+            <a key={s.name} href={s.href}>
+              {s.name} <ArrowUpRight size={16} />
+            </a>
+          ))}
       </div>
     </section>
   );

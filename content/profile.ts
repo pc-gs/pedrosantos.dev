@@ -25,8 +25,8 @@ export const profile: Profile = {
   founded: {
     name: "Melro.io",
     url: "https://melro.io",
-    role: "Founder & engineer",
+    role: "Co-founder & engineer",
     blurb:
-      "A long-term side experiment — software for local businesses. Not the main headline, but the place where I learn to build like a founder, not just an engineer.",
+      "Amanda and I run an independent software studio in Belmonte, Portugal. We build our own products and take on selected projects for local businesses.",
   },
 };

@@ -105,24 +105,28 @@
 }
 .biography {
   border-top: 1px solid var(--line);
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: clamp(110px, 11vw, 136px) minmax(0, 57ch);
   justify-content: center;
-  gap: clamp(24px, 5vw, 75px);
-  padding-block: clamp(52px, 7vw, 100px);
+  align-items: center;
+  column-gap: clamp(28px, 3.5vw, 54px);
+  padding-block: clamp(30px, 3.2vw, 50px);
 }
 .biography img {
-  width: clamp(92px, 13vw, 160px);
+  grid-row: 1/4;
+  width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+}
+.studio .biography img {
+  width: 85%;
   border-radius: 50%;
 }
 .biography p {
-  margin-top: 16px;
-  max-width: 55ch;
-  font-size: clamp(17px, 1.5vw, 20px);
-  line-height: 1.58;
+  margin-top: 7px;
+  font-size: 17px;
+  line-height: 1.53;
   color: var(--secondary);
+  text-wrap: pretty;
 }
 .biography p a,
 .reading p a {
@@ -132,8 +136,9 @@
 }
 .connections {
   flex-wrap: wrap;
-  gap: 4px 26px;
-  margin-top: 18px;
+  gap: 0 24px;
+  margin-top: 8px;
+  font-size: 15px;
   font-weight: 550;
 }
 .colophon {
@@ -169,7 +174,26 @@
     display: none;
   }
   .biography {
-    flex-direction: column;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 6px 20px;
+  }
+  .biography img {
+    grid-row: auto;
+  }
+  .biography p,
+  .biography .connections {
+    grid-column: 1/-1;
+  }
+  .biography p {
+    font-size: 16px;
+  }
+  .connections {
+    gap: 0 18px;
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .connections a {
+    gap: 4px;
   }
   .colophon {
     gap: 0 18px;

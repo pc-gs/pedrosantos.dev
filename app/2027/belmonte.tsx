@@ -55,7 +55,7 @@ export function Belmonte() {
     <>
       <div className="valley">
         <Image
-          src="/2027/belmonte.webp"
+          src="/2027/belmonte-serra.webp"
           priority
           unoptimized
           width={2172}
@@ -74,7 +74,7 @@ export function Belmonte() {
         <div className="intro measure">
           <h1>Pedro Santos</h1>
           <p>
-            I’m a software engineer in Portugal. I build Mac apps
+            I’m a software engineer in Portugal. I build apps
             <br className="wide-break" /> and write about the code behind them.
           </p>
         </div>
@@ -125,7 +125,7 @@ export function Belmonte() {
             ))}
           </Shelf>
         </div>
-        <About />
+        <About edition="belmonte" />
       </main>
     </>
   );

@@ -107,3 +107,21 @@
     font-size: 14px;
   }
 }
+
+.chooser li > .compare-views {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #abadac;
+}
+.chooser .compare-views:hover {
+  color: #1847f8;
+  text-decoration-color: currentColor;
+}
