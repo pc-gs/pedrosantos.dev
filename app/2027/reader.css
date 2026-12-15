@@ -1,0 +1,217 @@
+.reader-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.reader-nav a,
+.repo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 550;
+}
+.reader-nav a:hover,
+.related a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.reader-nav a:last-child {
+  font-family: var(--title);
+  font-size: 23px;
+}
+.belmonte .reader-nav a:last-child {
+  font-size: 32px;
+  font-weight: 400;
+}
+.reading.measure {
+  max-width: 700px;
+  padding-block: clamp(54px, 7vw, 100px);
+}
+.reading h1 {
+  font-size: clamp(42px, 5vw, 71px);
+  letter-spacing: -0.04em;
+  font-weight: 540;
+  overflow-wrap: anywhere;
+  line-height: 1.04;
+}
+.reading .story-label {
+  font-size: 14px;
+  color: var(--secondary);
+  margin-bottom: 20px;
+}
+.reading .project-title {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.reading .project-title img {
+  flex: none;
+}
+.reading .lead {
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.45;
+  margin: 22px 0;
+  text-wrap: pretty;
+  letter-spacing: -0.015em;
+}
+.repo-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.reading .repo {
+  width: fit-content;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 15px var(--text);
+  padding: 0 18px;
+  border-radius: 6px;
+  min-height: 46px;
+}
+.reading .repo:hover {
+  background: var(--accent);
+}
+.reading .repo:focus-visible {
+  outline-color: var(--ink);
+}
+.reader-body {
+  font: 400 clamp(17px, 1.5vw, 19px)/1.73 var(--text);
+  margin-top: 42px;
+  overflow-wrap: anywhere;
+}
+.reader-body :is(p, ul, ol, pre, blockquote) {
+  margin-block: 1.2em;
+}
+.reader-body :is(ul, ol) {
+  padding-left: 1.3em;
+  list-style: revert;
+}
+.reader-body li + li {
+  margin-top: 0.6em;
+}
+.reader-body h2 {
+  font-size: clamp(28px, 2.4vw, 36px);
+  margin-top: 1.6em;
+  letter-spacing: -0.035em;
+  font-weight: 530;
+  line-height: 1.12;
+}
+.reader-body h3 {
+  margin-top: 1.6em;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.reader-body code {
+  background: var(--muted);
+  font:
+    0.85em/1.6 var(--font-jetbrains),
+    monospace;
+  padding: 0.08em 0.25em;
+  border-radius: 3px;
+}
+.reader-body pre {
+  background: var(--muted);
+  padding: 20px;
+  overflow: auto;
+  border-radius: 8px;
+  white-space: pre;
+}
+.reader-body pre code {
+  padding: 0;
+  background: transparent;
+}
+.reader-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reading blockquote {
+  margin: 1.25em 0;
+  padding-left: 1.25em;
+  border-left: 2px solid var(--accent);
+}
+.byline {
+  margin: 32px 0;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.byline summary {
+  color: var(--ink);
+  padding-block: 10px;
+  font-weight: 500;
+}
+.byline p + p {
+  margin-top: 12px;
+}
+.related {
+  margin-top: 64px;
+}
+.related a {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  padding: 22px 0;
+  font-weight: 500;
+}
+.related svg {
+  flex-shrink: 0;
+}
+.journal .reading h1 {
+  font-weight: 450;
+}
+.journal .reading .lead,
+.journal .reader-body {
+  font-family: var(--title);
+  font-size: clamp(20px, 1.8vw, 23px);
+  line-height: 1.57;
+}
+.journal .reader-body code {
+  font-size: 0.72em;
+}
+.journal .reader-body h2 {
+  font-weight: 500;
+  letter-spacing: -0.022em;
+}
+.belmonte .reading h1 {
+  font-weight: 400;
+  font-size: clamp(54px, 7vw, 90px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+.belmonte .reader-body h2 {
+  font-family: var(--text);
+  font-size: clamp(24px, 2vw, 29px);
+  font-weight: 570;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+@media (max-width: 580px) {
+  .reading .project-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .reader-nav {
+    padding-block: 14px;
+  }
+}
+
+.toolbar-image {
+  margin-top: 42px;
+}
+.toolbar-image img {
+  border-radius: 8px;
+  width: 100%;
+}
+.toolbar-image figcaption {
+  font-size: 14px;
+  color: var(--secondary);
+  margin-top: 10px;
+}

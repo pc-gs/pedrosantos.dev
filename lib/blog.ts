@@ -45,7 +45,8 @@ function loadPostFile(fileName: string): BlogPost | null {
   const date = fm.date ?? "";
 
   const process =
-    fm.process && (fm.process.notes || fm.process.prompts?.length || fm.process.humanEdit)
+    fm.process &&
+    (fm.process.notes || fm.process.prompts?.length || fm.process.humanEdit)
       ? {
           notes: fm.process.notes ?? "",
           prompts: Array.isArray(fm.process.prompts) ? fm.process.prompts : [],
@@ -68,7 +69,9 @@ function loadPostFile(fileName: string): BlogPost | null {
   };
 }
 
-export function getAllPosts(): BlogPost[] {
+export function getAllPosts({
+  previewSlug,
+}: { previewSlug?: string } = {}): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md"));
@@ -76,7 +79,12 @@ export function getAllPosts(): BlogPost[] {
   const posts = files
     .map((f) => loadPostFile(f))
     .filter((p): p is BlogPost => p !== null)
-    .filter((p) => (process.env.NODE_ENV === "production" ? !p.draft : true))
+    .filter(
+      (p) =>
+        !p.draft ||
+        p.slug === previewSlug ||
+        process.env.NODE_ENV !== "production",
+    )
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return posts;

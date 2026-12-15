@@ -1,0 +1,238 @@
+.belmonte {
+  --paper: #10152d;
+  --ink: #fff5e3;
+  --accent: #ffb174;
+  --title: var(--pixel), monospace;
+  --secondary: #b1b5cd;
+  --line: #2c324a;
+  --measure: 1120px;
+  color-scheme: dark;
+}
+.valley {
+  position: relative;
+  isolation: isolate;
+  color: #12162d;
+  background: #ffaa80;
+  min-height: clamp(465px, 35vw, 675px);
+}
+.landscape {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, black 16%);
+  pointer-events: none;
+}
+.valley::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -1px;
+  height: 3%;
+  background: linear-gradient(transparent, var(--paper) 93%);
+}
+.village {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 14px;
+}
+.village time {
+  font: 500 13px var(--font-jetbrains);
+  margin-left: 7px;
+  opacity: 0.8;
+}
+.blackbird {
+  width: 44px;
+  height: 34px;
+}
+.valley .folio-top nav {
+  margin-left: auto;
+}
+.valley .github-link {
+  margin-left: clamp(14px, 2.4vw, 36px);
+}
+.valley .intro {
+  padding-top: clamp(20px, 2.1vw, 38px);
+}
+.valley h1 {
+  font-size: clamp(94px, 8.9vw, 154px);
+  line-height: 0.81;
+  letter-spacing: 0;
+}
+.valley p {
+  font-size: clamp(17px, 1.43vw, 23px);
+  line-height: 1.43;
+  font-weight: 500;
+  letter-spacing: -0.023em;
+  margin-top: 13px;
+  text-wrap: pretty;
+}
+.shelves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 7vw, 100px);
+  padding-block: clamp(25px, 3vw, 54px) clamp(55px, 6.6vw, 95px);
+}
+.shelves .section-line {
+  margin-bottom: 5px;
+}
+.belmonte h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 42px;
+}
+.shelves h2 svg {
+  color: var(--accent);
+}
+.shelves .text-action {
+  color: var(--secondary);
+  gap: 4px;
+}
+.shelves .text-action:hover,
+.pixel-row:hover h3,
+.pixel-row:hover > svg {
+  color: var(--accent);
+}
+.shelves li + li {
+  border-top: 1px solid var(--line);
+}
+.pixel-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 100px;
+  padding-block: 19px;
+}
+.pixel-row h3 {
+  font: 550 clamp(17px, 1.3vw, 20px)/1.28 var(--text);
+  letter-spacing: -0.02em;
+  transition: color 0.18s;
+}
+.pixel-row p {
+  margin-top: 5px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+.pixel-row > svg {
+  margin-left: auto;
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+#writing .pixel-row p {
+  font-size: 13px;
+  margin-top: 7px;
+}
+@media (min-width: 1900px) {
+  .valley {
+    min-height: 33.333vw;
+  }
+  .valley .intro {
+    padding-top: 3vw;
+  }
+}
+@media (max-width: 1020px) {
+  .valley {
+    min-height: 430px;
+  }
+  .valley .intro {
+    padding-top: 17px;
+  }
+  .valley p {
+    font-size: 16px;
+  }
+  .valley h1 {
+    font-size: 9.6vw;
+  }
+  .village span {
+    display: none;
+  }
+  .shelves {
+    gap: 38px;
+  }
+  .pixel-row {
+    gap: 13px;
+  }
+  .pixel-row p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .shelves {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .shelves .pixel-row {
+    min-height: 86px;
+    padding-block: 16px;
+  }
+  .valley {
+    min-height: 415px;
+  }
+  .valley h1 {
+    font-size: 11vw;
+  }
+  .valley .folio-top nav {
+    margin: auto;
+  }
+  .valley p {
+    max-width: 44ch;
+  }
+  .wide-break {
+    display: none;
+  }
+  .valley .github-link {
+    margin: 0;
+  }
+  .landscape {
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+}
+@media (max-width: 620px) {
+  .valley {
+    min-height: clamp(455px, 95vw, 510px);
+  }
+  .valley h1 {
+    font-size: 17vw;
+    line-height: 0.9;
+  }
+  .valley p {
+    font-size: 16px;
+    max-width: 34ch;
+    margin-top: 13px;
+    line-height: 1.48;
+  }
+  .blackbird {
+    width: 36px;
+  }
+  .valley .intro {
+    padding-top: 20px;
+  }
+  .landscape {
+    height: 64%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 90% bottom;
+    mask-image: linear-gradient(transparent, black 24%);
+  }
+  .shelves {
+    padding-top: 20px;
+  }
+  .belmonte h2 {
+    font-size: 37px;
+  }
+  .pixel-row h3 {
+    font-size: 17px;
+  }
+  .pixel-row > svg {
+    width: 16px;
+  }
+}

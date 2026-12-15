@@ -1,21 +1,24 @@
 ---
-title: "TIL: `satisfy` says 'check me, don't change me'"
-description: "The difference between `as` and `satisfy` in TypeScript, in one sentence I finally got right."
+title: "What TypeScript keeps when you use satisfies"
+description: "How I check a theme against a type and keep the exact brand colour."
 date: "2026-08-27"
 tags: ["typescript", "til"]
-aiAssisted: false
+aiAssisted: true
 ---
 
-`satisfy` validates that a value matches a type **without widening it**. That's the whole trick:
+I want TypeScript to catch a misspelled colour name in my theme. I also want it to remember the exact value of each colour.
 
 ```ts
+type Colour = "brand" | "background";
+
 const theme = {
   brand: "#2b5aa8",
   background: "#faf6ef",
-} satisfies Record<string, string>;
-// theme.brand is still the literal "#2b5aa8", but a typo would be a compile error
+} as const satisfies Record<Colour, string>;
+
+type Brand = typeof theme.brand; // "#2b5aa8"
 ```
 
-With `as`, you're telling the compiler to shut up. With `satisfy`, you're asking it to check your work and then leave the value's precise type alone. Perfect for config objects, route maps, design tokens — anywhere I want both safety *and* narrow types.
+The two operators do different jobs here. `as const` keeps the literal values and makes the properties readonly. `satisfies` checks the object against the required keys and value types. Change `brand` to `brnad` and the compiler points to the typo.
 
-Ten years of JavaScript and this one still took me embarrassingly long to internalize.
+If I give the variable a `Record<Colour, string>` annotation instead, the type I get back for `theme.brand` is just `string`. That difference matters when another part of the app depends on the exact set of values.
