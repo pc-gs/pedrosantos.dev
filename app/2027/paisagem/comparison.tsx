@@ -7,12 +7,12 @@ import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 const views = [
   {
     src: "/2027/belmonte.webp",
-    title: "Original",
+    title: "Original · em uso",
     description: "Rio no vale e bandeira na torre do castelo ao pôr do sol.",
   },
   {
     src: "/2027/belmonte-serra.webp",
-    title: "Nova versão",
+    title: "Alternativa",
     description:
       "Campos no vale, casas de telha e torre de pedra sobre a encosta.",
   },
@@ -70,7 +70,7 @@ export function Comparison() {
               value={split}
               aria-label="Parte visível da paisagem original"
               aria-valuetext={
-                split + "% da original, " + (100 - split) + "% da nova versão"
+                split + "% da original, " + (100 - split) + "% da alternativa"
               }
               onChange={(event) => setSplit(event.target.valueAsNumber)}
             />

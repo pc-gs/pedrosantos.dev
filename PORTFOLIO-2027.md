@@ -13,7 +13,7 @@ bun run dev --hostname 127.0.0.1 --port 3277
 
 | Versão | O que experimentar | O que privilegia |
 | --- | --- | --- |
-| Belmonte | Expande as listas de projetos e escrita. Abre o Mira e segue para o artigo. | Identidade pessoal e acesso rápido ao conteúdo recente |
+| Belmonte | Pesquisa projetos pela tecnologia e filtra artigos e notas. Abre o Mira e segue para o artigo. | Identidade pessoal e acesso rápido ao conteúdo recente |
 | Studio | Ativa a caneta ou o marcador e desenha no título. Experimenta desfazer, limpar e voltar ao cursor. | Uma amostra da interação do Mira e acesso direto ao código |
 | Journal | Alterna entre notas e artigos, abre um texto e segue para a leitura seguinte. | Escrita técnica e consulta do arquivo |
 
@@ -21,9 +21,11 @@ bun run dev --hostname 127.0.0.1 --port 3277
 
 [Comparar as duas paisagens](http://127.0.0.1:3277/2027/paisagem) permite ver as capas em paralelo ou sobrepô-las e arrastar a divisória. Cada legenda abre a ilustração no tamanho original. O commit local `1666fec` guarda as três propostas iniciais completas.
 
-A capa inicial continua em [belmonte.webp](public/2027/belmonte.webp). A [revisão](public/2027/belmonte-serra.webp) mantém a luz do entardecer e a escala do casario. As fotografias, o vídeo de drone e a [Melro](https://melro.io/#about) serviram de referência para os campos e a muralha de pedra sem bandeiras. A fachada branca voltada para a Covilhã fica fora do enquadramento. A vista é uma interpretação em pixel art.
+A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua em [belmonte.webp](public/2027/belmonte.webp). A [alternativa](public/2027/belmonte-serra.webp) mantém a luz do entardecer e a escala do casario. As fotografias, o vídeo de drone e a [Melro](https://melro.io/#about) serviram de referência para os campos e a muralha de pedra sem bandeiras. A fachada branca voltada para a Covilhã fica fora do enquadramento. A vista é uma interpretação em pixel art.
 
-Os retratos do Belmonte e do Journal partem da mesma fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
+[Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. O rodapé e o melro respeitam a preferência do sistema por movimento reduzido.
+
+O retrato a preto e branco do Belmonte e o retrato a tinta azul do Journal partem da fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
 
 ## Publicar um projeto e contar a história
 

@@ -14,7 +14,7 @@ import {
   type Edition,
   type Entry,
 } from "../../../data";
-import { AppIcon } from "../../../shared";
+import { AppIcon, BelmonteNav } from "../../../shared";
 import "../../../reader.css";
 
 type Path = { edition: Edition; kind: string; slug: string };
@@ -111,8 +111,12 @@ function Piece({ item, home }: { item: Entry; home: string }) {
   const notes = item.kind === "blog" ? item.process : undefined;
   const prompts =
     item.kind === "log" && item.prompt ? [item.prompt] : notes?.prompts;
+  const notesLink =
+    home === "/2027/belmonte"
+      ? home + "/writing?filter=log"
+      : home + "#writing";
   const body = item.body
-    .replaceAll('href="/log"', `href="${home}#writing"`)
+    .replaceAll('href="/log"', `href="${notesLink}"`)
     .replaceAll('href="/contact"', `href="${mailto}"`);
   return (
     <>
@@ -160,13 +164,20 @@ export default async function Story({ params }: Props) {
   const mira = projects && slug === "mira";
   return (
     <>
-      <nav className="reader-nav measure" aria-label="Portfolio">
-        <Link href={back}>
-          <ArrowLeft size={17} />
-          {projects ? "Projects" : "Writing"}
-        </Link>
-        <Link href={home}>Pedro Santos</Link>
-      </nav>
+      {edition === "belmonte" ? (
+        <>
+          <BelmonteNav active={projects ? "projects" : "writing"} />
+          <div className="reading-progress" aria-hidden="true" />
+        </>
+      ) : (
+        <nav className="reader-nav measure" aria-label="Portfolio">
+          <Link href={back}>
+            <ArrowLeft size={17} />
+            {projects ? "Projects" : "Writing"}
+          </Link>
+          <Link href={home}>Pedro Santos</Link>
+        </nav>
+      )}
       <main className="reading measure" id="content">
         <article>
           {"caseStudy" in item ? (
@@ -191,6 +202,12 @@ export default async function Story({ params }: Props) {
           {list.length > 1 && next && (
             <Link href={nextLink}>
               Next {projects ? "project" : "read"} · {next.title}
+              <ArrowRight />
+            </Link>
+          )}
+          {edition === "belmonte" && (
+            <Link href={projects ? home + "/projects" : home + "/writing"}>
+              {projects ? "All projects" : "All writing"}
               <ArrowRight />
             </Link>
           )}

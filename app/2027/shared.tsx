@@ -12,21 +12,39 @@ import {
   BookOpen,
 } from "lucide-react";
 import Image from "next/image";
+import { Blackbird } from "./blackbird";
 import { profile } from "@/content/profile";
 import { github, mailto, type Edition } from "./data";
 
 export function Navigation({
   edition,
   children,
+  active,
 }: {
   edition: Edition;
   children: React.ReactNode;
+  active?: "projects" | "writing";
 }) {
   return (
     <header className="folio-top measure">
       {children}
       <nav aria-label="Main">
-        {edition === "journal" ? (
+        {edition === "belmonte" ? (
+          <>
+            <Link
+              href="/2027/belmonte/projects"
+              aria-current={active === "projects" ? "page" : undefined}
+            >
+              Projects
+            </Link>
+            <Link
+              href="/2027/belmonte/writing"
+              aria-current={active === "writing" ? "page" : undefined}
+            >
+              Writing
+            </Link>
+          </>
+        ) : edition === "journal" ? (
           <>
             <a href="#writing">Writing</a>
             <a href="#projects">Projects</a>
@@ -37,7 +55,11 @@ export function Navigation({
             <a href="#writing">Writing</a>
           </>
         )}
-        <a href="#about">About</a>
+        {active ? (
+          <Link href="/2027/belmonte#about">About</Link>
+        ) : (
+          <a href="#about">About</a>
+        )}
       </nav>
       <a
         href={github}
@@ -52,7 +74,52 @@ export function Navigation({
   );
 }
 
+export function BelmonteNav({ active }: { active: "projects" | "writing" }) {
+  return (
+    <Navigation edition="belmonte" active={active}>
+      <Link
+        href="/2027/belmonte"
+        className="home-bird"
+        aria-label="Pedro Santos, home"
+      >
+        <Blackbird />
+        <span>Pedro Santos</span>
+      </Link>
+    </Navigation>
+  );
+}
+
 export function Colophon({ edition }: { edition: Edition }) {
+  if (edition === "belmonte")
+    return (
+      <footer className="meadow-footer">
+        <div className="measure">
+          <nav aria-label="Footer">
+            <Link href="/2027/belmonte">{profile.name}</Link>
+            <Link href="/2027/belmonte/projects">Projects</Link>
+            <Link href="/2027/belmonte/writing">Writing</Link>
+          </nav>
+          <div className="feeds">
+            <a href="/rss.xml">
+              <Rss size={14} /> Essays
+            </a>
+            <a href="/log/feed.xml">
+              <Rss size={14} /> Notes
+            </a>
+          </div>
+          <a className="up" href="#top">
+            Back to top <ArrowUp size={16} />
+          </a>
+        </div>
+        <div className="meadow" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </footer>
+    );
   return (
     <footer className="measure colophon">
       <Link href={`/2027/${edition}`}>{profile.name}</Link>
@@ -74,8 +141,8 @@ export function Colophon({ edition }: { edition: Edition }) {
 
 const portraits: Record<Edition, { src: string; alt: string }> = {
   belmonte: {
-    src: "pedro-pixel.webp",
-    alt: "Pixel art of Pedro with a blackbird on his shoulder",
+    src: "pedro-melro.webp",
+    alt: "Ink portrait of Pedro with a blackbird on his shoulder",
   },
   journal: { src: "pedro-ink.webp", alt: "A blue ink portrait of Pedro" },
   studio: { src: "pedro.jpg", alt: "Pedro Santos" },

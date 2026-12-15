@@ -3,26 +3,9 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { About, Navigation, AppIcon } from "./shared";
 import { getPreviews, work, dateLabel } from "./data";
-import { LocalTime, Shelf } from "./shelf";
+import { LocalTime } from "./local-time";
 
-function Blackbird() {
-  return (
-    <svg
-      viewBox="0 0 25 19"
-      className="blackbird"
-      aria-hidden="true"
-      shapeRendering="crispEdges"
-    >
-      <path
-        fill="currentColor"
-        d="M13 1h6v1h2v2h1v5h-2v3h-2v2h-4v2h2v1h-4v-3h-2v2h1v1H7v-1h1v-3H6v-2H4v-1H2V8H0V6h3v1h3v1h2V6h3V3h2z"
-      />
-      <path d="M7 10h4V9h3V7h-3v1H9v1H7z" fill="#484567" />
-      <path fill="#fff3cd" d="M17 3h2v2h-2z" />
-      <path fill="#cb4c14" d="M21 5h2v1h2v1h-4z" />
-    </svg>
-  );
-}
+import { Blackbird } from "./blackbird";
 
 function Glyph({ folder = false }: { folder?: boolean }) {
   return (
@@ -49,13 +32,49 @@ function Glyph({ folder = false }: { folder?: boolean }) {
   );
 }
 
+function Shelf({
+  id,
+  title,
+  count,
+  children,
+}: {
+  id: "projects" | "writing";
+  title: string;
+  count: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-label={title}>
+      <div className="section-line">
+        <h2>
+          <Glyph folder={id === "projects"} />
+          {title}
+        </h2>
+        <Link
+          className="text-action"
+          href={"/2027/belmonte/" + id}
+          aria-label={
+            "View all " +
+            count +
+            " " +
+            (id === "projects" ? "projects" : "posts")
+          }
+        >
+          View all {count} <ArrowRight size={16} />
+        </Link>
+      </div>
+      <ul>{children}</ul>
+    </section>
+  );
+}
+
 export function Belmonte() {
   const writing = getPreviews();
   return (
     <>
       <div className="valley">
         <Image
-          src="/2027/belmonte-serra.webp"
+          src="/2027/belmonte.webp"
           priority
           unoptimized
           width={2172}
@@ -81,13 +100,8 @@ export function Belmonte() {
       </div>
       <main id="content">
         <div className="shelves measure">
-          <Shelf
-            id="projects"
-            title="Projects"
-            glyph={<Glyph folder />}
-            limit={3}
-          >
-            {work.map((item) => (
+          <Shelf id="projects" title="Projects" count={work.length}>
+            {work.slice(0, 3).map((item) => (
               <li key={item.slug}>
                 <Link
                   className="pixel-row"
@@ -103,8 +117,8 @@ export function Belmonte() {
               </li>
             ))}
           </Shelf>
-          <Shelf id="writing" title="Writing" glyph={<Glyph />} limit={3}>
-            {writing.map((item) => (
+          <Shelf id="writing" title="Writing" count={writing.length}>
+            {writing.slice(0, 3).map((item) => (
               <li key={item.slug}>
                 <Link
                   className="pixel-row"
@@ -116,7 +130,8 @@ export function Belmonte() {
                       <time dateTime={item.date}>
                         {dateLabel(item.date, true)}
                       </time>{" "}
-                      · {item.readingTime}
+                      · {item.kind === "blog" ? "Essay" : "Note"} ·{" "}
+                      {item.readingTime}
                     </p>
                   </div>
                   <ArrowRight aria-hidden="true" size={18} />

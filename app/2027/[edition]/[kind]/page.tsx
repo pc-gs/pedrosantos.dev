@@ -1,0 +1,128 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { dateLabel, getWriting, work, type Edition } from "../../data";
+import { AppIcon, BelmonteNav } from "../../shared";
+import { ArchiveList, type ArchiveRow } from "../../archive-list";
+import "../../archive.css";
+
+type Props = { params: Promise<{ edition: Edition; kind: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [
+    { edition: "belmonte", kind: "projects" },
+    { edition: "belmonte", kind: "writing" },
+  ];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { kind } = await params;
+  return {
+    title: kind === "projects" ? "Projects" : "Writing",
+    alternates: { canonical: null },
+  };
+}
+
+const projectFilters = {
+  ongoing: "In progress",
+  experimental: "Experimental",
+  shipped: "Shipped",
+  archived: "Archived",
+};
+const writingFilters = { blog: "Essays", log: "Notes" };
+
+function projectRows(): ArchiveRow[] {
+  return work.map((project) => {
+    const source = project.links.find((link) => link.kind === "source");
+    return {
+      id: project.slug,
+      category: project.status,
+      keywords: [
+        project.title,
+        project.tagline,
+        project.summary,
+        ...project.stack,
+        ...project.tags,
+      ].join(" "),
+      content: (
+        <>
+          <Link
+            href={"/2027/belmonte/work/" + project.slug}
+            className="archive-entry"
+          >
+            <AppIcon slug={project.slug} />
+            <div>
+              <h2>
+                {project.title} <ArrowRight size={16} />
+              </h2>
+              <p>{project.tagline}</p>
+              <small>
+                {projectFilters[project.status]} · {project.stack.join(" / ")}
+              </small>
+            </div>
+          </Link>
+          {source && (
+            <a
+              className="source-link"
+              href={source.href}
+              aria-label={project.title + " on GitHub"}
+            >
+              <Github size={18} />
+              <span>GitHub</span>
+              <ArrowUpRight size={14} />
+            </a>
+          )}
+        </>
+      ),
+    };
+  });
+}
+
+function writingRows(): ArchiveRow[] {
+  return getWriting().map((entry) => ({
+    id: entry.kind + "/" + entry.slug,
+    category: entry.kind,
+    keywords: [entry.title, entry.description, ...entry.tags, entry.date].join(
+      " ",
+    ),
+    content: (
+      <Link
+        href={"/2027/belmonte/" + entry.kind + "/" + entry.slug}
+        className="archive-entry"
+      >
+        <div>
+          <small>
+            <time dateTime={entry.date}>{dateLabel(entry.date, true)}</time> ·{" "}
+            {entry.kind === "blog" ? "Essay" : "Note"} · {entry.readingTime}
+          </small>
+          <h2>{entry.title}</h2>
+          <p>{entry.description}</p>
+        </div>
+        <ArrowRight size={18} />
+      </Link>
+    ),
+  }));
+}
+
+export default async function Archive({ params }: Props) {
+  const { edition, kind } = await params;
+  if (edition !== "belmonte" || (kind !== "projects" && kind !== "writing"))
+    notFound();
+  const projects = kind === "projects";
+  return (
+    <>
+      <BelmonteNav active={kind} />
+      <main id="content" className="archive measure">
+        <h1>{projects ? "Projects" : "Writing"}</h1>
+        <ArchiveList
+          key={kind}
+          filters={projects ? projectFilters : writingFilters}
+          rows={projects ? projectRows() : writingRows()}
+          section={kind}
+        />
+      </main>
+    </>
+  );
+}

@@ -50,7 +50,7 @@ export default function Compare() {
               </Link>
               {d.path === "belmonte" && (
                 <Link href="/2027/paisagem" className="compare-views">
-                  <Columns2 size={16} /> Comparar com a paisagem original
+                  <Columns2 size={16} /> Comparar as duas paisagens
                 </Link>
               )}
             </li>

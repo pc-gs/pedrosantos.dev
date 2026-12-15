@@ -18,9 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "Pedro Santos — Software Engineer",
       images: [
         "/2027/" +
-          { belmonte: "belmonte-serra", studio: "key", journal: "etch" }[
-            edition
-          ] +
+          { belmonte: "belmonte", studio: "key", journal: "etch" }[edition] +
           ".webp",
       ],
     },
