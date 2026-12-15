@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { dateLabel, getWriting, work, type Edition } from "../../data";
+import { dateLabel, getWriting, belmonteWork, type Edition } from "../../data";
 import { AppIcon, BelmonteNav } from "../../shared";
 import { ArchiveList, type ArchiveRow } from "../../archive-list";
 import "../../archive.css";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const projectFilters = {
-  ongoing: "In progress",
+  ongoing: "Active",
   experimental: "Experimental",
   shipped: "Shipped",
   archived: "Archived",
@@ -34,7 +34,7 @@ const projectFilters = {
 const writingFilters = { blog: "Essays", log: "Notes" };
 
 function projectRows(): ArchiveRow[] {
-  return work.map((project) => {
+  return belmonteWork.map((project) => {
     const source = project.links.find((link) => link.kind === "source");
     return {
       id: project.slug,

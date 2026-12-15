@@ -9,6 +9,14 @@ export type Edition = (typeof editions)[number];
 export const github = profile.socials.find((s) => s.icon === "github")!.href;
 export const mailto = "mailto:" + profile.email;
 export const work = getAllProjects();
+// Keep the same reading order on the landing page, in the archive and in “Next project”.
+const activeWork = work.filter((p) => p.status === "ongoing");
+export const belmonteWork = [
+  ...activeWork,
+  ...work.filter((p) => p.status !== "ongoing"),
+];
+export const belmontePicks = activeWork.slice(0, 2);
+export const demoProject = belmontePicks.find((p) => p.slug === "mira");
 export const draft = "inside-mira";
 
 export function getWriting() {

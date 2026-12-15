@@ -7,6 +7,8 @@ import { renderMarkdown } from "@/lib/markdown";
 import type { Project } from "@/lib/types";
 import {
   getWriting,
+  belmonteWork,
+  demoProject,
   work,
   dateLabel,
   draft,
@@ -51,7 +53,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function CaseStudy({ project }: { project: Project }) {
+function CaseStudy({
+  project,
+  edition,
+}: {
+  project: Project;
+  edition: Edition;
+}) {
   const { caseStudy, stack, links, title, slug, period } = project;
   return (
     <>
@@ -64,6 +72,11 @@ function CaseStudy({ project }: { project: Project }) {
       </div>
       <p className="lead">{project.summary}</p>
       <div className="repo-links">
+        {edition === "belmonte" && slug === demoProject?.slug && (
+          <Link className="repo" href="/2027/belmonte#demo">
+            Try the demo <ArrowRight size={17} />
+          </Link>
+        )}
         {links.map((link) => (
           <a key={link.href} className="repo" href={link.href}>
             {link.kind === "source" ? (
@@ -150,7 +163,8 @@ export default async function Story({ params }: Props) {
   const home = "/2027/" + edition;
   const projects = kind === "work";
   const back = home + (projects ? "#projects" : "#writing");
-  const list = projects ? work : getWriting();
+  const projectList = edition === "belmonte" ? belmonteWork : work;
+  const list = projects ? projectList : getWriting();
   const next =
     list[
       (list.findIndex(
@@ -181,7 +195,7 @@ export default async function Story({ params }: Props) {
       <main className="reading measure" id="content">
         <article>
           {"caseStudy" in item ? (
-            <CaseStudy project={item} />
+            <CaseStudy project={item} edition={edition} />
           ) : (
             <Piece item={item} home={home} />
           )}

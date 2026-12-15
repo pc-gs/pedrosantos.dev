@@ -1,3 +1,4 @@
+import { Flock } from "./blackbird";
 // Coordinates use the original 2172 × 724 panorama. The mobile crop sees
 // the eastern end of the ridge, just below the sun.
 function Turbine({
@@ -44,6 +45,12 @@ function Turbine({
 export function WindFarm() {
   return (
     <svg aria-hidden="true" viewBox="0 0 2172 724" className="wind-farm">
+      <Flock />
+      <g className="river-glints" fill="#ffefb0" shapeRendering="crispEdges">
+        <path d="M789 652h13v3h-13zM817 647h7v2h-7zM719 619h16v2h-16z" />
+        <path d="M741 673h16v3h-16zM774 656h9v2h-9zM824 629h12v2h-12z" />
+        <path d="M723 666h14v2h-14zM875 598h18v2h-18zM814 645h9v2h-9z" />
+      </g>
       <g className="west-ridge">
         <Turbine x={988} y={478} scale={0.82} period={8.8} offset={2.2} />
         <Turbine x={1086} y={456} scale={1.02} period={9.8} offset={0.5} />

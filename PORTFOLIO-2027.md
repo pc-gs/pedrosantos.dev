@@ -25,13 +25,21 @@ A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua 
 
 [Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. O rodapé e o melro respeitam a preferência do sistema por movimento reduzido.
 
-As eólicas são uma camada SVG sobre a capa original. O botão do melro no topo pausa as animações. Ao chegar ao rodapé, o melro atravessa o vale até à calçada de pedra. O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
+A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O campo `status: "ongoing"` em [content/projects.ts](content/projects.ts) identifica o trabalho atual. Hoje são Mira e Melro.io. Os projetos anteriores mantêm as páginas individuais e os links para o código. Quando só se conhece o ano de início, a página indica “Started in” sem atribuir uma data de fim.
+
+“Writing” dá prioridade às duas publicações técnicas mais recentes. Um artigo ou nota com a etiqueta `meta` aparece no arquivo completo, acessível em “View all”. O destaque do Mira inclui a demonstração enquanto o projeto estiver entre os dois primeiros ativos.
+
+[Experimentar o Mira](http://127.0.0.1:3277/2027/belmonte#demo) abre uma demonstração de desenho no navegador. Escolhe uma cor e traça o caminho da ponte ao castelo com o rato ou o dedo. Para voltar a deslocar a página sobre o mapa, escolhe a seta ou prime Esc. O desenho fica apenas na página e desaparece ao recarregar.
+
+As eólicas, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. O botão no canto inferior direito da paisagem pausa as animações. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
+
+O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
 
 O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, com o cabelo preso e o melro no ombro. Apenas a ilustração é distribuída com o site. O retrato a tinta azul do Journal parte da fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
 
 ## Publicar um projeto e contar a história
 
-1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. O Studio destaca os primeiros dois projetos com `featured: true`.
+1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. Usa `status: "ongoing"` para trabalho ativo em Belmonte. O Studio destaca os primeiros dois projetos com `featured: true`, mesmo que já tenham sido concluídos.
 2. Faz a descrição responder a uma pergunta simples. O que consegue fazer alguém que abre a aplicação pela primeira vez? No estudo de caso, explica o problema, uma decisão técnica e o resultado que conseguiste observar.
 3. Para uma nota curta, cria um ficheiro em [content/log](content/log). Para um artigo, usa [content/blog](content/blog). O nome do ficheiro determina o endereço. Usa a data real, em formato `YYYY-MM-DD`, entre aspas. Inclui no texto uma ligação para o ficheiro ou exemplo que o leitor pode experimentar.
 4. Faz a revisão antes de remover `draft: true`. O [artigo sobre o Mira](content/blog/inside-mira.md) permanece um rascunho. É a única exceção incluída nas três prévias de produção, definida em [data.ts](app/2027/data.ts). O blog e o RSS públicos continuam a excluí-lo em produção. O modo de desenvolvimento já mostrava rascunhos no site antigo.
@@ -47,7 +55,7 @@ Ao promover uma versão, leva a capa e o leitor para as rotas públicas existent
 
 Usei a [pesquisa pública de portfólios ilustrados no Pinterest](https://www.pinterest.com/search/pins/?q=personal%20portfolio%20web%20design%20illustration) para comparar a composição de capas, o contraste entre tipografia e desenho e a apresentação de projetos. O pedido de início de sessão limitou a consulta às prévias visíveis. As ilustrações da paisagem, do computador, das colinas e da tecla são originais, geradas para este estudo. A paisagem interpreta Belmonte de forma livre. A imagem da tecla representa a funcionalidade de ditado.
 
-A foto vem do [perfil público de Pedro](https://github.com/pc-gs). Os ícones e a imagem da barra do Mira vêm de [Mira](https://github.com/pc-gs/MIRA) e [Cordel](https://github.com/pc-gs/Cordel). O [desafio bilingue](https://github.com/pc-gs/100-dias-de-claude-code) é apresentado como projeto em curso.
+A foto vem do [perfil público de Pedro](https://github.com/pc-gs). Os ícones e a imagem da barra do Mira vêm de [Mira](https://github.com/pc-gs/MIRA) e [Cordel](https://github.com/pc-gs/Cordel). O [desafio bilingue](https://github.com/pc-gs/100-dias-de-claude-code) integra o arquivo de projetos.
 
 Consultei estas orientações sem instalar pacotes de skills na máquina. As contagens são aproximadas e correspondem à consulta do catálogo.
 
@@ -64,3 +72,14 @@ npx skills add https://github.com/mengto/skills --skill no-ai-design-slop
 npx skills add https://github.com/pbakaus/impeccable --skill impeccable
 npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max
 ```
+
+## Mapa do Mira
+
+O [mapa ilustrado](public/2027/valley-map.webp) foi criado com o ImageGen integrado para a demonstração. A composição é inspirada em Belmonte e toma liberdades com a geografia para ligar a ponte ao castelo.
+
+<details>
+<summary>Prompt da ilustração</summary>
+
+Original standalone landscape illustration for an interactive drawing demo on a personal website. Make a gorgeous, crisp, hand-placed 16-bit pixel art overworld map of Belmonte, Portugal, seen from above at a 3/4 angle. Wide landscape 16:9, full bleed. No sky, no horizon, no writing or letters, no borders, no labels, no UI, no markers or annotations, no characters. Capture that wistful last golden light of the afternoon, with long deep indigo shadows, forest green and sage, old gold meadows and burnt-orange terracotta roofs. A river of rich reflective teal blue twists from upper left down to lower left, crossed by one small ancient stone bridge. A winding light golden road leads your eye over the bridge, up among a little cluster of white Portuguese houses with terracotta tile roofs low in the middle, on to ONE distinctive Portuguese granite castle at x=70%, y=34% of the image. Keep the castle very legible and clearly separate from houses and other details, on a small hilltop clearing, ample breathing room. It occupies about 19% of image width. The castle has ONE tall square stone keep with crenellations and a tiny red pennant, a low curtain wall and an open courtyard, like Castelo de Belmonte. No fairy tale turrets. Olive groves and rich pines frame the edges of the composition. Strong pixel clusters and careful sprite detailing, restrained dither, rich subtle color ramps, serene and luminous, every single pixel intentional. Designed at a conceptual resolution of 400x225 then nearest-neighbor scaled. No gradients or photorealism. Only the artwork.
+
+</details>

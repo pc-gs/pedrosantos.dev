@@ -1,8 +1,18 @@
+import "./evening.css";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { About, Navigation, AppIcon } from "./shared";
-import { getPreviews, work, dateLabel } from "./data";
+import { Navigation, AppIcon, Connections } from "./shared";
+import { Evening } from "./evening";
+import { MiraDemo } from "./mira-demo";
+import { profile } from "@/content/profile";
+import {
+  belmontePicks,
+  demoProject,
+  work,
+  getWriting,
+  dateLabel,
+} from "./data";
 import { LocalTime, MotionToggle } from "./local-time";
 import { WindFarm } from "./wind-farm";
 
@@ -59,7 +69,7 @@ function Shelf({
             (id === "projects" ? "projects" : "posts")
           }
         >
-          View all {count} <ArrowRight size={16} />
+          View all <ArrowRight size={16} />
         </Link>
       </div>
       <ul>{children}</ul>
@@ -68,7 +78,10 @@ function Shelf({
 }
 
 export function Belmonte() {
-  const writing = getPreviews();
+  const writing = getWriting();
+  const recent = writing
+    .filter((post) => !post.tags.includes("meta"))
+    .slice(0, 2);
   return (
     <>
       <div className="valley">
@@ -85,12 +98,26 @@ export function Belmonte() {
         </div>
         <Navigation edition="belmonte">
           <div className="village">
-            <MotionToggle />
+            <svg
+              width="17"
+              height="19"
+              viewBox="0 0 16 18"
+              fill="currentColor"
+              shapeRendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5 0h6v1h2v2h2v7h-2v2h-1v2h-2v2H9v2H7v-2H6v-2H4v-2H3v-2H1V3h2V1h2zm1 4v1H5v4h1v1h4V9h1V5h-1V4z"
+              />
+            </svg>
             <span>
-              Belmonte, PT <LocalTime />
+              Belmonte<span className="country">, PT</span>
             </span>
+            <LocalTime />
           </div>
         </Navigation>
+        <MotionToggle />
         <div className="intro measure">
           <h1>Pedro Santos</h1>
           <p>
@@ -102,7 +129,7 @@ export function Belmonte() {
       <main id="content">
         <div className="shelves measure">
           <Shelf id="projects" title="Projects" count={work.length}>
-            {work.slice(0, 3).map((item) => (
+            {belmontePicks.map((item) => (
               <li key={item.slug}>
                 <Link
                   className="pixel-row"
@@ -119,7 +146,7 @@ export function Belmonte() {
             ))}
           </Shelf>
           <Shelf id="writing" title="Writing" count={writing.length}>
-            {writing.slice(0, 3).map((item) => (
+            {recent.map((item) => (
               <li key={item.slug}>
                 <Link
                   className="pixel-row"
@@ -141,8 +168,61 @@ export function Belmonte() {
             ))}
           </Shelf>
         </div>
-        <About edition="belmonte" />
+        {demoProject && (
+          <MiraDemo
+            source={
+              demoProject.links.find((link) => link.kind === "source")?.href
+            }
+          />
+        )}
+        <Letter />
       </main>
     </>
+  );
+}
+
+function Letter() {
+  return (
+    <section id="about" className="homeward" aria-labelledby="about-title">
+      <div className="nightfall" aria-hidden="true" />
+      <div className="letter">
+        <h2 id="about-title">
+          <svg
+            viewBox="0 0 24 20"
+            fill="currentColor"
+            aria-hidden="true"
+            width="30"
+            height="25"
+            shape-rendering="crispEdges"
+          >
+            <path d="M1 4h22v14H1z" fill="#db7953" />
+            <path
+              d="M1 4h22v2h-3v2h-3v2h-3v2h-4v-2H7V8H4V6H1z"
+              fill="#ffd396"
+            />
+            <path
+              d="M1 7h2v2h3v2h2v1H6v1H4v2H1zm22 0h-2v2h-3v2h-2v1h2v1h2v2h3z"
+              fill="#ffb174"
+            />
+            <path
+              d="M1 16h3v-2h3v-1h2v-1h1v1h4v-1h1v1h2v1h3v2h3v2H1z"
+              fill="#ffc083"
+            />
+          </svg>
+          A note from Belmonte
+        </h2>
+        <p>
+          I started out in tech support. When I build an app, I still think
+          about the person on the other end of the call.
+        </p>
+        <p>
+          The blackbird on my shoulder is a <em>melro</em> in Portuguese. It
+          shares its name with <a href={profile.founded.url}>Melro.io</a>, the
+          software studio Amanda and I run here in Belmonte.
+        </p>
+        <Connections />
+      </div>
+      <Evening />
+    </section>
   );
 }

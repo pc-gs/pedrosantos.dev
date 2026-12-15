@@ -1,0 +1,457 @@
+.homeward {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: clamp(62px, 7vw, 114px);
+}
+.nightfall {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--paper), #121839 60%);
+}
+.letter {
+  position: relative;
+  z-index: 2;
+  margin-left: calc(50% - min(15vw, 220px));
+  width: min(50vw, 622px);
+  padding-bottom: 7px;
+}
+.homeward h2 {
+  color: var(--ink);
+  font-size: clamp(36px, 3.8vw, 56px);
+  line-height: 1.04;
+}
+.homeward h2 svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.letter p {
+  color: #d1d2e4;
+  line-height: 1.56;
+  font-size: clamp(16px, 1.27vw, 19px);
+  text-wrap: pretty;
+  margin-top: 12px;
+  letter-spacing: -0.006em;
+}
+.letter p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #ffbe87;
+}
+.letter a:hover {
+  color: #ffbe87;
+}
+.letter .connections {
+  margin-top: 12px;
+}
+.vista {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3;
+  margin-top: max(-8.5vw, -186px);
+  pointer-events: none;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 14%);
+}
+.backdrop > img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vista:after {
+  content: "";
+  position: absolute;
+  inset: 90% 0 0;
+  background: linear-gradient(transparent, #0b0f2345 50%, #0b0f23);
+}
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: 6.25%;
+  width: min(22.5%, 410px);
+  aspect-ratio: 1;
+}
+.cameo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.returning {
+  position: absolute;
+  display: none;
+  left: 77%;
+  top: 46%;
+  width: 26%;
+}
+.returning svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+main:has(.homeward) + .meadow-footer {
+  background: #0b0f23;
+  position: relative;
+}
+main:has(.homeward) + .meadow-footer .measure {
+  padding-block: 14px 18px;
+  border: 0;
+}
+@media (min-width: 1650px) {
+  .letter {
+    padding-top: 2vw;
+  }
+  .vista {
+    margin-top: max(-9vw, -186px);
+  }
+  .portrait {
+    left: 8%;
+  }
+}
+@media (max-width: 950px) {
+  .letter {
+    width: 57vw;
+    margin-left: 32vw;
+  }
+  .vista {
+    margin-top: -7vw;
+  }
+  .portrait {
+    left: 3%;
+    width: 24%;
+  }
+}
+@media (max-width: 740px) {
+  .letter {
+    margin-inline: auto;
+    width: min(88%, 510px);
+  }
+  .homeward h2 {
+    font-size: clamp(29px, 7vw, 38px);
+    gap: 10px;
+  }
+  .homeward h2 svg {
+    width: 24px;
+  }
+  .letter p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .letter .connections {
+    margin-top: 8px;
+  }
+  .vista {
+    margin-top: -3vw;
+    aspect-ratio: 1.94;
+  }
+  .backdrop {
+    left: -24%;
+    right: auto;
+    width: 154.64%;
+  }
+  .portrait {
+    width: 38%;
+    left: 0%;
+  }
+}
+@media (max-width: 520px) {
+  .vista {
+    margin-top: 0;
+    aspect-ratio: 1.49;
+  }
+  .backdrop {
+    width: 201.35%;
+    left: -55%;
+  }
+  .portrait {
+    left: -3%;
+    width: 43%;
+  }
+  main:has(.homeward) + .meadow-footer .measure {
+    padding-block: 10px 15px;
+  }
+  .homeward h2 {
+    font-size: clamp(28px, 8.85vw, 38px);
+  }
+}
+@keyframes cross-valley {
+  0% {
+    transform: translate(39vw, -6vw) scale(0.19);
+    opacity: 0;
+  }
+  11% {
+    transform: translate(35vw, -8vw) scale(0.25);
+    opacity: 1;
+  }
+  24% {
+    transform: translate(29vw, -9vw) scale(0.35);
+  }
+  34% {
+    transform: translate(23vw, -8vw) scale(0.42);
+  }
+  50% {
+    transform: translate(15vw, -6vw) scale(0.5);
+  }
+  64% {
+    transform: translate(8vw, -7vw) scale(0.6);
+  }
+  73% {
+    transform: translate(3vw, -5.7vw) scale(0.67);
+  }
+  83% {
+    transform: translate(-1vw, -4.2vw) scale(0.77);
+  }
+  90% {
+    transform: translate(-1.3vw, -3.3vw) scale(0.86);
+  }
+  96% {
+    transform: translate(-0.6vw, -1.7vw) scale(0.9);
+  }
+  100% {
+    transform: translate(0, 0) scale(0.96);
+    opacity: 1;
+  }
+}
+@keyframes turn-bird {
+  0% {
+    transform: scaleX(1);
+  }
+  89%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+.nightfall {
+  mask-image: linear-gradient(
+    to right,
+    #000 22%,
+    transparent 33% 86%,
+    #000 94%
+  );
+}
+@media (max-width: 950px) {
+  .nightfall {
+    mask-image: linear-gradient(
+      to right,
+      #000 21%,
+      transparent 30% 90%,
+      #000 97%
+    );
+  }
+}
+@media (max-width: 740px) {
+  .nightfall {
+    mask-image: linear-gradient(
+      #000 0,
+      transparent 34px,
+      transparent 57%,
+      #000 83%
+    );
+  }
+}
+main:has(.homeward) + .meadow-footer .meadow {
+  display: none;
+}
+.nightfall::before,
+.nightfall::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 2px;
+  box-shadow:
+    5vw 6vh #fff7,
+    18vw 13vh #ffe9ba,
+    26vw 18vh #fdd9,
+    9vw 21vh #fff8,
+    21vw 29vh #fff8,
+    3vw 31vh #ffecad,
+    29vw 31vh #fff7,
+    90vw 11vh #fff7,
+    97vw 17vh #fff7,
+    88vw 23vh #fff7,
+    79vw 5vh #fff8,
+    94vw 34vh #fff8;
+  animation: shine 4.8s infinite ease-in-out alternate;
+}
+.nightfall::after {
+  top: 9%;
+  left: 3%;
+  animation-delay: -3.1s;
+}
+@keyframes shine {
+  0% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.road-lights i:nth-child(6) {
+  left: 68%;
+  bottom: 16%;
+  animation-delay: -2.3s;
+}
+.road-lights i:nth-child(7) {
+  left: 35%;
+  bottom: 32%;
+  animation-delay: -3.5s;
+}
+.entrance-cue {
+  position: absolute;
+  bottom: min(22%, 130px);
+  height: 1px;
+  width: 1px;
+}
+.portrait .replay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  border-radius: 20%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.portrait .replay:focus-visible {
+  outline: 2px dashed #ffd294;
+  outline-offset: -2px;
+}
+.cameo {
+  width: 100%;
+  height: 100%;
+  transform-origin: 30% 100%;
+}
+.dusk-flock {
+  transform: translate(1040px, 240px) scale(0.8);
+  animation: evening-flight linear 24s -8s infinite;
+}
+@keyframes evening-flight {
+  0% {
+    transform: translate(445px, 296px) scale(0.52);
+    opacity: 0;
+  }
+  17% {
+    transform: translate(705px, 231px) scale(0.71);
+    opacity: 0.9;
+  }
+  42% {
+    transform: translate(1054px, 251px) scale(0.88);
+  }
+  60% {
+    transform: translate(1346px, 186px) scale(0.94);
+  }
+  81% {
+    transform: translate(1630px, 204px) scale(0.89);
+    opacity: 1;
+  }
+  95%,
+  100% {
+    transform: translate(1890px, 122px) scale(0.65);
+    opacity: 0;
+  }
+}
+.meteor {
+  opacity: 0;
+  animation: night-sky 15s ease-in -12s infinite;
+}
+@keyframes night-sky {
+  0%,
+  88% {
+    opacity: 0;
+    transform: translate(1845px, 40px) rotate(-17deg);
+  }
+  91% {
+    opacity: 0.92;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(1534px, 222px) rotate(-17deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .cameo.waiting {
+    visibility: hidden;
+  }
+  .cameo.playing {
+    animation: peek-in 0.72s both;
+  }
+  .playing img {
+    animation: perch 3.2s steps(1, end) 0.62s backwards;
+  }
+  .playing .returning {
+    display: block;
+    animation: cross-valley 3.2s linear 0.62s backwards;
+    opacity: 0;
+  }
+  .playing .returning svg {
+    animation: turn-bird 3.2s step-end 0.62s backwards;
+  }
+  .playing .upwing {
+    animation: upstroke 0.28s step-end 0.62s 12;
+  }
+  .playing .downwing {
+    animation: downstroke 0.28s step-end 0.62s 12;
+  }
+}
+@keyframes peek-in {
+  0%,
+  10% {
+    transform: translate(-95%, 106%) rotate(-18deg);
+    animation-timing-function: cubic-bezier(0.15, 0.83, 0.26, 1);
+  }
+  55% {
+    transform: translate(4%, -1%) rotate(5deg);
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: translate(-1%, 2%) rotate(-2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* The final perched bird is part of the portrait. Reveal it only on landing. */
+@keyframes perch {
+  0% {
+    clip-path: polygon(
+      0 0,
+      74% 0,
+      74% 56%,
+      78% 59%,
+      81% 65%,
+      86% 69%,
+      91% 72%,
+      94% 80%,
+      100% 80%,
+      100% 100%,
+      0 100%
+    );
+  }
+  100% {
+    clip-path: none;
+  }
+}
+.belmonte:has(.motion-toggle[aria-pressed="true"]) .cameo,
+.belmonte:has(.motion-toggle[aria-pressed="true"]) .cameo img {
+  visibility: visible;
+  animation: none;
+}
+.belmonte:has(.motion-toggle[aria-pressed="true"]) :is(.returning, .replay) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .portrait .replay {
+    display: none;
+  }
+}

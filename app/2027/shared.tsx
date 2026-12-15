@@ -8,12 +8,9 @@ import {
   Terminal,
   SquareDashedMousePointer,
   Sprout,
-  Bird,
   BookOpen,
 } from "lucide-react";
 import Image from "next/image";
-import { Blackbird } from "./blackbird";
-import { Evening } from "./evening";
 import { profile } from "@/content/profile";
 import { github, mailto, type Edition } from "./data";
 
@@ -30,7 +27,7 @@ export function Navigation({
     <header className="folio-top measure">
       {children}
       <nav aria-label="Main">
-        {edition === "belmonte" ? (
+        {edition === "belmonte" && active ? (
           <>
             <Link
               href="/2027/belmonte/projects"
@@ -80,11 +77,11 @@ export function BelmonteNav({ active }: { active: "projects" | "writing" }) {
     <Navigation edition="belmonte" active={active}>
       <Link
         href="/2027/belmonte"
-        className="home-bird"
+        className="home-name"
         aria-label="Pedro Santos, home"
       >
-        <Blackbird />
         <span>Pedro Santos</span>
+        <span aria-hidden="true">PS.</span>
       </Link>
     </Navigation>
   );
@@ -112,7 +109,13 @@ export function Colophon({ edition }: { edition: Edition }) {
             Back to top <ArrowUp size={16} />
           </a>
         </div>
-        <Evening />
+        <div className="meadow" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
       </footer>
     );
   return (
@@ -134,16 +137,12 @@ export function Colophon({ edition }: { edition: Edition }) {
   );
 }
 
-const portraits: Record<Edition, { src: string; alt: string }> = {
-  belmonte: {
-    src: "pedro-serra.webp",
-    alt: "Pixel portrait of Pedro with a blackbird on his shoulder",
-  },
+const portraits = {
   journal: { src: "pedro-ink.webp", alt: "A blue ink portrait of Pedro" },
   studio: { src: "pedro.jpg", alt: "Pedro Santos" },
 };
 
-export function About({ edition }: { edition: Edition }) {
+export function About({ edition }: { edition: keyof typeof portraits }) {
   const { src, alt } = portraits[edition];
   return (
     <section
@@ -166,19 +165,25 @@ export function About({ edition }: { edition: Edition }) {
         with Tauri. Amanda and I run <a href={profile.founded.url}>Melro.io</a>,
         our independent software studio in Belmonte.
       </p>
-      <div className="connections">
-        <a href={mailto}>
-          <Mail size={17} /> Email me
-        </a>
-        {profile.socials
-          .filter((s) => s.icon === "linkedin" || s.icon === "github")
-          .map((s) => (
-            <a key={s.name} href={s.href}>
-              {s.name} <ArrowUpRight size={16} />
-            </a>
-          ))}
-      </div>
+      <Connections />
     </section>
+  );
+}
+
+export function Connections() {
+  return (
+    <div className="connections">
+      <a href={mailto}>
+        <Mail size={17} /> Email me
+      </a>
+      {profile.socials
+        .filter((s) => s.icon === "linkedin" || s.icon === "github")
+        .map((s) => (
+          <a key={s.name} href={s.href}>
+            {s.name} <ArrowUpRight size={16} />
+          </a>
+        ))}
+    </div>
   );
 }
 
@@ -194,12 +199,25 @@ export function AppIcon({ slug }: { slug: string }) {
         alt=""
       />
     );
+  if (slug === "melro-io")
+    return (
+      <span aria-hidden="true" className="app-icon ico-melro-io">
+        <svg width="62%" viewBox="0 0 25 19" shapeRendering="crispEdges">
+          <path
+            fill="currentColor"
+            d="M13 1h6v1h2v2h1v5h-2v3h-2v2h-4v2h2v1h-4v-3h-2v2h1v1H7v-1h1v-3H6v-2H4v-1H2V8H0V6h3v1h3v1h2V6h3V3h2z"
+          />
+          <path d="M7 10h4V9h3V7h-3v1H9v1H7z" fill="#484567" />
+          <path fill="#fff3cd" d="M17 3h2v2h-2z" />
+          <path fill="#cb4c14" d="M21 5h2v1h2v1h-4z" />
+        </svg>
+      </span>
+    );
   const Icon =
     (
       {
         "100-dias-de-claude-code": BookOpen,
         "ai-tree": Sprout,
-        "melro-io": Bird,
         "electron-draw": SquareDashedMousePointer,
       } as Record<string, typeof Terminal>
     )[slug] ?? Terminal;

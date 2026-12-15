@@ -1,18 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Blackbird } from "./blackbird";
 
 export function MotionToggle() {
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  if (reduced) return <Blackbird />;
   return (
     <button
       type="button"
@@ -21,7 +11,22 @@ export function MotionToggle() {
       aria-pressed={paused}
       onClick={() => setPaused((wasPaused) => !wasPaused)}
     >
-      <Blackbird />
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+        aria-hidden="true"
+        shapeRendering="crispEdges"
+      >
+        <path
+          d={
+            paused
+              ? "M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"
+              : "M3 2h4v12H3zm6 0h4v12H9z"
+          }
+        />
+      </svg>
       <span aria-hidden="true">
         {paused ? "Resume motion" : "Pause motion"}
       </span>
@@ -42,5 +47,9 @@ export function LocalTime() {
     const id = setInterval(update, 10000);
     return () => clearInterval(id);
   }, []);
-  return <time>{time}</time>;
+  return (
+    <time aria-label={time ? "Local time in Belmonte, " + time : undefined}>
+      {time}
+    </time>
+  );
 }

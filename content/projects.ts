@@ -45,7 +45,7 @@ export const projects: Project[] = [
     summary:
       "A desktop dictation app named after literatura de cordel, a Brazilian tradition of printing stories passed on by voice. Speak a sentence and it appears where you were typing.",
     role: "Creator",
-    status: "experimental",
+    status: "archived",
     period: "2026",
     year: 2026,
     featured: true,
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       },
       approach: {
         thesis: "Keep the recording visible at the edge of the screen.",
-        body: "I’ve been building Cordel with Tauri. The public repository contains the Swift version for macOS. There, Command + Shift + Space starts recording and shows a waveform at the top of the screen. Press it again to transcribe with Whisper through Groq.",
+        body: "I built a version of Cordel with Tauri. The public repository contains the Swift version for macOS. There, Command + Shift + Space starts recording and shows a waveform at the top of the screen. Press it again to transcribe with Whisper through Groq.",
       },
       outcome: {
         thesis: "The transcript lands in the active app.",
@@ -78,14 +78,14 @@ export const projects: Project[] = [
   {
     slug: "100-dias-de-claude-code",
     title: "100 Days of Claude Code",
-    tagline: "A public coding journal in English and Portuguese.",
+    tagline: "A bilingual experiment in learning Claude Code.",
     summary:
-      "A learning challenge with a small experiment for each lesson. I publish the instructions in English and Portuguese so other developers can run the same test.",
+      "I started a coding challenge with a small experiment for each lesson. I wrote the instructions in English and Portuguese so other developers could try them too.",
     role: "Author",
-    status: "ongoing",
-    period: "2026 — present",
+    status: "archived",
+    period: "2026",
     year: 2026,
-    featured: true,
+    featured: false,
     order: 3,
     tags: ["Learning", "AI"],
     stack: ["Markdown", "Claude Code"],
@@ -108,7 +108,7 @@ export const projects: Project[] = [
       },
       outcome: {
         thesis: "Start with the first useful request.",
-        body: "The first exercise covers installation and making a request. The hundred days are the goal of this independent project. Readers can propose future topics through GitHub issues.",
+        body: "I set out to write a hundred exercises. The first takes you from installation to a working request and gives you a way to check the result.",
       },
     },
   },
@@ -120,7 +120,7 @@ export const projects: Project[] = [
       "A VS Code extension that turns the package.json scripts list into a quick, keyboard-first dropdown — so you stop memorizing and retyping script names.",
     role: "Solo builder",
     status: "shipped",
-    period: "2024 — present",
+    period: "Started in 2024",
     year: 2024,
     featured: false,
     order: 4,
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     highlights: [
       "Single-command, keyboard-first script runner",
       "Zero runtime dependencies, minimal extension footprint",
-      "Built dogfood-first — I use it daily",
+      "Remembers frequently used scripts",
     ],
   },
   {
@@ -168,8 +168,8 @@ export const projects: Project[] = [
     summary:
       "A platform for learning and sharing knowledge about AI using interactive visualizations and a branching tree metaphor — concepts split into explorable paths instead of a flat article.",
     role: "Builder",
-    status: "ongoing",
-    period: "2023 — present",
+    status: "archived",
+    period: "Started in 2023",
     year: 2023,
     featured: false,
     order: 5,
@@ -196,8 +196,8 @@ export const projects: Project[] = [
       },
       outcome: {
         thesis:
-          "An ongoing experiment — the open question is whether the tree metaphor holds as content scales, or whether it needs to become a graph.",
-        body: "An ongoing experiment in making structured knowledge feel explorable rather than imposed. It's still growing — the interesting question is whether the tree metaphor holds up as content scales, or whether it needs to become a graph.",
+          "What happens when a concept belongs on two branches?",
+        body: "A tree made the first steps easy to follow. I left one design question open. If two topics share a prerequisite, should both link to the same explanation or should each branch teach it in context?",
       },
       learnings: [
         "Content structure is a UX decision, not just an information-architecture one.",
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     highlights: [
       "Interactive branching concept tree",
       "Content stored in Supabase, evolves without redeploy",
-      "Ongoing — format questions still open",
+      "Explored how to handle shared prerequisites",
     ],
   },
   {
@@ -271,7 +271,7 @@ export const projects: Project[] = [
     status: "ongoing",
     period: "2023 — present",
     year: 2023,
-    featured: false,
+    featured: true,
     order: 7,
     tags: ["Product studio", "Independent software"],
     stack: ["React", "Next.js", "TypeScript", "Node.js"],

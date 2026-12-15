@@ -1,70 +1,50 @@
 "use client";
 
 import Image from "next/image";
-import { useSelectedLayoutSegment } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { BirdShape } from "./blackbird";
+import { useEffect, useRef, useState } from "react";
+import { Blackbird, Flock } from "./blackbird";
 
-function JourneyEnd() {
-  const scene = useRef<HTMLDivElement>(null);
+export function Evening() {
+  const view = useRef<HTMLDivElement>(null);
+  const [take, setTake] = useState(0);
 
   useEffect(() => {
-    const view = scene.current;
-    if (!view || !("IntersectionObserver" in window)) return;
-    const threshold = 0.45;
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio < threshold) return;
-        view.classList.add("arriving");
-        watch.disconnect();
-      },
-      { threshold },
-    );
-    watch.observe(view);
-    return () => watch.disconnect();
+    const scene = view.current;
+    if (!scene || !("IntersectionObserver" in window)) {
+      setTake(1);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setTake(1);
+      observer.disconnect();
+    });
+    // The trigger sits low enough in the scene for the entrance to be visible.
+    observer.observe(scene);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="road" ref={scene}>
-      <div className="road-panorama">
+    <div className="vista">
+      <div className="backdrop">
         <Image
-          src="/2027/centum-cellas.webp"
           unoptimized
+          src="/2027/centum-cellas.webp"
           width={2172}
           height={724}
           alt="At dusk, a stone road winds through the hills past a ruin inspired by the tower of Centum Cellas."
         />
-        <svg
-          viewBox="0 0 2172 724"
-          aria-hidden="true"
-          shapeRendering="crispEdges"
-        >
-          {/* The origin is the top of the boulder to the right of the road. */}
-          <g transform="translate(1529 470)">
-            <g className="arrival">
-              <g transform="scale(2.9) translate(-12 -17)">
-                <g className="perched">
-                  <BirdShape />
-                </g>
-                <g className="flying" fill="currentColor">
-                  <path d="M0 10h8V8h7V6h6v1h2v5h-3v2H9v-1H5v-1H0z" />
-                  <path d="M23 8h4v2h-4z" fill="#ffae4f" />
-                  <path d="M20 7h1v2h-1z" fill="#fff5e3" />
-                  <path
-                    className="wing-up"
-                    d="M8 11V8H6V5H4V2H2V-2H1V-5H4v2h3v2h3v3h3v3h2v5z"
-                  />
-                  <path
-                    className="wing-down"
-                    d="M8 10v4H6v3H4v3H1v3h4v-1h4v-2h3v-3h2v-3h2v-4z"
-                  />
-                  <path d="M7 10h8v2H7z" fill="#494462" />
-                </g>
-              </g>
-            </g>
-          </g>
+        <svg aria-hidden="true" className="evening-sky" viewBox="0 0 2172 724">
+          <Flock dusk />
+          <path
+            className="meteor"
+            d="M0 0h8v6H0zM9-2h10v4H9zM20-4h14v2H20zM36-7h9v2h-9z"
+            fill="#fff1ce"
+          />
         </svg>
-        <div className="road-lights" aria-hidden="true">
+        <div aria-hidden="true" className="road-lights">
+          <i />
+          <i />
           <i />
           <i />
           <i />
@@ -72,22 +52,28 @@ function JourneyEnd() {
           <i />
         </div>
       </div>
+      <div className="entrance-cue" ref={view} aria-hidden="true" />
+      <div className="portrait">
+        <div key={take} className={take ? "cameo playing" : "cameo waiting"}>
+          <Image
+            src="/2027/pedro-serra.webp"
+            alt="Pixel portrait of Pedro with a blackbird on his shoulder"
+            unoptimized
+            width={408}
+            height={408}
+          />
+          <div className="returning" aria-hidden="true">
+            <Blackbird />
+          </div>
+        </div>
+        <button
+          type="button"
+          className="replay"
+          onClick={() => setTake((n) => n + 1)}
+          aria-label="Replay Pedro’s entrance and the blackbird’s flight"
+          title="Replay the scene"
+        />
+      </div>
     </div>
-  );
-}
-
-export function Evening() {
-  const section = useSelectedLayoutSegment();
-  // Keep the smaller strip of grass on the archives and individual stories.
-  return section ? (
-    <div className="meadow" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-    </div>
-  ) : (
-    <JourneyEnd />
   );
 }
