@@ -3,7 +3,7 @@
   visibility: hidden;
 }
 .dispatched .post-close {
-  color: #fff3dc;
+  color: var(--ink);
   top: 16px;
   right: 13px;
 }
@@ -12,20 +12,20 @@
   inset: 0;
   isolation: isolate;
   overflow: hidden;
-  color: #fff4db;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 .dusk-view {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(transparent 46%, #10152d 68%),
+    linear-gradient(transparent 46%, var(--paper) 68%),
     url("/2027/centum-cellas.webp") 62% top / auto 68% no-repeat,
-    #10152d;
+    var(--paper);
   image-rendering: pixelated;
 }
 .delivery-copy {
@@ -40,15 +40,17 @@
   outline: 0;
 }
 .delivery-copy .post-send {
-  background: #ffb174;
-  color: #14162d;
-  box-shadow: 0 3px #ab583d;
+  background: var(--ink);
+  color: var(--paper);
+}
+.folio .delivery-copy .post-send:focus-visible {
+  outline-color: var(--ink);
 }
 .delivery-copy .post-send:hover {
-  background: #ffc490;
+  background: var(--accent);
 }
 .delivery-copy .post-replay {
-  color: #ffd2ab;
+  color: var(--accent);
   font-size: 14px;
   font-weight: 500;
 }
@@ -100,7 +102,7 @@
 /* The printed side of the upper panel stays visible until the fold turns over. */
 .top-fold .letterhead {
   position: absolute;
-  inset: auto var(--pad) calc(1.5 * var(--roll) + 18px);
+  inset: auto var(--pad) var(--head-offset);
   transform: scaleY(-1);
   visibility: hidden;
 }
@@ -197,7 +199,7 @@
   0%,
   48% {
     clip-path: inset(0);
-    background: var(--grain), linear-gradient(#ffebbf, #f8dfa7 72%, #d08a38);
+    background: var(--grain), linear-gradient(var(--ink), #ffe5b9 72%, #d8854d);
   }
   0% {
     transform: rotateX(180deg);

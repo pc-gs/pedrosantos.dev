@@ -55,7 +55,7 @@ function Delivery({ close }: { close: () => void }) {
               className="post-replay"
               onClick={() => setFlight((v) => v + 1)}
             >
-              <RotateCcw size={15} /> Replay flight
+              <RotateCcw size={15} aria-hidden="true" /> Replay flight
             </button>
             <button type="button" className="post-send" onClick={close}>
               Back to Belmonte
@@ -82,6 +82,12 @@ export function ContactForm({
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const errorNotice = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (error && dialog.current?.open)
+      errorNotice.current?.scrollIntoView({ block: "nearest" });
+  }, [error]);
 
   function getStamp() {
     const job = stamp();
@@ -97,7 +103,11 @@ export function ContactForm({
     if (!dialog.current || dialog.current.open) return;
     if (!ticket.current) getStamp();
     dialog.current.showModal();
-    if (window.matchMedia("(pointer:fine)").matches) {
+    if (dialog.current.classList.contains("dispatched")) {
+      dialog.current
+        .querySelector<HTMLElement>("#post-title")
+        ?.focus({ preventScroll: true });
+    } else if (window.matchMedia("(pointer:fine)").matches) {
       form.current?.querySelector("textarea")?.focus({ preventScroll: true });
     }
   }, []);
@@ -211,7 +221,7 @@ export function ContactForm({
           aria-label="Close letter"
           onClick={close}
         >
-          <X size={21} />
+          <X size={21} aria-hidden="true" />
         </button>
         <div className="scroll-frame">
           <div className="writing-scroll" inert={sent}>
@@ -272,13 +282,18 @@ export function ContactForm({
                 />
               </label>
               {error && (
-                <p className="post-error" role="alert">
+                <p className="post-error" ref={errorNotice} role="alert">
                   {error}
                 </p>
               )}
               <div className="post-actions">
                 <CopyAction email={email} showLabel />
-                <button type="submit" className="post-send" disabled={busy}>
+                <button
+                  type="submit"
+                  className="post-send"
+                  aria-disabled={busy}
+                  aria-live="polite"
+                >
                   <Quill /> {busy ? "Sending…" : "Send letter"}
                 </button>
               </div>
