@@ -15,7 +15,7 @@ export const profile: Profile = {
     { name: "GitHub", href: "https://github.com/pc-gs", icon: "github" },
     { name: "LinkedIn", href: "https://linkedin.com/in/pedro-santos", icon: "linkedin" },
     { name: "X", href: "https://x.com/pcgs_tsx", icon: "x" },
-    { name: "Email", href: "mailto:pedrocarlos.ti@gmail.com", icon: "mail" },
+    { name: "Email", href: "/contact", icon: "mail" },
   ],
   availability: {
     open: true,

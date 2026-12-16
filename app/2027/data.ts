@@ -7,7 +7,6 @@ export const editions = ["belmonte", "studio", "journal"] as const;
 export type Edition = (typeof editions)[number];
 
 export const github = profile.socials.find((s) => s.icon === "github")!.href;
-export const mailto = "mailto:" + profile.email;
 export const work = getAllProjects();
 // Keep the same reading order on the landing page, in the archive and in “Next project”.
 const activeWork = work.filter((p) => p.status === "ongoing");

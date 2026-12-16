@@ -3,7 +3,13 @@
 import { Check, Copy, Link2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export function CopyAction({ email }: { email?: string }) {
+export function CopyAction({
+  email,
+  showLabel = false,
+}: {
+  email?: string;
+  showLabel?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -44,7 +50,10 @@ export function CopyAction({ email }: { email?: string }) {
     <span
       className="copy-action"
       onKeyDown={(event) => {
-        if (manual && event.key === "Escape") dismiss();
+        if (manual && event.key === "Escape") {
+          event.preventDefault();
+          dismiss();
+        }
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setManual("");
@@ -58,11 +67,12 @@ export function CopyAction({ email }: { email?: string }) {
         onClick={copy}
       >
         <Icon size={16} aria-hidden="true" />
-        {!email && (copied ? "Copied!" : label)}
+        {(!email || showLabel) &&
+          (copied ? "Copied!" : email ? "Copy email" : label)}
       </button>
       <span
         role="status"
-        className={email && copied ? "copy-feedback" : "sr-only"}
+        className={email && copied && !showLabel ? "copy-feedback" : "sr-only"}
       >
         {copied && (email ? "Email copied!" : "Link copied!")}
       </span>

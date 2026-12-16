@@ -155,7 +155,9 @@ export function createPostOffice(
       });
     }
     const invalid = () =>
-      reply(400, { error: "Please check your letter or use email instead." });
+      reply(400, {
+        error: "Please check your letter or copy my email address below.",
+      });
     if (
       request.headers
         .get("content-type")
@@ -198,7 +200,7 @@ export function createPostOffice(
           error:
             "Too many letters. Try again in " +
             Math.ceil(retry / minute) +
-            " min or use email.",
+            " min or copy my email address below.",
         },
         retry,
       );
@@ -211,7 +213,7 @@ export function createPostOffice(
     }
     return reply(502, {
       error:
-        "I couldn’t confirm the send. Your letter is here. Please retry or email me.",
+        "I couldn’t confirm the send. Your draft is safe. Try again or copy my email address below.",
     });
   };
 }

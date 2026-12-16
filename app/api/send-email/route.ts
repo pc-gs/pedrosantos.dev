@@ -20,7 +20,8 @@ async function handle(request: Request) {
     if (!key)
       return Response.json(
         {
-          error: "Letters are unavailable right now. Please email me instead.",
+          error:
+            "Letters are unavailable right now. You can copy my email address below.",
         },
         { status: 503, headers: { "Cache-Control": "no-store" } },
       );

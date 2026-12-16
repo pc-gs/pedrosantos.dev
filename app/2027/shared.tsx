@@ -12,9 +12,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { PerchedBird } from "./blackbird";
-import { CopyAction } from "./copy-action";
 import { profile } from "@/content/profile";
-import { github, mailto, type Edition } from "./data";
+import { github, type Edition } from "./data";
 
 export function Navigation({
   edition,
@@ -172,15 +171,14 @@ export function About({ edition }: { edition: keyof typeof portraits }) {
   );
 }
 
-export function Connections({ copyEmail = false }: { copyEmail?: boolean }) {
+export function Connections({ children }: { children?: React.ReactNode }) {
   return (
     <div className="connections">
-      <div className="email-contact">
-        <a href={mailto}>
+      {children ?? (
+        <Link href="/contact">
           <Mail size={17} /> Email me
-        </a>
-        {copyEmail && <CopyAction email={profile.email} />}
-      </div>
+        </Link>
+      )}
       {profile.socials
         .filter((s) => s.icon === "linkedin" || s.icon === "github")
         .map((s) => (

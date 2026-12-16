@@ -175,8 +175,9 @@ export function Letter({ standalone = false }: { standalone?: boolean }) {
           shares its name with <a href={profile.founded.url}>Melro.io</a>, the
           software studio Amanda and I run here in Belmonte.
         </p>
-        <ContactForm email={profile.email} autoOpen={standalone} />
-        <Connections copyEmail />
+        <Connections>
+          <ContactForm email={profile.email} autoOpen={standalone} />
+        </Connections>
       </div>
       <Evening />
     </section>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { About, Navigation } from "./shared";
-import { getPreviews, mailto, work } from "./data";
+import { getPreviews, work } from "./data";
 import { Index } from "./writing-index";
 
 export function Journal() {
@@ -26,7 +26,7 @@ export function Journal() {
               about the tools I build, from a pen for screen sharing to an app
               that turns speech into text.
             </p>
-            <a className="write-back" href={mailto}>
+            <a className="write-back" href="/contact">
               Write to me <ArrowUpRight size={18} />
             </a>
           </div>

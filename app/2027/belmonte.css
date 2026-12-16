@@ -313,8 +313,7 @@
     transform-origin: 12px 4px;
     transition: transform 0.23s ease-in-out;
   }
-  .letter:has(:is(.email-contact, .post-open):is(:hover, :focus-within))
-    .letter-flap {
+  .letter:has(.email-contact:is(:hover, :focus-within)) .letter-flap {
     transform: scaleY(-1);
   }
 }

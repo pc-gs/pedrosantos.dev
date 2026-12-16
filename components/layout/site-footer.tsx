@@ -48,17 +48,14 @@ export function SiteFooter() {
               </p>
             )}
             <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="link-inline font-mono text-[11px] uppercase tracking-[0.16em]"
-              >
+              <span className="select-all font-mono text-[11px]">
                 {profile.email}
-              </a>
+              </span>
               <Link
                 href="/contact"
                 className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand-text transition-colors hover:text-foreground"
               >
-                the form →
+                Email me →
               </Link>
             </div>
           </div>

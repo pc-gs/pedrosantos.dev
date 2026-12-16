@@ -1,6 +1,6 @@
 # Portfólio 2027
 
-As três propostas partilham o Next.js, o React e os conteúdos do site atual. O texto do site continua em inglês. A página de comparação está em português.
+Belmonte é a versão escolhida para a página inicial. Em produção, os projetos estão em `/work`, os textos em `/writing` e a carta em `/contact`. As propostas alternativas e a comparação em português estão disponíveis em desenvolvimento.
 
 Para voltar a abrir a prévia nesta worktree, com a porta 3277 livre, usa os comandos abaixo.
 
@@ -13,7 +13,7 @@ bun run dev --hostname 127.0.0.1 --port 3277
 
 | Versão | O que experimentar | O que privilegia |
 | --- | --- | --- |
-| Belmonte | Pesquisa projetos pela tecnologia e filtra artigos e notas. Abre o Mira e segue para o artigo. | Identidade pessoal e acesso rápido ao conteúdo recente |
+| Belmonte | Pesquisa projetos pela tecnologia e filtra artigos e notas. Experimenta a demonstração do Mira. | Identidade pessoal e acesso rápido ao conteúdo recente |
 | Studio | Ativa a caneta ou o marcador e desenha no título. Experimenta desfazer, limpar e voltar ao cursor. | Uma amostra da interação do Mira e acesso direto ao código |
 | Journal | Alterna entre notas e artigos, abre um texto e segue para a leitura seguinte. | Escrita técnica e consulta do arquivo |
 
@@ -35,7 +35,15 @@ A abertura apresenta Pedro e Belmonte. A história do primeiro botão começa no
 
 As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. Na entrada, o melro pousa por um instante no P de Pedro e volta a voar. A página respeita a preferência por movimento reduzido do sistema. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
 
-Na carta, “Email me” abre a aplicação de correio. O ícone ao lado copia o endereço ou permite selecioná-lo à mão. A prévia não envia mensagens. Uma opção futura é responder à carta na própria página e aproveitar a [rota de email com Resend](app/api/send-email/route.ts). Antes de a ligar, rever os filtros existentes, limitar a frequência dos envios e validar a proteção contra bots no servidor.
+### A carta para Belmonte
+
+Em [A note from Belmonte](http://127.0.0.1:3277/#about), “Email me” desenrola o pergaminho sobre a página. O [endereço direto](http://127.0.0.1:3277/contact) abre a mesma carta. O ícone ao lado de “Email me” e a opção “Copy email” copiam o endereço ou permitem selecioná-lo à mão. Esc fecha a carta e devolve o foco ao botão. O rascunho fica na página até ao envio ou até saíres dela.
+
+A [rota de envio](app/api/send-email/route.ts) usa o Resend e as [verificações do servidor](lib/letter-server.ts). O formulário só mostra a dobra, a cera e o voo quando o servidor confirma que o Resend aceitou a mensagem. “Replay flight” repete a animação sem reenviar a carta. Com movimento reduzido, o melro aparece com a carta no bico numa imagem fixa.
+
+A versão postal está guardada na branch `codex/belmonte-carta` (commit `fe6abfa`). A versão medieval vive em `codex/belmonte-pergaminho`. Para comparar, abre cada versão numa worktree e usa portas diferentes. Com credenciais reais, o botão “Send letter” envia email. Para testar sem entregas, define `RESEND_BASE_URL` para um servidor local que simule `POST /emails` e usa uma `RESEND_API_KEY` fictícia.
+
+### A paisagem e o retrato
 
 O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. Os arquivos e as páginas de leitura conservam a faixa curta de relva.
 
@@ -46,7 +54,7 @@ O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, co
 1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. Usa `status: "ongoing"` para trabalho ativo em Belmonte. O Studio destaca os primeiros dois projetos com `featured: true`, mesmo que já tenham sido concluídos.
 2. Faz a descrição responder a uma pergunta simples. O que consegue fazer alguém que abre a aplicação pela primeira vez? No estudo de caso, explica o problema, uma decisão técnica e o resultado que conseguiste observar.
 3. Para uma nota curta, cria um ficheiro em [content/log](content/log). Para um artigo, usa [content/blog](content/blog). O nome do ficheiro determina o endereço. Usa a data real, em formato `YYYY-MM-DD`, entre aspas. Inclui no texto uma ligação para o ficheiro ou exemplo que o leitor pode experimentar. Para associar o texto a um projeto, adiciona o respetivo slug no cabeçalho YAML, por exemplo `project: "mira"`. Isto liga as duas páginas e permite pesquisar pelo nome do projeto em “Writing”.
-4. Faz a revisão antes de remover `draft: true`. O [artigo sobre o Mira](content/blog/inside-mira.md) permanece um rascunho. É a única exceção incluída nas três prévias de produção, definida em [data.ts](app/2027/data.ts). O blog e o RSS públicos continuam a excluí-lo em produção. O modo de desenvolvimento já mostrava rascunhos no site antigo.
+4. Faz a revisão antes de remover `draft: true`. O [artigo sobre o Mira](content/blog/inside-mira.md) permanece um rascunho. As listas de [textos](app/2027/data.ts) excluem rascunhos, tal como o blog e o RSS em produção.
 5. Valida com `bun run typecheck`, `bun run lint` e `bun run build`. Os dados são locais e entram na compilação. Criar um repositório no GitHub por si só não altera o portfólio.
 
 ## Antes de escolher uma versão para produção
