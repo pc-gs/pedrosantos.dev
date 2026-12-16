@@ -71,9 +71,7 @@ function loadPostFile(fileName: string): BlogPost | null {
   };
 }
 
-export function getAllPosts({
-  previewSlug,
-}: { previewSlug?: string } = {}): BlogPost[] {
+export function getAllPosts(): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".md"));
@@ -81,12 +79,7 @@ export function getAllPosts({
   const posts = files
     .map((f) => loadPostFile(f))
     .filter((p): p is BlogPost => p !== null)
-    .filter(
-      (p) =>
-        !p.draft ||
-        p.slug === previewSlug ||
-        process.env.NODE_ENV !== "production",
-    )
+    .filter((p) => !p.draft || process.env.NODE_ENV !== "production")
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return posts;

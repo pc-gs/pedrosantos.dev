@@ -23,7 +23,7 @@ export function Navigation({
 }: {
   edition: Edition;
   children?: React.ReactNode;
-  active?: "projects" | "writing";
+  active?: "projects" | "writing" | "contact";
 }) {
   return (
     <header className="folio-top measure">
@@ -32,13 +32,13 @@ export function Navigation({
         {edition === "belmonte" && active ? (
           <>
             <Link
-              href="/2027/belmonte/projects"
+              href="/work"
               aria-current={active === "projects" ? "page" : undefined}
             >
               Projects
             </Link>
             <Link
-              href="/2027/belmonte/writing"
+              href="/writing"
               aria-current={active === "writing" ? "page" : undefined}
             >
               Writing
@@ -56,7 +56,7 @@ export function Navigation({
           </>
         )}
         {active ? (
-          <Link href="/2027/belmonte#about">About</Link>
+          <Link href="/#about">About</Link>
         ) : (
           <a href="#about">About</a>
         )}
@@ -74,14 +74,14 @@ export function Navigation({
   );
 }
 
-export function BelmonteNav({ active }: { active: "projects" | "writing" }) {
+export function BelmonteNav({
+  active,
+}: {
+  active: "projects" | "writing" | "contact";
+}) {
   return (
     <Navigation edition="belmonte" active={active}>
-      <Link
-        href="/2027/belmonte"
-        className="home-name"
-        aria-label="Pedro Santos, home"
-      >
+      <Link href="/" className="home-name" aria-label="Pedro Santos, home">
         <span>Pedro Santos</span>
         <span aria-hidden="true">PS.</span>
       </Link>
@@ -95,9 +95,9 @@ export function Colophon({ edition }: { edition: Edition }) {
       <footer className="meadow-footer">
         <div className="measure">
           <nav aria-label="Footer">
-            <Link href="/2027/belmonte">{profile.name}</Link>
-            <Link href="/2027/belmonte/projects">Projects</Link>
-            <Link href="/2027/belmonte/writing">Writing</Link>
+            <Link href="/">{profile.name}</Link>
+            <Link href="/work">Projects</Link>
+            <Link href="/writing">Writing</Link>
           </nav>
           <div className="feeds">
             <a href="/rss.xml">

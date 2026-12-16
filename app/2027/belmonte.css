@@ -313,7 +313,8 @@
     transform-origin: 12px 4px;
     transition: transform 0.23s ease-in-out;
   }
-  .letter:has(.email-contact:is(:hover, :focus-within)) .letter-flap {
+  .letter:has(:is(.email-contact, .post-open):is(:hover, :focus-within))
+    .letter-flap {
     transform: scaleY(-1);
   }
 }
@@ -487,7 +488,8 @@
   gap: 8px;
   margin-bottom: 10px;
 }
-.belmonte h2 {
+.belmonte h2,
+.belmonte .letter > h1 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -642,7 +644,8 @@
   .shelves {
     padding-top: 28px;
   }
-  .belmonte h2 {
+  .belmonte h2,
+  .belmonte .letter > h1 {
     font-size: 37px;
   }
   .pixel-row h3 {

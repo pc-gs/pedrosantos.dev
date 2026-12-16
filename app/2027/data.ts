@@ -16,12 +16,9 @@ export const belmonteWork = [
   ...work.filter((p) => p.status !== "ongoing"),
 ];
 export const belmontePicks = activeWork.slice(0, 2);
-export const draft = "inside-mira";
 
 export function getWriting() {
-  const essays = getAllPosts({ previewSlug: draft }).filter(
-    (p) => !p.draft || p.slug === draft,
-  );
+  const essays = getAllPosts().filter((post) => !post.draft);
   return [
     ...essays.map((entry) => ({ ...entry, kind: "blog" as const })),
     ...getAllLogEntries()

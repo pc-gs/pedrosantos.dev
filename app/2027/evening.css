@@ -18,16 +18,16 @@
   width: min(50vw, 622px);
   padding-bottom: 7px;
 }
-.homeward h2 {
+.letter > :is(h1, h2) {
   color: var(--ink);
   font-size: clamp(36px, 3.8vw, 56px);
   line-height: 1.04;
 }
-.homeward h2 svg {
+.letter > :is(h1, h2) svg {
   color: var(--accent);
   flex-shrink: 0;
 }
-.letter p {
+.letter > p {
   color: #d1d2e4;
   line-height: 1.56;
   font-size: clamp(16px, 1.27vw, 19px);
@@ -35,13 +35,13 @@
   margin-top: 12px;
   letter-spacing: -0.006em;
 }
-.letter p a {
+.letter > p a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: #ffbe87;
 }
-.letter a:hover {
+.letter > p a:hover {
   color: #ffbe87;
 }
 .letter .connections {
@@ -132,14 +132,14 @@ main:has(.homeward) + .meadow-footer .measure {
     margin-inline: auto;
     width: min(88%, 510px);
   }
-  .homeward h2 {
+  .letter > :is(h1, h2) {
     font-size: clamp(29px, 7vw, 38px);
     gap: 10px;
   }
-  .homeward h2 svg {
+  .letter > :is(h1, h2) svg {
     width: 24px;
   }
-  .letter p {
+  .letter > p {
     font-size: 16px;
     line-height: 1.5;
   }
@@ -176,7 +176,7 @@ main:has(.homeward) + .meadow-footer .measure {
   main:has(.homeward) + .meadow-footer .measure {
     padding-block: 10px 15px;
   }
-  .homeward h2 {
+  .letter > :is(h1, h2) {
     font-size: clamp(28px, 8.85vw, 38px);
   }
 }

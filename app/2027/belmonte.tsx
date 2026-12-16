@@ -1,4 +1,5 @@
 import "./evening.css";
+import { ContactForm } from "@/components/sections/contact/ContactForm";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -26,7 +27,10 @@ function Shelf({
           <Glyph folder={id === "projects"} />
           {title}
         </h2>
-        <Link className="text-action" href={"/2027/belmonte/" + id}>
+        <Link
+          className="text-action"
+          href={id === "projects" ? "/work" : "/writing"}
+        >
           {id === "projects" ? "All projects" : "All writing"}{" "}
           <ArrowRight size={16} />
         </Link>
@@ -82,10 +86,9 @@ export function Belmonte() {
             </p>
             <p>
               These days, AI helps me try out those ideas faster. I’m learning
-              Tauri by building{" "}
-              <Link href="/2027/belmonte/work/mira">Mira</Link>, a little tool
-              that lets me draw on my screen instead of saying “No, your other
-              left.”
+              Tauri by building <Link href="/work/mira">Mira</Link>, a little
+              tool that lets me draw on my screen instead of saying “No, your
+              other left.”
             </p>
           </div>
         </div>
@@ -93,10 +96,7 @@ export function Belmonte() {
           <Shelf id="projects" title="Building now">
             {belmontePicks.map((item) => (
               <li key={item.slug}>
-                <Link
-                  className="pixel-row"
-                  href={`/2027/belmonte/work/${item.slug}`}
-                >
+                <Link className="pixel-row" href={`/work/${item.slug}`}>
                   <AppIcon slug={item.slug} />
                   <div>
                     <h3>{item.title}</h3>
@@ -110,10 +110,7 @@ export function Belmonte() {
           <Shelf id="writing" title="Writing">
             {recent.map((item) => (
               <li key={item.slug}>
-                <Link
-                  className="pixel-row"
-                  href={`/2027/belmonte/${item.kind}/${item.slug}`}
-                >
+                <Link className="pixel-row" href={`/${item.kind}/${item.slug}`}>
                   <div>
                     <h3>{item.title}</h3>
                     <p>
@@ -137,12 +134,13 @@ export function Belmonte() {
   );
 }
 
-function Letter() {
+export function Letter({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section id="about" className="homeward" aria-labelledby="about-title">
       <div className="nightfall" aria-hidden="true" />
       <div className="letter">
-        <h2 id="about-title">
+        <Heading id="about-title">
           <svg
             className="letter-icon"
             viewBox="0 0 24 20"
@@ -167,8 +165,8 @@ function Letter() {
               fill="#ffc083"
             />
           </svg>
-          A note from Belmonte
-        </h2>
+          {standalone ? "A letter to Belmonte" : "A note from Belmonte"}
+        </Heading>
         <p>
           What’s one button you wish existed? I’d love to hear what it would do.
         </p>
@@ -177,6 +175,7 @@ function Letter() {
           shares its name with <a href={profile.founded.url}>Melro.io</a>, the
           software studio Amanda and I run here in Belmonte.
         </p>
+        <ContactForm email={profile.email} autoOpen={standalone} />
         <Connections copyEmail />
       </div>
       <Evening />

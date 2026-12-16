@@ -10,3 +10,15 @@ review
 Dockerfile*
 cloudbuild*.yaml
 README.md
+
+.env*
+*.tsbuildinfo
+# Unselected design studies, including the original photo
+public/2027/pedro.jpg
+public/2027/pedro-ink.webp
+public/2027/pedro-pixel.webp
+public/2027/pedro-melro.webp
+public/2027/etch.webp
+public/2027/key.webp
+public/2027/hill.webp
+public/2027/belmonte-serra.webp

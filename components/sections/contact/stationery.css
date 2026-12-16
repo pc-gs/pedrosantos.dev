@@ -1,0 +1,418 @@
+.post-open,
+.post-send,
+.post-replay,
+.post-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.post-open,
+.post-send {
+  background: #ffb174;
+  color: #14162d;
+  border-radius: 4px;
+  padding: 0 20px;
+  box-shadow: 0 3px #ab583d;
+}
+.post-open {
+  margin: 22px 0 3px;
+}
+.post-open:hover,
+.post-send:hover {
+  background: #ffc490;
+  transform: translateY(-1px);
+}
+.post-open:active,
+.post-send:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.folio .post-open:focus-visible {
+  outline-color: var(--ink);
+}
+html:has(.postbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.postbox {
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  color-scheme: light;
+  width: min(556px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100dvh - 28px);
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 0;
+  color: #1e203c;
+  background: #fff3dc;
+  box-shadow: 0 18px 80px #040617a1;
+  border-radius: 5px;
+  --pad: clamp(22px, 6vw, 42px);
+}
+.postbox::backdrop {
+  background: #08091ac9;
+  backdrop-filter: blur(4px);
+}
+.postbox[open] {
+  animation: open-letter 0.34s cubic-bezier(0.15, 0.83, 0.3, 1) both;
+}
+@keyframes open-letter {
+  from {
+    opacity: 0.35;
+    transform: translateY(25px) rotate(-2deg) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stationery {
+  position: relative;
+  padding: var(--pad) var(--pad) 34px;
+}
+.airmail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: repeating-linear-gradient(
+    125deg,
+    #b55543 0 13px,
+    transparent 13px 23px,
+    #435078 23px 36px,
+    transparent 36px 46px
+  );
+}
+.airmail:last-child {
+  top: auto;
+  bottom: 0;
+}
+.post-close {
+  position: absolute;
+  z-index: 2;
+  right: 2px;
+  top: 10px;
+  width: 44px;
+}
+.post-close:hover {
+  color: #b44724;
+}
+.postmark {
+  position: absolute;
+  right: calc(var(--pad) + 10px);
+  top: 34px;
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+.postage {
+  width: 75px;
+  height: 80px;
+  border: 6px solid #fffdf1;
+  box-shadow: 0 0 0 1px #d1b892;
+  background: url("/2027/belmonte.webp") 97% 95% / auto 128% no-repeat;
+  image-rendering: pixelated;
+  outline: 2px dashed #d6bea0;
+  outline-offset: -1px;
+}
+.postmark svg {
+  position: absolute;
+  top: 23px;
+  right: 39px;
+  transform: rotate(-23deg);
+  opacity: 0.55;
+}
+.postbox .post-address {
+  font:
+    600 12px/1.6 var(--font-jetbrains),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93452e;
+  margin: 1px 0 13px;
+}
+.folio .postbox h2 {
+  font:
+    400 clamp(38px, 8vw, 52px)/1 var(--pixel),
+    monospace;
+  letter-spacing: 0;
+  display: block;
+}
+.postbox textarea,
+.postbox input {
+  border: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+  font: 400 17px/30px var(--text);
+  color: #171a32;
+  background: none;
+}
+.postbox textarea {
+  margin: 24px 0;
+  min-height: 90px;
+  max-height: 38dvh;
+  background: repeating-linear-gradient(transparent 0 29px, #c9baa1 29px 30px);
+  resize: vertical;
+}
+.postbox textarea::placeholder {
+  color: #6b625a;
+}
+.postbox .signature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+}
+.signature label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.signature input {
+  border-bottom: 1px solid #afa085;
+  height: 40px;
+}
+.postbox :is(textarea, input):focus-visible {
+  outline: 2px solid #985431;
+  outline-offset: 3px;
+}
+.postbox .post-trap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 27px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.post-actions a {
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.post-actions a:hover {
+  color: #923e1c;
+}
+.stationery .post-send {
+  background: #212445;
+  color: #fff4db;
+  box-shadow: 0 3px #b96a48;
+}
+.stationery .post-send:hover {
+  background: #303561;
+}
+.stationery .post-send:disabled {
+  background: #504d66;
+  cursor: progress;
+}
+.stationery .post-error {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #9e3322;
+  margin-top: 16px;
+}
+.postbox:has(.sent-card) {
+  background: #12162e;
+  color: #fff4db;
+}
+.postbox:has(.sent-card) .post-close:hover {
+  color: #ffc185;
+}
+.sent-card {
+  animation: open-letter 0.33s ease-out;
+}
+.delivery-copy {
+  padding: 20px var(--pad) 34px;
+}
+.sent-card h2:focus {
+  outline: 0;
+}
+.delivery-copy p {
+  font: 400 17px/1.5 var(--text);
+  color: #d6d5e5;
+  margin-top: 10px;
+}
+.post-replay {
+  color: #ffd2ab;
+  font-weight: 500;
+}
+.post-replay:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.post-flight {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.08;
+  background:
+    linear-gradient(transparent 83%, #12162e),
+    url("/2027/centum-cellas.webp") 63% bottom / auto 100% no-repeat;
+  image-rendering: pixelated;
+}
+.carrier {
+  position: absolute;
+  width: 18%;
+  left: 0;
+  top: 0;
+  transform-origin: center;
+}
+.carrier > svg:first-child {
+  display: block;
+  width: 100%;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 1px 0 #fbc487);
+}
+.parcel {
+  position: absolute;
+  left: 88%;
+  width: 40%;
+  top: 47%;
+  transform-origin: 20% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carrier {
+    animation: fly-post 5.2s linear 0.15s both;
+  }
+  .parcel {
+    animation: parcel-sway 0.52s ease-in-out alternate infinite;
+  }
+  .carrier .upwing {
+    animation: upstroke 0.35s step-end infinite;
+  }
+  .carrier .downwing {
+    animation: downstroke 0.35s step-end infinite;
+  }
+}
+/* Flight coordinates are in bird widths, relative to the postcard. */
+@keyframes fly-post {
+  0% {
+    transform: translate(-160%, 132%) scale(0.75);
+  }
+  15% {
+    transform: translate(31%, 62%) scale(1.05) rotate(-7deg);
+  }
+  27% {
+    transform: translate(103%, 30%) scale(1.1) rotate(-3deg);
+  }
+  40% {
+    transform: translate(167%, 46%) scale(1.04) rotate(7deg);
+  }
+  53% {
+    transform: translate(226%, 28%) scale(0.92) rotate(-6deg);
+  }
+  68% {
+    transform: translate(296%, 13%) scale(0.73) rotate(-2deg);
+  }
+  83% {
+    transform: translate(369%, 31%) scale(0.5);
+  }
+  92% {
+    transform: translate(413%, 8%) scale(0.36);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(460%, -15%) scale(0.18);
+    opacity: 0;
+  }
+}
+@keyframes parcel-sway {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(29deg);
+  }
+}
+@media (max-width: 480px) {
+  .stationery {
+    padding-block: 31px 28px;
+  }
+  .postmark {
+    right: 37px;
+    top: 28px;
+    transform: rotate(8deg) scale(0.72);
+    transform-origin: top right;
+  }
+  .postbox .post-address {
+    font-size: 10px;
+    letter-spacing: 0.035em;
+  }
+  .postbox .signature {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .postbox textarea {
+    margin: 18px 0;
+    height: 120px;
+    font-size: 16px;
+  }
+  .post-actions {
+    margin-top: 22px;
+    gap: 8px;
+  }
+  .post-actions a,
+  .post-replay {
+    font-size: 13px;
+  }
+  .post-send {
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 365px) {
+  .postmark {
+    transform: rotate(8deg) scale(0.55);
+  }
+  .postmark svg {
+    display: none;
+  }
+  .post-actions {
+    flex-direction: column-reverse;
+  }
+  .post-send {
+    width: 100%;
+  }
+}
+@media (max-height: 540px) {
+  .postbox textarea {
+    height: 90px;
+  }
+  .stationery {
+    padding-block: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrier {
+    transform: translate(178%, 44%);
+  }
+  .carrier .downwing,
+  .post-replay {
+    display: none;
+  }
+  .parcel {
+    transform: rotate(20deg);
+  }
+}
+@media (scripting: none) {
+  .post-open {
+    display: none;
+  }
+}

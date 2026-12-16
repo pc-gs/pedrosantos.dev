@@ -1,34 +1,22 @@
-import { ViewTransitions } from "next-view-transitions";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { getPaletteItems } from "@/lib/palette";
+import { Jersey_10 } from "next/font/google";
+import { Colophon } from "../2027/shared";
+import "../2027/shared.css";
+import "../2027/belmonte.css";
 
-/**
- * Chrome for the public site (header, footer, skip link).
- *
- * Only the public site uses next-view-transitions links and smooth scrolling.
- * Keep both providers here so preview anchors use native navigation.
- */
-export default function SiteLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const pixel = Jersey_10({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--pixel",
+});
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <ViewTransitions>
-      <SmoothScroll>
-        <div className="flex min-h-screen flex-col">
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <SiteHeader paletteItems={getPaletteItems()} />
-          <div className="flex-1">
-            <div id="main">{children}</div>
-          </div>
-          <SiteFooter />
-        </div>
-      </SmoothScroll>
-    </ViewTransitions>
+    <div id="top" className={`folio belmonte ${pixel.variable}`}>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
+      {children}
+      <Colophon edition="belmonte" />
+    </div>
   );
 }
