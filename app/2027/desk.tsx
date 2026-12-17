@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Perch } from "./perch";
 import "./desk.css";
 
 export function Desk({ projects }: { projects: boolean }) {
@@ -13,10 +14,11 @@ export function Desk({ projects }: { projects: boolean }) {
           unoptimized
           alt={
             projects
-              ? "A blackbird on a vintage computer in a workshop overlooking Belmonte at sunset."
-              : "A blackbird beside an open notebook, coffee and a lantern overlooking the rooftops of Belmonte."
+              ? "A vintage computer in a workshop overlooking Belmonte at sunset."
+              : "An open notebook, coffee and a lantern overlooking the rooftops of Belmonte."
           }
         />
+        <Perch place={scene} />
         <div className="road-lights" aria-hidden="true">
           <i />
           <i />

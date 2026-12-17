@@ -77,15 +77,3 @@ export function PerchedBird() {
     </svg>
   );
 }
-
-// The two poses use the same sprites as the footer and the studio icon.
-export function GreetingBird() {
-  return (
-    <i className="greeting-bird" aria-hidden="true">
-      <i className="flight">
-        <Blackbird />
-        <PerchedBird />
-      </i>
-    </i>
-  );
-}

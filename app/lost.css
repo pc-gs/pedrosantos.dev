@@ -108,66 +108,7 @@
   .signpost-bird {
     display: block;
   }
-  .post-wings {
-    transform-box: view-box;
-    animation: unfold-wings 340ms step-end 2;
-  }
-  .post-wings,
-  .post-beak {
-    opacity: 0;
-  }
-  .post-wings:only-child {
-    animation: unfold-wings 280ms step-end;
-  }
-  .post-beak {
-    animation: answer-call 1.65s step-end;
-  }
 }
-@keyframes unfold-wings {
-  0%,
-  58% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  13%,
-  46% {
-    opacity: 1;
-    transform: translateX(-100%);
-  }
-  26% {
-    opacity: 1;
-    transform: translateX(-200%);
-  }
-  70% {
-    opacity: 1;
-    transform: translateX(-300%);
-  }
-  86%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes answer-call {
-  0%,
-  14%,
-  29%,
-  44%,
-  66%,
-  80%,
-  97%,
-  100% {
-    opacity: 0;
-  }
-  6%,
-  21%,
-  35%,
-  55%,
-  73%,
-  86% {
-    opacity: 1;
-  }
-}
-
 /* Each sign and its stretch of cobbles belong to one keyboard target.
    Sign and road coordinates are relative to the full illustration. */
 .sign {

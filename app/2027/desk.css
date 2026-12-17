@@ -75,3 +75,15 @@
     opacity: 0.75;
   }
 }
+
+/* Feet align with the stone ledge and the top edge of the CRT. */
+.perch-writing {
+  left: 34%;
+  top: 76%;
+  width: 10.8%;
+}
+.perch-workshop {
+  left: 51%;
+  top: 51.6%;
+  width: 8.7%;
+}

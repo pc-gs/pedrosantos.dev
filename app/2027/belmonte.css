@@ -14,7 +14,7 @@
   overflow: clip;
   color: #12162d;
   background: linear-gradient(#ffaa80 92%, var(--paper));
-  min-height: clamp(465px, 35vw, 675px);
+  min-height: clamp(465px, max(35vw, min(64svh, 42vw)), 700px);
 }
 .landscape {
   position: absolute;
@@ -162,8 +162,15 @@
 .greeting-name {
   position: relative;
 }
-.greeting-bird {
-  display: none;
+.greeting-perch {
+  position: absolute;
+  bottom: calc(50% + 0.26em);
+  left: 0.165em;
+  width: 0;
+  height: 0;
+}
+.belmonte:has(> .journey) {
+  position: relative;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -178,121 +185,6 @@
     }
     to {
       scale: 1;
-      opacity: 1;
-    }
-  }
-  /* The feet touch the cap height of the P in Jersey 10. */
-  .greeting-bird {
-    display: block;
-    pointer-events: none;
-    position: absolute;
-    bottom: calc(50% + 0.23em);
-    left: -0.05em;
-    width: 0.44em;
-    aspect-ratio: 1;
-    color: #14152d;
-    opacity: 0;
-    animation: say-hello 4.6s linear 0.42s both;
-  }
-  .greeting-bird .flight,
-  .greeting-bird svg {
-    display: block;
-    position: absolute;
-    width: 100%;
-    bottom: 0;
-  }
-  .greeting-bird .flight {
-    height: 100%;
-    animation: look-around 4.6s step-end 0.42s both;
-  }
-  .greeting-bird .flight svg:first-child {
-    animation: on-the-wing 4.6s step-end 0.42s both;
-  }
-  .greeting-bird .perched {
-    transform: scaleX(-1);
-    animation: at-rest 4.6s step-end 0.42s both;
-  }
-  .greeting-bird .upwing {
-    animation: upstroke 0.23s step-end 0.42s 20;
-  }
-  .greeting-bird .downwing {
-    animation: downstroke 0.23s step-end 0.42s 20;
-  }
-  @keyframes say-hello {
-    0% {
-      opacity: 0;
-      transform: translate(48vw, 0.18em) scale(0.26);
-    }
-    9% {
-      opacity: 1;
-      transform: translate(33vw, 0.24em) scale(0.45);
-    }
-    21% {
-      transform: translate(14vw, -0.02em) scale(0.72);
-    }
-    30% {
-      transform: translate(3vw, 0.055em) scale(0.94);
-    }
-    34% {
-      transform: translate(0, 0.1em);
-    }
-    35% {
-      transform: translate(0, 0);
-    }
-    46% {
-      transform: translateY(0);
-    }
-    49% {
-      transform: translateY(-0.065em);
-    }
-    52%,
-    65% {
-      transform: translateY(0);
-    }
-    66% {
-      transform: translateY(0.06em);
-    }
-    73% {
-      transform: translate(6vw, -0.08em) scale(0.88);
-    }
-    83% {
-      transform: translate(24vw, 0.04em) scale(0.62);
-    }
-    95% {
-      opacity: 1;
-      transform: translate(41vw, 0.34em) scale(0.3);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(47vw, 0.32em) scale(0.18);
-    }
-  }
-  @keyframes look-around {
-    0% {
-      transform: none;
-    }
-    49%,
-    100% {
-      transform: scaleX(-1);
-    }
-  }
-  @keyframes on-the-wing {
-    0%,
-    66%,
-    100% {
-      opacity: 1;
-    }
-    35% {
-      opacity: 0;
-    }
-  }
-  @keyframes at-rest {
-    0%,
-    66%,
-    100% {
-      opacity: 0;
-    }
-    35% {
       opacity: 1;
     }
   }
@@ -322,7 +214,8 @@
   align-items: center;
   justify-content: center;
   gap: clamp(32px, 5vw, 80px);
-  padding: clamp(62px, 6.3vw, 106px) 0;
+  padding: clamp(84px, 8.6vw, 156px) 0;
+  min-height: min(54svh, 580px);
 }
 .origin-copy {
   max-width: 61ch;
@@ -401,6 +294,7 @@
 }
 .desk-response {
   position: absolute;
+  z-index: 4;
   bottom: calc(100% + 10px);
   left: 42%;
   transform: translateX(-50%);
@@ -452,7 +346,7 @@
   .origin {
     flex-direction: column;
     gap: 22px;
-    padding-block: 70px 45px;
+    padding-block: 90px 78px;
   }
   .support-desk {
     width: 133px;
@@ -480,7 +374,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(48px, 7vw, 100px);
-  padding-block: clamp(34px, 4.2vw, 72px) clamp(44px, 5.25vw, 90px);
+  padding-block: clamp(60px, 6.5vw, 108px) clamp(64px, 7.5vw, 124px);
+  align-content: center;
+  min-height: min(56svh, 610px);
   border-block: 1px solid var(--line);
 }
 .shelves .section-line {
@@ -573,7 +469,12 @@
 @media (max-width: 800px) {
   .shelves {
     grid-template-columns: 1fr;
-    gap: 42px;
+    gap: 0;
+  }
+  .shelves #writing {
+    border-top: 1px solid var(--line);
+    margin-top: 60px;
+    padding-top: 44px;
   }
   .shelves .pixel-row {
     min-height: 86px;
@@ -641,7 +542,7 @@
     display: block;
   }
   .shelves {
-    padding-top: 28px;
+    padding-top: 48px;
   }
   .belmonte h2,
   .belmonte .letter > h1 {

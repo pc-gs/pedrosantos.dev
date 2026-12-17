@@ -33,7 +33,7 @@ A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O 
 
 A abertura apresenta Pedro e Belmonte. A história do primeiro botão começa no suporte técnico e retoma a ideia no convite por email. O computador junto à introdução responde a um clique ou a Enter. O exemplo de aprendizagem com IA parte do [README do Mira](https://github.com/pc-gs/MIRA).
 
-As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. Na entrada, o melro pousa por um instante no P de Pedro e volta a voar. A página respeita a preferência por movimento reduzido do sistema. Em [A note from Belmonte](http://127.0.0.1:3277/2027/belmonte#about), o retrato entra pelo canto e o melro atravessa o vale até ao ombro. Clicar no retrato repete a cena. Com movimento reduzido, o retrato já aparece na posição final.
+As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre a capa original. O [voo do melro](app/2027/melro-journey.tsx) acompanha a leitura do P de Pedro ao monitor, às divisórias e ao ombro. Clicar no retrato repete a chegada. Com movimento reduzido, o retrato e o melro já aparecem na posição final.
 
 ### A carta para Belmonte
 
@@ -138,3 +138,17 @@ Original exquisite 16-bit pixel art, very wide cinematic panorama, landscape asp
 ### workshop.webp
 
 Original exquisite 16-bit pixel art, very wide cinematic panorama, landscape aspect ratio 3:1. Beautiful intentional square pixel clusters, carefully placed highlights, subtle dither, crisp retro adventure game background with a delicate sense of atmospheric depth. Dusk in Belmonte, central Portugal, looking across the Serra da Estrela mountains. Midnight navy #10152d, indigo and mauve shadows, pale peach-pink sunset on horizon, warm orange light from nearby lanterns. Small golden fireflies and glints. No people, watermark, UI, logos or borders. Full bleed edge to edge, no letterboxing. Wide horizontal footer illustration. View from a software engineer's little stone workshop in the village in Portugal. Rustic workbench across the foreground under an open panoramic window looking down over white houses, terracotta roofs, mountains with three tiny distant wind turbines, luminous apricot sunset. The focal point is a small charming beige 1980s computer on the desk in the middle third of picture, dark CRT screen with just a mint ">_" prompt, beige keyboard and wired mouse. A little blackbird with an orange beak perched on top. Warm desk lamp lighting up a solderless breadboard and an unfinished handmade miniature robot with tiny red eyes and wires beside the computer. Warm gold reflected on old wood. Keep all focal objects grouped near 50% x, lower two thirds, ample clear mountain view on the left. Old stone and wooden shelves with a few tools, plants and books framing outermost left and right edges. Dark indigo sky across the upper quarter of the picture, fading to almost black navy at top and bottom edges to blend into the site. No lettering, no words.
+
+### O voo do melro
+
+O ponto de partida ficou guardado em `codex/belmonte-antes-dos-melros` (`8af23bb`). O [melro em SVG](app/2027/melro.tsx) partilha os movimentos de asas e bico com o pássaro da 404. As patas ficam em (32, 46) num retângulo de 64 × 48. A posição do ombro está em [evening.css](app/2027/evening.css) e as da secretária e da oficina em [desk.css](app/2027/desk.css).
+
+Para separar o pássaro dos cenários, usei a ferramenta integrada ImageGen nas duas ilustrações originais. Os ficheiros WebP mantêm 2172 × 724 píxeis. O retrato original mantém-se intacto, com o pássaro pintado oculto por CSS.
+
+#### [Secretária de Writing](public/2027/writing.webp)
+
+A precise small correction to an existing full bleed 3:1 aspect ratio ultrawide pixel art. Preserve the reference image as exactly as possible, including every object, color, position, size, pixel art texture, glow, sky, composition, framing. Remove ONLY the tiny perched blackbird immediately to the left of the open book (at 35 percent from left, 68 percent down the image). Reconstruct a few pixels of dusk rooftops and the stone ledge where the bird had been. Keep the notebook with pen exactly as is. No birds, no animals, no humans. Keep all other pixels exactly the same. Do NOT recompose, zoom, crop, reframe, recolor or change any other area of the artwork. Same panoramic 3:1 horizontal aspect as input.
+
+#### [Oficina de Work](public/2027/workshop.webp)
+
+A precise small correction to an existing full bleed 3:1 aspect ratio ultrawide pixel art. Preserve the reference image as exactly as possible, including every object, color, position, size, pixel art texture, glow, sky, composition, framing. Remove ONLY the tiny perched blackbird on top of the computer monitor at the center (51 percent from the left, 48 percent down). Reconstruct only the tiny part of the background mountains and distant houses where the bird had been. Keep the cream beige CRT monitor, its top edge and the mint >_ cursor symbol on dark screen exactly where they are. No birds, no animals, no humans. Keep all other pixels exactly the same. Do NOT recompose, zoom, crop, reframe, recolor or change any other area of the artwork. Same panoramic 3:1 horizontal aspect as input.

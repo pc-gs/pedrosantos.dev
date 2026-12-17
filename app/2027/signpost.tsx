@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SignpostBird } from "./signpost-bird";
+import { Melro } from "./melro";
 
 const detours = {
   Lisboa: "Lisboa? Only if we stop for pastéis de nata.",
@@ -58,7 +58,7 @@ export function Signpost() {
           fetchPriority="high"
         />
       </picture>
-      {selected && <SignpostBird key={selected} speaking={!leaving} />}
+      {selected && <Melro onSign key={selected} speaking={!leaving} />}
       <div className="road-lights" aria-hidden="true">
         <i />
         <i />

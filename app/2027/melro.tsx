@@ -1,14 +1,76 @@
-// Coordinates match the perched melro in both versions of the illustration.
-// Only the moving feathers and mandibles are drawn over the original bird.
-export function SignpostBird({ speaking }: { speaking: boolean }) {
+import "./melro.css";
+
+// The feet meet the perch at (32,46). The 404 already has a painted body.
+export function Melro({
+  onSign = false,
+  speaking = true,
+}: {
+  onSign?: boolean;
+  speaking?: boolean;
+}) {
   return (
     <svg
-      className="signpost-bird"
+      className={onSign ? "melro signpost-bird" : "melro"}
       aria-hidden="true"
       viewBox="0 0 64 48"
       shapeRendering="crispEdges"
       fill="#0b0a1a"
     >
+      {!onSign && (
+        <g>
+          <g className="melro-feet">
+            <path
+              fill="#462335"
+              d="M29 38h3v4h-1v2h3v2h-8v-2h2v-2h1zm6 0h2v5h1v1h3v2h-8v-2h2z"
+            />
+            <path
+              fill="#df873e"
+              d="M30 40h1v2h-1v2h-1v1h-2v-1h1v-1h1v-1h1zm5 0h1v3h1v1h1v1h-3v1h-1v-1h1zM30 45h2v1h-2zm9 0h1v1h-1z"
+            />
+          </g>
+          {/* Tail, breast and folded flight feathers. */}
+          <path d="M35 16h6v1h2v2h1v5h-1v2h1v3h1v5h-1v2h-1v2h-2v1h-2v1h-3v1H28v-1h-4v-1h-2v1h-2v2h-3v1h-3v2h-4v-1H9v-2h2v-1h2v-2h3v-2h2v-2h2v-2h2v-2h2v-2h2v-2h3v-1h2v-2h1v-5h1v-2h2Z" />
+          <path
+            fill="#211e34"
+            d="M35 17h6v1h1v2h1v4h-1v3h1v3h1v4h-1v2h-2v2h-3v1h-5v-2h2v-3h1v-4h-2v-2h-3v-3h2v-6h2z"
+          />
+          <path
+            fill="#3c354f"
+            d="M34 20h1v-1h2v-1h4v1h-3v1h-2v2h-1v2h-2v-2h1zm2 7h3v1h2v2h-1v-1h-3zM10 42h3v-2h3v-1h3v1h-2v1h-3v2h-4Z"
+          />
+          <path
+            fill="#070718"
+            d="M40 23h2v1h-1v2h-5v-1h-1v-2h2v-2h3zM34 28h1v2h2v4h-2v2h-4v1h-5v1h-4v-2h1v-4h2v-2h3v-2h3v-1h3z"
+          />
+          <path
+            fill="#342e4d"
+            d="M17 37h2v-2h2v-2h2v-2h2v-2h3v-2h3v-1h2v1h2v2h1v2h-1v1h-3v1h-3v1h-3v1h-4v1h-2v1zm7 0h4v-1h4v-2h2v1h-1v2h-4v1h-5z"
+          />
+          <path
+            fill="#55496a"
+            d="M22 33h2v-2h2v-2h3v-2h4v1h1v1h-4v1h-3v2h-2v1h-2v1h-1zM28 32h3v-1h2v1h-2v1h-3z"
+          />
+          <path
+            fill="#947292"
+            d="M20 33h2v-2h2v-2h2v-1h2v-1h2v-1h3v1h-3v1h-2v1h-2v1h-2v2h-2v2h-2zm12-11h1v2h-1z"
+          />
+          {/* The warm rim, eye ring and closed beak stay still during a wingbeat. */}
+          <path
+            fill="#ab5641"
+            d="M42 24h1v3h1v3h1v4h-1v2h-1v2h-2v1h-2v-1h2v-2h1v-2h1v-4h-1z"
+          />
+          <path
+            fill="#ffc16a"
+            d="M37 16h4v1h-4zm4 1h2v2h-1v-1h-1zM43 27h1v3h-1zm1 4h1v3h-1zm-1 4h1v1h-1zm-2 3h1v1h-1Z"
+          />
+          <path fill="#d58a45" d="M38 20h2v1h1v2h-1v1h-2v-1h-1v-2h1z" />
+          <path d="M38 21h2v2h-2z" />
+          <path fill="#fff3c6" d="M39 21h1v1h-1z" />
+          <path d="M42 20h6v1h1v2h-3v1h-4z" />
+          <path fill="#fa8a1b" d="M42 21h7v1h-3v1h-4z" />
+          <path fill="#ffda71" d="M43 20h4v1h-4z" />
+        </g>
+      )}
       {/* Four hand-drawn frames, one viewBox apart, hinged at the shoulder. */}
       <g className="post-wings">
         <g>

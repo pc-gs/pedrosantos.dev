@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Blackbird, Flock } from "./blackbird";
+import { Flock } from "./blackbird";
+import { Perch } from "./perch";
 
 export function Evening() {
   const view = useRef<HTMLDivElement>(null);
@@ -57,14 +58,11 @@ export function Evening() {
         <div key={take} className={take ? "cameo playing" : "cameo waiting"}>
           <Image
             src="/2027/pedro-serra.webp"
-            alt="Pixel portrait of Pedro with a blackbird on his shoulder"
+            alt="Pixel portrait of Pedro"
             unoptimized
             width={408}
             height={408}
           />
-          <div className="returning" aria-hidden="true">
-            <Blackbird />
-          </div>
         </div>
         <button
           type="button"
@@ -73,6 +71,7 @@ export function Evening() {
           aria-label="Replay Pedro’s entrance and the blackbird’s flight"
           title="Replay the scene"
         />
+        <Perch place="shoulder" />
       </div>
     </div>
   );

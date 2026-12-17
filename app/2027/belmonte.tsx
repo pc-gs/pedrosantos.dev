@@ -8,7 +8,7 @@ import { Evening } from "./evening";
 import { profile } from "@/content/profile";
 import { belmontePicks, getWriting, dateLabel } from "./data";
 import { SupportDesk } from "./interactions";
-import { GreetingBird } from "./blackbird";
+import { MelroJourney } from "./melro-journey";
 import { WindFarm } from "./wind-farm";
 
 function Shelf({
@@ -47,6 +47,7 @@ export function Belmonte() {
     .slice(0, 2);
   return (
     <>
+      <MelroJourney />
       <div className="valley">
         <div className="landscape">
           <Image
@@ -65,7 +66,7 @@ export function Belmonte() {
             <span>Hi,</span> <span>I’m</span>{" "}
             <span className="greeting-name">
               Pedro.
-              <GreetingBird />
+              <i className="greeting-perch" aria-hidden="true" />
             </span>
           </h1>
           <p>
