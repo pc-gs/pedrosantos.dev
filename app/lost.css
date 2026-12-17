@@ -68,31 +68,11 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.home-path {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 46px;
-  padding: 0 18px;
-  background: var(--accent);
-  color: var(--paper);
-  font-weight: 550;
-  font-size: 15px;
-  border-radius: 6px;
-}
-.home-path:hover {
-  background: var(--ink);
-}
-.folio .home-path:focus-visible {
-  outline-color: var(--ink);
-}
-
 .crossroads {
   width: 100%;
   aspect-ratio: 3;
   position: relative;
   container-type: size;
-  margin-top: -3vw;
 }
 .crossroads img {
   width: 100%;
@@ -140,73 +120,63 @@
   transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
   clip-path: polygon(var(--road));
 }
-.porto .sign {
+.sign.lisboa {
   --x: 12.7%;
   --y: 45%;
   --width: 13.4%;
   --height: 13%;
   --road: 0 60%, 10% 62%, 17% 74%, 41% 90%, 32% 100%, 0 71%;
 }
-.belmonte-sign {
+.home-sign {
   --x: 29.7%;
   --y: 21%;
   --width: 16.5%;
   --height: 15.2%;
   --road: 48% 46%, 55% 46%, 54% 60%, 65% 100%, 34% 100%, 48% 60%;
 }
-.lisboa .sign {
+.sign.porto {
   --x: 73.2%;
   --y: 45%;
   --width: 13.7%;
   --height: 13%;
   --road: 100% 60%, 90% 62%, 83% 74%, 61% 90%, 67% 100%, 100% 71%;
 }
-.sign:is(:hover, :focus-visible, [aria-expanded="true"]) {
+.sign:is(:hover, :focus-visible, [aria-pressed="true"]) {
   outline: 2px dashed #ffe1a4;
   outline-offset: 3px;
   background-color: #ffb17420;
 }
 .bird-reply {
   position: absolute;
-  bottom: 61%;
-  left: 18.7%;
-  translate: -50% 0;
+  bottom: max(82%, calc(90% - 24px));
+  left: 38.5%;
+  width: min(250px, 44%);
+  pointer-events: none;
+}
+.bird-reply span {
+  position: relative;
+  display: block;
   animation: introduce 0.18s ease-out;
-  z-index: 2;
-  width: min(230px, 21vw);
-  background: var(--ink);
+  padding: 10px 14px;
   color: var(--paper);
+  background: var(--ink);
   text-align: center;
-  padding: 11px 12px 0;
   font: 500 15px/1.36 var(--text);
   text-wrap: balance;
   box-shadow: 0 4px #ffae77;
   border-radius: 6px;
 }
-.lisboa .bird-reply {
-  left: 80%;
-}
-.bird-reply a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 44px;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.bird-reply::after {
+.bird-reply span::after {
   content: "";
   position: absolute;
-  left: calc(50% - 9px);
-  top: 100%;
+  right: 100%;
+  bottom: 11px;
   border: 9px solid transparent;
-  border-top-color: var(--ink);
+  border-right-color: var(--ink);
 }
 @media (max-width: 700px) {
   .lost-copy {
-    padding-bottom: 48px;
+    padding-bottom: 24px;
   }
   .lost-copy p span {
     display: block;
@@ -215,7 +185,6 @@
     font-size: clamp(128px, min(43vw, 21svh), 195px);
   }
   .crossroads {
-    margin-top: 0;
     aspect-ratio: 1;
   }
   .crossroads img {
@@ -226,14 +195,14 @@
     top: 42%;
     left: 42%;
   }
-  .porto .sign {
+  .sign.lisboa {
     --x: 5%;
     --y: 44%;
     --width: 25.2%;
     --height: 8.5%;
     --road: 0 58%, 12% 61%, 17% 68%, 34% 76%, 23% 83%, 0 68%;
   }
-  .belmonte-sign {
+  .home-sign {
     --x: 23%;
     --y: 25.5%;
     --width: 33.3%;
@@ -241,20 +210,22 @@
     --road:
       44% 48%, 60% 48%, 57% 55%, 68% 77%, 89% 100%, 11% 100%, 34% 77%, 47% 55%;
   }
-  .lisboa .sign {
+  .sign.porto {
     --x: 67.7%;
     --y: 44%;
     --width: 27%;
     --height: 8.5%;
     --road: 100% 58%, 88% 61%, 83% 68%, 67% 76%, 78% 83%, 100% 68%;
   }
-  .directions .bird-reply {
+  .bird-reply {
     bottom: 86%;
     left: 50%;
-    width: min(92%, 310px);
-    font-size: 14px;
+    translate: -50% 0;
+    width: min(85%, 278px);
   }
-  .bird-reply::after {
-    left: 32%;
+  .bird-reply span::after {
+    inset: 100% auto auto calc(50% - 15cqw - 9px);
+    border-right-color: transparent;
+    border-top-color: var(--ink);
   }
 }

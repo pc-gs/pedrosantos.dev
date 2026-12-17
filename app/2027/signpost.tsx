@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 const detours = {
-  Porto: "I’d fly that far for a francesinha.",
-  Lisboa: "Only if we stop for pastéis de nata.",
+  Lisboa: "Lisboa? Only if we stop for pastéis de nata.",
+  Porto: "Porto? I’d fly that far for a francesinha.",
 };
 
 type Town = keyof typeof detours;
@@ -16,29 +15,14 @@ export function Signpost() {
   const [selected, setSelected] = useState<Town | null>(null);
 
   function detour(town: Town) {
-    const open = selected === town;
     return (
-      <div className={town.toLowerCase()}>
-        <button
-          type="button"
-          className="sign"
-          aria-label={`Ask the melro about ${town}`}
-          aria-expanded={open}
-          aria-controls={`reply-${town}`}
-          aria-describedby={open ? `reply-${town}` : undefined}
-          onClick={() => setSelected(open ? null : town)}
-        />
-        <div id={`reply-${town}`} className="bird-reply" hidden={!open}>
-          <span>{detours[town]}</span>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${town}%2C%20Portugal`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {town} on Maps <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+      <button
+        type="button"
+        className={`sign ${town.toLowerCase()}`}
+        aria-label={`Ask the melro about ${town}`}
+        aria-pressed={selected === town}
+        onClick={() => setSelected(selected === town ? null : town)}
+      />
     );
   }
 
@@ -53,7 +37,7 @@ export function Signpost() {
         />
         <Image
           src="/2027/crossroads.webp"
-          alt="A blackbird watches over three roads. Porto is left, Lisboa is right, and the lantern lights the road straight home to Belmonte."
+          alt="A blackbird watches over three roads. Lisboa is on the left, Home is straight ahead and Porto is on the right."
           width={2172}
           height={724}
           unoptimized
@@ -72,26 +56,24 @@ export function Signpost() {
         role="group"
         aria-label="Choose a road"
         onKeyDown={(event) => {
-          if (event.key === "Escape" && selected) {
-            event.currentTarget
-              .querySelector<HTMLButtonElement>('[aria-expanded="true"]')
-              ?.focus();
-            setSelected(null);
-          }
+          if (event.key === "Escape") setSelected(null);
         }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget))
             setSelected(null);
         }}
       >
-        {detour("Porto")}
+        {detour("Lisboa")}
         <Link
-          className="sign belmonte-sign"
+          className="sign home-sign"
           href="/"
-          aria-label="Belmonte — back home"
+          aria-label="Home"
           onFocus={() => setSelected(null)}
         />
-        {detour("Lisboa")}
+        {detour("Porto")}
+        <div role="status" className="bird-reply">
+          {selected && <span key={selected}>{detours[selected]}</span>}
+        </div>
       </div>
     </div>
   );
