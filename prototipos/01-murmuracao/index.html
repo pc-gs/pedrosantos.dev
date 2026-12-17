@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q1 — Murmuração · Pedro Santos (protótipo)</title>
+<style>
+  :root{--bg:#f4f1e9;--ink:#14161a;--muted-fg:#625c50;--border:#d8d2c2;
+    --brand:#ff4d00;--brand-text:#b83a05;--card:#fbf9f3}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;font-size:1.08rem;line-height:1.7}
+  ::selection{background:rgba(255,77,0,.28)}
+  .sky{position:relative;height:86vh;min-height:520px;overflow:hidden;border-bottom:1px solid var(--border)}
+  .sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .sky-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+    padding:1rem 1.4rem;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted-fg)}
+  .sky-top a{color:var(--ink);text-decoration:none;margin-left:1.1rem}
+  .sky-head{position:absolute;left:0;right:0;bottom:0;padding:4rem 1.4rem 1.6rem;
+    background:linear-gradient(transparent,var(--bg) 72%)}
+  .sky-head .wrap{max-width:74ch}
+  .kicker{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.14em;color:var(--brand-text)}
+  h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;margin:.5rem 0 .8rem;letter-spacing:-.025em;font-weight:700}
+  h1 em{font-style:italic;font-weight:400;color:var(--brand-text)}
+  .sub{max-width:56ch;margin:0;font-size:1.12rem}
+  .skycap{position:absolute;bottom:1rem;right:1.4rem;font-family:ui-monospace,Menlo,monospace;
+    font-size:.72rem;color:var(--muted-fg);display:flex;gap:.8rem;align-items:center}
+  .skycap button{font:inherit;color:var(--brand-text);background:none;border:1px solid var(--border);
+    border-radius:99px;padding:.15rem .8rem;cursor:pointer}
+  .skycap button:hover{border-color:var(--brand)}
+  main{max-width:74ch;margin:0 auto;padding:0 1.4rem 4rem}
+  h2{font-size:1.6rem;margin:3.2rem 0 .3rem;letter-spacing:-.01em}
+  h2 .n{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--brand-text);margin-right:.6rem;letter-spacing:0}
+  a{color:var(--brand-text);text-decoration:underline;text-decoration-color:rgba(255,77,0,.35);text-underline-offset:4px}
+  a:hover{text-decoration-color:var(--brand)}
+  .row{border-top:1px solid var(--border);padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+  .row:last-of-type{border-bottom:1px solid var(--border)}
+  .row h3{margin:0;font-size:1.3rem}
+  .row h3 a{color:var(--ink);text-decoration:none}
+  .row h3 a:hover{color:var(--brand-text)}
+  .st{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:var(--muted-fg);white-space:nowrap}
+  .row p{margin:.3rem 0 0;font-size:1rem;flex-basis:100%}
+  .plit{border-top:1px solid var(--border);padding:.9rem 0}
+  .plit:last-of-type{border-bottom:1px solid var(--border)}
+  .plit time{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--muted-fg)}
+  .plit h3{margin:.15rem 0;font-size:1.22rem}
+  footer{margin-top:3.5rem;border-top:1px solid var(--border);padding-top:1rem;
+    font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--muted-fg)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="sky" id="sky" aria-label="Murmuration of starlings that settles as you scroll">
+  <canvas id="c"></canvas>
+  <div class="sky-top"><span>pedro santos · Q1 murmuração</span>
+    <nav><a href="#bancada">bancada</a><a href="#human-ai">human+ai</a><a href="#contato">contato</a></nav></div>
+  <div class="sky-head"><div class="wrap">
+    <div class="kicker">BELMONTE, PORTUGAL — 40.24° N</div>
+    <h1>I build software.<br>Like <em>starlings</em>, it moves together.</h1>
+    <p class="sub">By day, React + GraphQL in production. By night, <a href="https://melro.io">Melro.io</a> — named after the blackbird. Up there is my namesake at dusk. Scroll, and they settle.</p>
+  </div></div>
+  <div class="skycap"><span id="cap">70 estorninhos · 3 regras</span><button id="pause" type="button">pausar o céu</button></div>
+</section>
+
+<main>
+  <h2><span class="n">01</span>Quem sou, sem corporativo</h2>
+  <p>Hey, I'm Pedro Santos — a decade in tech. I love the web, and with AI as a drafting partner I'm learning to build professionally for any environment: browser, phone, desktop. I make it, break it, fix it, and write down what stayed.</p>
+  <p style="font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:var(--muted-fg)">React · Next.js · TypeScript · React Native · Tauri</p>
+
+  <h2 id="bancada"><span class="n">02</span>Na bancada agora</h2>
+  <div class="row"><h3><a href="#m">Melro.io</a></h3><span class="st">ongoing · founder-mode</span></div>
+  <div class="row"><h3><a href="#a">AI Tree</a></h3><span class="st">ongoing · experimento</span></div>
+  <div class="row"><h3><a href="#s">Select Script</a></h3><span class="st">shipped 2024 · uso diário</span></div>
+  <div class="row"><h3><a href="#e">Electron Draw</a></h3><span class="st">shipped 22–23 · parado</span></div>
+
+  <h2 id="human-ai"><span class="n">03</span>human+ai — causos de bancada</h2>
+  <div class="plit"><time>16 SET 2026</time><h3><a href="#h1">This site is now co-written with AI — on purpose</a></h3></div>
+  <div class="plit"><time>09 SET 2026</time><h3><a href="#h2">TIL: Tauri is a webview, not a browser</a></h3></div>
+  <div class="plit"><time>03 SET 2026</time><h3><a href="#h3">A good prompt is just a good ticket</a></h3></div>
+
+  <footer id="contato">Q1 · murmuração — <a href="mailto:pedrocarlos.ti@gmail.com">email</a> · <a href="https://github.com/pc-gs">github</a> · a IA rascunha, o humano assina</footer>
+</main>
+
+<script>
+(function(){
+  var cv=document.getElementById('c'),ctx=cv.getContext('2d'),cap=document.getElementById('cap');
+  var W,H,dpr,running=true,perched=false,wireY=0,t=0;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);wireY=H*0.8;}
+  size();addEventListener('resize',size);
+  var N=70,b=[];
+  function slot(i){return {x:(W*0.12)+(W*0.76)*(i/(N-1))+(Math.sin(i*7.3)*10),y:wireY+Math.sin(i*3.1)*7};}
+  for(var i=0;i<N;i++){b.push({x:Math.random()*2000%2000,y:Math.random()*800,
+    vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,melro:i===0});}
+  function step(){
+    t+=0.016;
+    for(var i=0;i<N;i++){var p=b[i],ax=0,ay=0,n=0,cx=0,cy=0,sx=0,sy=0,avx=0,avy=0;
+      for(var j=0;j<N;j++){if(i===j)continue;var q=b[j],dx=q.x-p.x,dy=q.y-p.y,d=dx*dx+dy*dy;
+        if(d<3600){n++;cx+=q.x;cy+=q.y;avx+=q.vx;avy+=q.vy;
+          if(d<500){sx-=dx/d*40;sy-=dy/d*40;}}}
+      if(n){ax+=(cx/n-p.x)*0.0006+(avx/n-p.vx)*0.06+sx*0.02;
+            ay+=(cy/n-p.y)*0.0006+(avy/n-p.vy)*0.06+sy*0.02;}
+      if(!perched){ax+=Math.sin(t*0.7+p.y*0.01)*0.015;ay+=Math.cos(t*0.5+p.x*0.01)*0.012;}
+      else{var s=slot(i);ax+=(s.x-p.x)*0.004;ay+=(s.y-p.y)*0.004;p.vx*=0.94;p.vy*=0.94;}
+      p.vx+=ax;p.vy+=ay;
+      var sp=Math.hypot(p.vx,p.vy),mx=perched?2.4:3.2;
+      if(sp>mx){p.vx*=mx/sp;p.vy*=mx/sp;}
+      p.x+=p.vx;p.y+=p.vy;
+      if(!perched){if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;}
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var ink=getComputedStyle(document.documentElement);
+    if(perched){ctx.strokeStyle='rgba(20,22,26,.4)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(W*0.08,wireY+2);ctx.lineTo(W*0.92,wireY+2);ctx.stroke();}
+    for(var i=0;i<N;i++){var p=b[i],a=Math.atan2(p.vy,p.vx),s=p.melro?7:4.6;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a);
+      ctx.fillStyle=p.melro?'rgba(255,77,0,.95)':'rgba(20,22,26,.72)';
+      ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(-s,s*0.62);ctx.lineTo(-s*0.4,0);ctx.lineTo(-s,-s*0.62);
+      ctx.closePath();ctx.fill();ctx.restore();}
+  }
+  function frame(){if(!running)return;step();draw();requestAnimationFrame(frame);}
+  function settle(v){perched=v;cap.textContent=v?'pousaram no fio — continue lendo':'70 estorninhos · 3 regras';}
+  if(RM){settle(true);step();for(var k=0;k<400;k++)step();draw();}
+  else{frame();setTimeout(function(){settle(true)},9000);}
+  addEventListener('scroll',function(){if(scrollY>innerHeight*0.45&&!perched)settle(true)},{passive:true});
+  document.getElementById('pause').addEventListener('click',function(e){
+    running=!running;e.target.textContent=running?'pausar o céu':'retomar o céu';
+    if(running)frame();});
+})();
+</script>
+</body>
+</html>

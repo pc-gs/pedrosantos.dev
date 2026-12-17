@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q2 — Índice vivo · Pedro Santos (protótipo)</title>
+<style>
+  :root{--bg:#f4f1e9;--ink:#14161a;--muted-fg:#625c50;--border:#d8d2c2;
+    --brand:#ff4d00;--brand-text:#b83a05;--card:#fbf9f3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;font-size:1.08rem;line-height:1.65}
+  ::selection{background:rgba(255,77,0,.3)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    padding:.7rem 1.4rem;font-size:.76rem}
+  .top a{color:var(--ink);text-decoration:none;margin-left:1rem}
+  .top a:hover{color:var(--brand-text)}
+  .agora b{color:var(--brand-text)}
+  .hero{padding:9vh 1.4rem 6vh;max-width:1200px;margin:0 auto}
+  .hero h1{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.045em;
+    line-height:.92;margin:0;font-size:clamp(3.2rem,11vw,9.5rem);text-transform:uppercase}
+  .hero h1 .serif{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em;
+    text-transform:none;color:var(--brand-text)}
+  .hero p.lede{max-width:52ch;font-size:1.25rem;margin:1.6rem 0 0}
+  .hero p.lede a{color:var(--brand-text)}
+  .idx{border-top:2px solid var(--ink);max-width:1200px;margin:0 auto;padding:0 1.4rem}
+  .idxhead{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted-fg);padding:.7rem 0}
+  .pr{display:grid;grid-template-columns:4rem 1fr auto;gap:1rem;align-items:baseline;
+    padding:1.1rem 0;border-top:1px solid var(--border);text-decoration:none;color:inherit;position:relative}
+  .pr .num{font-size:.8rem;color:var(--muted-fg)}
+  .pr h2{font-family:Arial,Helvetica,sans-serif;font-weight:800;text-transform:uppercase;
+    letter-spacing:-.03em;font-size:clamp(1.9rem,5.4vw,4rem);line-height:1;margin:0;transition:transform .25s ease}
+  .pr .meta{font-size:.78rem;color:var(--muted-fg);text-align:right}
+  .pr:hover{background:var(--ink);color:var(--bg);margin:0 -1.4rem;padding-left:1.4rem;padding-right:1.4rem}
+  .pr:hover .meta,.pr:hover .num{color:var(--bg);opacity:.7}
+  .pr:hover h2{transform:translateX(10px)}
+  .pr:hover h2 .dot{color:var(--brand)}
+  #peek{position:fixed;z-index:30;width:230px;height:170px;pointer-events:none;opacity:0;
+    transform:scale(.85) rotate(-3deg);transition:opacity .18s ease,transform .25s ease;
+    border:1px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+  #peek.on{opacity:1;transform:scale(1) rotate(-3deg)}
+  #peek svg{width:100%;height:100%;display:block}
+  .log{max-width:1200px;margin:0 auto;padding:0 1.4rem}
+  .log h2.sec{font-family:Arial,Helvetica,sans-serif;font-weight:800;text-transform:uppercase;
+    letter-spacing:-.03em;font-size:clamp(1.6rem,4vw,2.6rem);margin:8vh 0 0}
+  .lr{display:flex;gap:1.2rem;align-items:baseline;border-top:1px solid var(--border);padding:.9rem 0;text-decoration:none;color:inherit}
+  .lr:last-child{border-bottom:1px solid var(--border)}
+  .lr time{font-size:.78rem;color:var(--muted-fg);min-width:7.5rem}
+  .lr span.t{font-size:1.25rem;transition:transform .2s ease}
+  .lr:hover span.t{transform:translateX(8px);color:var(--brand-text)}
+  .foot{max-width:1200px;margin:10vh auto 0;padding:0 1.4rem 3rem}
+  .foot a.giant{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.04em;
+    font-size:clamp(2.4rem,8vw,6.5rem);color:var(--ink);text-decoration:none;line-height:1;text-transform:uppercase}
+  .foot a.giant:hover{color:var(--brand-text)}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (hover:none){#peek{display:none}}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pr h2{transition:none}}
+</style>
+</head>
+<body>
+<div class="top mono">
+  <span>pedro santos <span style="opacity:.55">· Q2 índice vivo</span></span>
+  <span class="agora">BELMONTE <b id="clock">--:--:--</b> · agora: <b>Tauri webview</b></span>
+  <nav><a href="#bancada">bancada</a><a href="#human-ai">human+ai</a><a href="#contato">contato</a></nav>
+</div>
+
+<header class="hero">
+  <h1>Handmade<br>software <span class="serif">from</span><br>Belmonte<span style="color:var(--brand)">.</span></h1>
+  <p class="lede">I'm Pedro — React + GraphQL by day, <a href="https://melro.io">Melro.io</a> by night. No bento. No pills. No fake windows. The work, big enough to read from across the room — <em>hover a line, it answers.</em></p>
+</header>
+
+<div class="idx" id="bancada">
+  <div class="idxhead mono"><span>NA BANCADA — ÍNDICE</span><span>PASSE O RATO · CLIQUE P/ ABRIR</span></div>
+  <a class="pr rv" href="#melro" data-p="p1"><span class="num mono">01</span><h2>Melro.io<span class="dot">.</span></h2><span class="meta mono">2023→ · ongoing<br>founder-mode</span></a>
+  <a class="pr rv" href="#aitree" data-p="p2"><span class="num mono">02</span><h2>AI Tree<span class="dot">.</span></h2><span class="meta mono">2023→ · ongoing<br>experimento</span></a>
+  <a class="pr rv" href="#select" data-p="p3"><span class="num mono">03</span><h2>Select Script<span class="dot">.</span></h2><span class="meta mono">2024 · shipped<br>uso diário</span></a>
+  <a class="pr rv" href="#draw" data-p="p4"><span class="num mono">04</span><h2>Electron Draw<span class="dot">.</span></h2><span class="meta mono">22–23 · shipped<br>parado</span></a>
+</div>
+
+<div id="peek" aria-hidden="true">
+  <svg id="pp1" viewBox="0 0 230 170"><rect width="230" height="170" fill="#fbf9f3"/><circle cx="70" cy="80" r="34" fill="none" stroke="#14161a" stroke-width="3"/><circle cx="150" cy="60" r="16" fill="#ff4d00"/><path d="M20 140 H210" stroke="#14161a" stroke-width="2"/><text x="20" y="32" font-family="monospace" font-size="13" fill="#625c50">melro.io — local biz</text></svg>
+  <svg id="pp2" viewBox="0 0 230 170" style="display:none"><rect width="230" height="170" fill="#fbf9f3"/><path d="M115 20 V150 M115 60 H60 M115 60 H170 M60 60 V110 M170 60 V120" stroke="#14161a" stroke-width="3" fill="none"/><circle cx="115" cy="20" r="7" fill="#ff4d00"/><circle cx="60" cy="110" r="6" fill="#14161a"/><circle cx="170" cy="120" r="6" fill="#14161a"/><text x="20" y="160" font-family="monospace" font-size="13" fill="#625c50">a árvore É a interface</text></svg>
+  <svg id="pp3" viewBox="0 0 230 170" style="display:none"><rect width="230" height="170" fill="#fbf9f3"/><rect x="30" y="30" width="170" height="34" fill="none" stroke="#14161a" stroke-width="3"/><rect x="30" y="72" width="170" height="34" fill="#ff4d00"/><rect x="30" y="114" width="120" height="34" fill="none" stroke="#14161a" stroke-width="3"/><text x="40" y="53" font-family="monospace" font-size="14">dev</text><text x="40" y="95" font-family="monospace" font-size="14" fill="#fbf9f3">build ▸</text></svg>
+  <svg id="pp4" viewBox="0 0 230 170" style="display:none"><rect width="230" height="170" fill="#14161a"/><rect x="40" y="40" width="150" height="90" fill="none" stroke="#fbf9f3" stroke-width="2" stroke-dasharray="6 5"/><path d="M60 100 C 90 60, 130 120, 170 70" stroke="#ff4d00" stroke-width="4" fill="none"/><text x="40" y="152" font-family="monospace" font-size="13" fill="#fbf9f3">desenhe sobre tudo</text></svg>
+</div>
+
+<section class="log" id="human-ai">
+  <h2 class="sec rv">human+ai — causos ↓</h2>
+  <a class="lr rv" href="#h1"><time class="mono">2026-09-16</time><span class="t">This site is now co-written with AI — on purpose</span></a>
+  <a class="lr rv" href="#h2"><time class="mono">2026-09-09</time><span class="t">TIL: Tauri is a webview, not a browser</span></a>
+  <a class="lr rv" href="#h3"><time class="mono">2026-09-03</time><span class="t">A good prompt is just a good ticket</span></a>
+  <a class="lr rv" href="#h4"><time class="mono">2026-08-30</time><span class="t">AI is a linter for thinking, not a replacement</span></a>
+</section>
+
+<footer class="foot" id="contato">
+  <div class="mono" style="font-size:.78rem;color:var(--muted-fg);margin-bottom:.6rem">GOSTOU DO ÍNDICE? O SITE INTEIRO É ASSIM —</div>
+  <a class="giant" href="mailto:pedrocarlos.ti@gmail.com">Diga olá →</a>
+  <div class="mono" style="font-size:.78rem;color:var(--muted-fg);margin-top:1rem">Q2 · pedrosantos.dev · <a href="https://github.com/pc-gs" style="color:inherit">github</a></div>
+</footer>
+
+<script>
+(function(){
+  try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    var el=document.getElementById('clock');
+    (function tick(){el.textContent=f.format(new Date());setTimeout(tick,1000)})();}catch(e){}
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!RM&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+  } else document.querySelectorAll('.rv').forEach(function(n){n.classList.add('in')});
+  if(matchMedia('(hover:hover)').matches&&!RM){
+    var peek=document.getElementById('peek'),svgs=peek.querySelectorAll('svg'),tx=0,ty=0,x=0,y=0,raf=null;
+    function show(id){svgs.forEach(function(s){s.style.display='none'});
+      document.getElementById(id).style.display='block';peek.classList.add('on');}
+    function loop(){x+=(tx-x)*.16;y+=(ty-y)*.16;
+      peek.style.left=(x+24)+'px';peek.style.top=(y-85)+'px';
+      if(peek.classList.contains('on'))raf=requestAnimationFrame(loop);else raf=null;}
+    document.querySelectorAll('.pr').forEach(function(r){
+      r.addEventListener('mouseenter',function(e){tx=e.clientX;ty=e.clientY;x=tx;y=ty;
+        show(r.getAttribute('data-p'));if(!raf)loop();});
+      r.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;});
+      r.addEventListener('mouseleave',function(){peek.classList.remove('on');});});
+  }
+})();
+</script>
+</body>
+</html>

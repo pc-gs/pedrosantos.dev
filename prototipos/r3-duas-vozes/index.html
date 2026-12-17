@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R3 — Duas vozes · Pedro Santos</title>
+<style>
+  :root{--bg:#f4f1e9;--ink:#14161a;--dim:#625c50;--line:#d8d2c2;--acc:#b83a05;--card:#fbf9f3}
+  body.machine{--bg:#e9edf5;--ink:#1d2733;--dim:#5d6b7d;--line:#c3cbda;--acc:#6a3df0;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;font-size:1.07rem;
+    line-height:1.7;transition:background .45s ease,color .45s ease}
+  body.machine{font-family:Arial,Helvetica,sans-serif}
+  ::selection{background:var(--acc);color:#fff}
+  .tgl{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+    display:flex;justify-content:center;padding:.6rem;transition:background .45s ease}
+  .tgl div{border:1px solid var(--line);display:flex}
+  .tgl button{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.08em;
+    background:none;border:0;color:var(--dim);padding:.45rem 1.3rem;cursor:pointer}
+  .tgl button.on{background:var(--ink);color:var(--bg)}
+  .wrap{max-width:68ch;margin:0 auto;padding:0 1.3rem 4rem;transition:opacity .18s ease}
+  .wrap.fade{opacity:0}
+  .kick{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.12em;color:var(--acc);margin-top:3rem}
+  h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:.6rem 0 1rem}
+  h2{font-size:1.5rem;margin:2.8rem 0 .3rem;letter-spacing:-.01em}
+  a{color:var(--acc)}
+  .row{border-top:1px solid var(--line);padding:.85rem 0}
+  .row:last-of-type{border-bottom:1px solid var(--line)}
+  .row b{font-size:1.15rem} .row span{color:var(--dim);font-size:.9rem}
+  .warn{display:none;border:2px dashed var(--acc);padding:.9rem 1.1rem;margin-top:2.5rem;
+    font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+  body.machine .warn{display:block}
+  .slop{display:none;margin-top:1.5rem}
+  body.machine .slop{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .slop .cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .slop .pill{display:inline-block;background:#eef0ff;border-radius:99px;padding:.1rem .7rem;
+    font-size:.75rem;margin:.15rem .15rem 0 0}
+  .slop pre{background:#14161a;color:#e9e6df;border-radius:12px;padding:.9rem;font-size:.78rem;overflow:auto}
+  footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;
+    font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="tgl" role="group" aria-label="Escolha a voz do site">
+  <div><button id="bH" class="on" type="button">HUMANO</button><button id="bM" type="button">MÁQUINA</button></div>
+</div>
+<div class="wrap" id="w">
+  <div class="kick" id="k1">PEDRO SANTOS · BELMONTE · R3</div>
+  <h1 id="t1"></h1>
+  <p id="p1"></p>
+  <h2 id="t2"></h2>
+  <div class="row"><b>Melro.io</b> — <span id="r1"></span></div>
+  <div class="row"><b>AI Tree</b> — <span id="r2"></span></div>
+  <div class="row"><b>Select Script</b> — <span id="r3"></span></div>
+  <div class="row"><b>Electron Draw</b> — <span id="r4"></span></div>
+  <h2 id="t3"></h2>
+  <div class="row"><b id="h1b"></b> — <span id="h1s"></span></div>
+  <div class="row"><b id="h2b"></b> — <span id="h2s"></span></div>
+  <div class="row"><b id="h3b"></b> — <span id="h3s"></span></div>
+  <div class="warn">⚠ MODO MÁQUINA · isto é uma <b>paródia</b> — infelizmente baseada em factos verídicos. Se o teu portfólio parece isto, repensa a tua vida.</div>
+  <div class="slop">
+    <div class="cd"><span class="pill">⚛️ React</span><span class="pill">🚀 Inovação</span><span class="pill">💡 Paixão</span>
+      <p style="font-size:.9rem">Sou um engenheiro apaixonado por desbloquear valor através de soluções ponta-a-ponta next-gen.</p></div>
+    <div class="cd"><pre>const pedro = {
+  stack: ["tudo", "mais alguma coisa"],
+  hireable: true // 😉
+}</pre></div>
+  </div>
+  <footer>R3 · <a href="mailto:pedrocarlos.ti@gmail.com">email</a> · a IA rascunha, o humano assina (o botão discorda)</footer>
+</div>
+<script>
+var H={
+k1:"PEDRO SANTOS · BELMONTE · R3",
+t1:"Faço software. Parto software. Conto a história.",
+p1:"De dia, React + GraphQL em produção. De noite, Melro.io — software para negócios locais. Sem manifesto, sem bento.",
+t2:"Na bancada agora",
+r1:"software p/ negócios locais; o loop completo, não só tickets.",
+r2:"aprender IA por árvores; a estrutura é a interface.",
+r3:"dropdown de npm scripts; Cmd+Shift+P, ss, enter.",
+r4:"overlay p/ anotar a tela; parado, sem vergonha.",
+t3:"human+ai — causos",
+h1b:"Site co-escrito com IA — de propósito",h1s:"o log é o caderno, não o palco.",
+h2b:"Tauri é webview, não browser",h2s:"o Chrome perdoa, a webview não.",
+h3b:"Bom prompt é bom ticket",h3s:"contexto, aceite, o que NÃO fazer."};
+var M={
+k1:"✨ BEM-VINDO À MINHA JORNADA 🚀 · R3",
+t1:"Alavanco soluções ponta-a-ponta com paixão por inovação disruptiva",
+p1:"Sou um engenheiro apaixonado por desbloquear valor exponencial através de tecnologia next-gen e mindset growth. Vamos co-criar sinergias? ✨",
+t2:"Meu ecossistema de projetos 💼",
+r1:"ecossistema sinergético que empodera PMEs com transformação digital 360°.",
+r2:"plataforma imersiva next-gen que revoluciona o upskilling em IA.",
+r3:"ferramenta game-changer que turbina a DX em 10x. 🚀",
+r4:"soluçãoOverlay™ inovadora (em pausa estratégica para ideação).",
+t3:"Insights & learnings 🧠",
+h1b:"✨ 5 formas como a IA está a revolucionar o meu workflow",h1s:"a #3 vai surpreender-te. 😱",
+h2b:"Desbloqueando sinergias cross-platform com Tauri",h2s:"deep-dive imperdível. 👇",
+h3b:"Prompt engineering: o superpoder que ninguém te contou",h3s:"guarda este post. 📌"};
+var w=document.getElementById('w'),bH=document.getElementById('bH'),bM=document.getElementById('bM');
+function set(D,machine){
+  w.classList.add('fade');
+  setTimeout(function(){
+    Object.keys(D).forEach(function(k){document.getElementById(k).textContent=D[k];});
+    document.body.classList.toggle('machine',machine);
+    bH.classList.toggle('on',!machine);bM.classList.toggle('on',machine);
+    w.classList.remove('fade');
+  },180);
+}
+bH.onclick=function(){set(H,false)};bM.onclick=function(){set(M,true)};
+Object.keys(H).forEach(function(k){document.getElementById(k).textContent=H[k];});
+</script>
+</body>
+</html>

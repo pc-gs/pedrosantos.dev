@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2 — Cartaz · Pedro Santos</title>
+<style>
+  :root{--paper:#f2ecdd;--ink:#111110;--hot:#ff4d00;--dark:#111110;--bone:#f2ecdd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+  ::selection{background:var(--ink);color:var(--hot)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .tick{background:var(--dark);color:var(--bone);overflow:hidden;white-space:nowrap;
+    font-size:.8rem;letter-spacing:.12em;padding:.55rem 0}
+  .tick span{display:inline-block;padding-right:2rem;animation:tick 22s linear infinite}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .hero{background:var(--hot);color:var(--dark);padding:10vh 1.2rem 8vh;position:relative;overflow:hidden}
+  .hero .tag{font-size:.78rem;letter-spacing:.14em;margin-bottom:1rem}
+  .hero h1{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.88;
+    font-size:clamp(3.4rem,14vw,12rem)}
+  .hero h1 .mao{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:none;
+    letter-spacing:-.02em;color:var(--bone);display:inline-block;transform:rotate(-2deg)}
+  .hero p{max-width:44ch;font-size:1.05rem;line-height:1.6;margin:1.6rem 0 0;font-weight:700}
+  .band{background:var(--dark);color:var(--bone);padding:1.4rem 1.2rem;font-size:.82rem;
+    display:flex;gap:2.4rem;flex-wrap:wrap;letter-spacing:.06em}
+  .band b{color:var(--hot)}
+  .idx{padding:0 1.2rem;max-width:1300px;margin:0 auto}
+  .idx h2{font-size:.8rem;letter-spacing:.16em;margin:3rem 0 .5rem}
+  .pr{display:grid;grid-template-columns:auto 1fr;gap:0 1.2rem;align-items:baseline;text-decoration:none;color:inherit;
+    border-top:3px solid var(--ink);padding:1rem 0 .8rem;transition:background .15s,color .15s}
+  .pr:last-of-type{border-bottom:3px solid var(--ink)}
+  .pr .n{font-size:.8rem}
+  .pr h3{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;
+    font-size:clamp(2rem,7vw,5.5rem);line-height:.95}
+  .pr .meta{grid-column:2;font-size:.78rem;letter-spacing:.05em;opacity:.65}
+  .pr:hover{background:var(--dark);color:var(--bone);padding-left:1rem;padding-right:1rem;margin:0 -1rem}
+  .pr:hover .meta{opacity:1;color:var(--hot)}
+  .strip-t{padding:0 1.2rem;max-width:1300px;margin:3.5rem auto .8rem;font-size:.8rem;letter-spacing:.16em}
+  .strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.2rem 1rem;max-width:1300px;margin:0 auto}
+  .it{scroll-snap-align:start;min-width:min(400px,82vw);border:3px solid var(--ink);background:var(--bone);padding:1.1rem}
+  .it:nth-child(even){background:var(--hot)}
+  .it time{display:inline-block;background:var(--dark);color:var(--bone);font-size:.72rem;padding:.2rem .6rem;letter-spacing:.1em}
+  .it h4{margin:.8rem 0 .4rem;font-size:1.35rem;line-height:1.15;letter-spacing:-.01em}
+  .it p{margin:0;font-size:.92rem;line-height:1.55}
+  .foot{background:var(--dark);color:var(--bone);margin-top:4rem;padding:8vh 1.2rem}
+  .foot a{color:var(--hot);font-weight:900;text-transform:uppercase;letter-spacing:-.04em;
+    font-size:clamp(2.6rem,10vw,8rem);text-decoration:none;line-height:.95;display:block}
+  .foot a:hover{color:var(--bone)}
+  .foot .mono{font-size:.75rem;opacity:.6;margin-top:1.4rem;letter-spacing:.08em}
+  @media (prefers-reduced-motion:reduce){.tick span{animation:none}}
+</style>
+</head>
+<body>
+<div class="tick mono"><span>MELRO.IO · AI TREE · SELECT SCRIPT · ELECTRON DRAW · HUMAN+AI · BELMONTE 40.24°N ·&nbsp;</span><span>MELRO.IO · AI TREE · SELECT SCRIPT · ELECTRON DRAW · HUMAN+AI · BELMONTE 40.24°N ·&nbsp;</span></div>
+
+<header class="hero">
+  <div class="tag mono">PEDRO SANTOS — R2 CARTAZ — SEM BENTO, SEM PILLS, SEM DESCULPA</div>
+  <h1>FAÇO<br>SOFT<span style="letter-spacing:-.09em">WARE</span><br><span class="mao">à mão,</span></h1>
+  <p>em Belmonte. De dia, React + GraphQL em produção. De noite, <u>Melro.io</u> — software para negócios locais. Parto, arranjo, conto a história.</p>
+</header>
+
+<div class="band mono"><span>DE DIA <b>REACT + GRAPHQL</b> EM PRODUÇÃO</span><span>DE NOITE <b>FOUNDER-MODE</b></span><span>IA RASCUNHA · <b>HUMANO ASSINA</b></span></div>
+
+<div class="idx">
+  <h2 class="mono">NA BANCADA — 04 PEÇAS</h2>
+  <a class="pr" href="#melro"><span class="n mono">01</span><h3>Melro.io</h3><span class="meta mono">2023→ · ONGOING · o loop completo, não só tickets</span></a>
+  <a class="pr" href="#aitree"><span class="n mono">02</span><h3>AI Tree</h3><span class="meta mono">2023→ · ONGOING · a estrutura é a interface</span></a>
+  <a class="pr" href="#select"><span class="n mono">03</span><h3>Select Script</h3><span class="meta mono">2024 · SHIPPED · Cmd+Shift+P, ss, enter</span></a>
+  <a class="pr" href="#draw"><span class="n mono">04</span><h3>Electron Draw</h3><span class="meta mono">22–23 · SHIPPED · parado, sem vergonha</span></a>
+</div>
+
+<div class="strip-t mono">HUMAN+AI — CAUSOS DE BANCADA → ARRASTA</div>
+<div class="strip">
+  <div class="it"><time class="mono">16 SET 26</time><h4>Este site é co-escrito com IA — de propósito</h4><p>O log é o caderno de laboratório: o que funciona, o que não funciona, o que continua humano.</p></div>
+  <div class="it"><time class="mono">09 SET 26</time><h4>Tauri é uma webview, não um browser</h4><p>A API que passava no Chrome chumbou no desktop. A webview lembrou quem manda.</p></div>
+  <div class="it"><time class="mono">03 SET 26</time><h4>Bom prompt é bom ticket</h4><p>Contexto, critério de aceite, o que NÃO fazer. Magia zero.</p></div>
+  <div class="it"><time class="mono">30 AGO 26</time><h4>IA é linter de pensamento</h4><p>Não substitui — aponta onde a tua ideia cheira mal.</p></div>
+</div>
+
+<footer class="foot"><a href="mailto:pedrocarlos.ti@gmail.com">Vamos<br>falar →</a>
+<div class="mono">R2 · PEDROSANTOS.DEV · GITHUB / LINKEDIN · 0 FRAMEWORKS NESTE PROTÓTIPO</div></footer>
+</body>
+</html>

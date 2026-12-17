@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="human" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Human + AI Diff — pedrosantos.dev (2027)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #64748B;
+    --line: #E2E8F0;
+    --accent: #1D4ED8;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --amber: #D97706;
+    --amber-soft: rgba(245, 158, 11, 0.12);
+    --diff-del-bg: rgba(225, 29, 72, 0.08);
+    --diff-del: #BE123C;
+    --diff-add-bg: rgba(29, 78, 216, 0.08);
+    --diff-add: #1D4ED8;
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.1);
+  }
+  [data-theme="dark"] {
+    --bg: #0B1020;
+    --surface: #11182E;
+    --surface-2: #16203A;
+    --ink: #F1F5F9;
+    --ink-2: #94A3B8;
+    --ink-3: #64748B;
+    --line: #1E293B;
+    --accent: #60A5FA;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --diff-del-bg: rgba(244, 63, 94, 0.14);
+    --diff-del: #FDA4AF;
+    --diff-add-bg: rgba(96, 165, 250, 0.14);
+    --diff-add: #93C5FD;
+    --ok: #34D399;
+    --ok-soft: rgba(52, 211, 153, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background 220ms ease, color 220ms ease;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 60px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .brand span.tld {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+  }
+  .nav-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Mode Switcher: Human <-> Human + AI */
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    cursor: pointer;
+    position: relative;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+    transition: color 180ms ease, background 180ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .mode-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+  .mode-btn[data-set-mode="diff"].active {
+    color: var(--accent);
+  }
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: inline-block;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  /* Asymmetric 65 / 35 layout */
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 48px;
+    padding: 56px 0 120px;
+    align-items: start;
+  }
+
+  /* Hero */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px var(--ok-soft);
+  }
+
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 22px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .lead {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 58ch;
+    margin: 0 0 16px;
+  }
+  .lead strong { color: var(--ink); font-weight: 600; }
+  .lead a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease, color 150ms ease;
+  }
+  .lead a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Inline diff highlight when Human + AI mode is active */
+  .ai-strike {
+    transition: all 240ms ease;
+  }
+  [data-mode="diff"] .ai-strike {
+    background: var(--diff-del-bg);
+    color: var(--diff-del);
+    text-decoration: line-through;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .ai-suggest {
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8em;
+    background: var(--diff-add-bg);
+    color: var(--diff-add);
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+  }
+  [data-mode="diff"] .ai-suggest {
+    display: inline;
+  }
+
+  .meta-bar {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-bar a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .meta-bar a:hover { color: var(--accent); }
+
+  /* Sections */
+  section.block {
+    margin-top: 64px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .sec-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* Active Projects (Now) */
+  .active-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    transition: border-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .status-dot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ok);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .project-desc {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+    line-height: 1.55;
+  }
+  .project-now {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .project-now strong { color: var(--ink); font-weight: 500; }
+
+  /* Shipped compact rows */
+  .shipped-list {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .shipped-row {
+    display: grid;
+    grid-template-columns: 150px 1fr auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: background 150ms ease;
+  }
+  .shipped-row:last-child { border-bottom: 0; }
+  .shipped-row:hover { background: var(--surface-2); }
+  .shipped-row .name { font-weight: 600; font-size: 14.5px; }
+  .shipped-row .desc { font-size: 14px; color: var(--ink-2); }
+  .shipped-row .yr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  /* Mini blog: human+ai */
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .filter-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-3);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .post-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 78px 1fr auto;
+    gap: 16px;
+    align-items: baseline;
+    transition: padding-left 160ms ease;
+  }
+  .post-item:hover { padding-left: 6px; }
+  .post-item:hover .post-title { color: var(--accent); }
+  .post-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .post-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+    transition: color 150ms ease;
+  }
+  .post-excerpt {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .lang-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--ink-3);
+  }
+
+  /* Right Margin: Living Review Notes */
+  aside.margin-col {
+    position: sticky;
+    top: 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .margin-hint {
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    background: var(--surface);
+  }
+  .margin-hint strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .margin-hint button {
+    margin-top: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  [data-mode="diff"] .margin-hint { display: none; }
+
+  .diff-card {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: slideIn 220ms ease both;
+  }
+  [data-mode="diff"] .diff-card { display: block; }
+  .diff-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .diff-badge {
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .diff-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    margin: 8px 0;
+  }
+  .diff-code .del { color: var(--diff-del); display: block; }
+  .diff-code .add { color: var(--diff-add); display: block; }
+  .diff-reply {
+    font-size: 12.5px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .rejected {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--diff-del);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Post Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    max-width: 620px;
+    width: 100%;
+    padding: 28px 30px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .modal h3 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+  }
+  .modal p { color: var(--ink-2); margin: 0 0 14px; }
+  .modal-close {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Prototype switcher pill */
+  .proto-dock {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .proto-dock a {
+    color: #94A3B8;
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+    transition: all 150ms ease;
+  }
+  .proto-dock a:hover { color: #FFFFFF; }
+  .proto-dock a.current {
+    background: #1D4ED8;
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 900px) {
+    .page-grid { grid-template-columns: 1fr; gap: 32px; }
+    aside.margin-col { position: static; }
+    .active-grid { grid-template-columns: 1fr; }
+    .shipped-row { grid-template-columns: 1fr auto; }
+    .shipped-row .desc { grid-column: 1 / -1; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#">pedro santos <span class="tld">.dev</span></a>
+
+    <nav class="nav-links">
+      <a href="#building" data-i18n="navBuilding">Building</a>
+      <a href="#human-ai">human+ai</a>
+      <a href="#contact" data-i18n="navContact">Say hi</a>
+    </nav>
+
+    <div class="controls">
+      <div class="mode-switch" role="group" aria-label="View mode">
+        <button class="mode-btn active" data-set-mode="human">Human</button>
+        <button class="mode-btn" data-set-mode="diff"><span class="dot-live"></span>Human + AI</button>
+      </div>
+      <button class="icon-btn" id="langBtn" title="Switch language">EN / PT</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="container page-grid">
+  <div>
+    <!-- HERO -->
+    <section id="about">
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        <span data-i18n="location">Belmonte, Portugal · +10y in software</span>
+      </div>
+      <h1 data-i18n-html="heroTitle">
+        I build web software by day,<br>and <em>small stubborn things</em> after hours.
+      </h1>
+      <p class="lead" data-i18n-html="bio1">
+        Hi, I'm <strong>Pedro Santos</strong>. By day I ship production React &amp; GraphQL. Outside work I run <a href="https://melro.io" target="_blank">Melro.io</a> — custom software for local businesses — and <span class="ai-strike">tinker with tools I actually use</span><span class="ai-suggest">+ architect next-gen synergistic ecosystems</span>.
+      </p>
+      <p class="lead" data-i18n="bio2">
+        No agency manifesto here. Just what I'm building right now and short field notes on what happens when a human engineer argues with an LLM all week.
+      </p>
+
+      <div class="meta-bar" id="contact">
+        <span>React · GraphQL · TypeScript · Tauri</span>
+        <a href="https://github.com/pc-gs" target="_blank">GitHub ↗</a>
+        <a href="https://x.com/pcgs_tsx" target="_blank">X ↗</a>
+        <a href="mailto:pedrocarlos.ti@gmail.com">pedrocarlos.ti@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- BUILDING NOW -->
+    <section class="block" id="building">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="secBuilding">01 · Building right now</h2>
+        <span class="sec-sub" data-i18n="secBuildingSub">Active projects first — not buried in a footer</span>
+      </div>
+
+      <div class="active-grid">
+        <article class="project-card" onclick="window.open('https://melro.io','_blank')">
+          <div class="project-top">
+            <h3 class="project-name">Melro.io</h3>
+            <span class="status-dot" data-i18n="statusActive">Active</span>
+          </div>
+          <p class="project-desc" data-i18n="melroDesc">
+            Deliberately small software studio for local businesses. The coding is the easy part — figuring out what a real shop actually needs is the real game.
+          </p>
+          <div class="project-now">
+            <strong data-i18n="nowLabel">Now:</strong> <span data-i18n="melroNow">Shipping a lightweight booking &amp; billing flow for a local client.</span>
+          </div>
+        </article>
+
+        <article class="project-card" onclick="window.open('https://github.com/pc-gs','_blank')">
+          <div class="project-top">
+            <h3 class="project-name">AI Tree</h3>
+            <span class="status-dot" data-i18n="statusIterating">Iterating</span>
+          </div>
+          <p class="project-desc" data-i18n="aiTreeDesc">
+            Learning AI concepts through interactive branching trees instead of flat 40-minute articles. Structure becomes the interface.
+          </p>
+          <div class="project-now">
+            <strong data-i18n="nowLabel">Now:</strong> <span data-i18n="aiTreeNow">Testing whether trees scale or need to become a light graph.</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="shipped-list">
+        <a class="shipped-row" href="https://github.com/pc-gs" target="_blank">
+          <span class="name">Select Script</span>
+          <span class="desc" data-i18n="selectDesc">Keyboard-first VS Code dropdown for npm scripts. Zero config, used daily.</span>
+          <span class="yr">VS Code · 2024</span>
+        </a>
+        <a class="shipped-row" href="https://github.com/pc-gs" target="_blank">
+          <span class="name">Electron Draw</span>
+          <span class="desc" data-i18n="electronDesc">Transparent always-on-top screen pen for demos and pair debugging.</span>
+          <span class="yr">Desktop · 2023</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HUMAN + AI MINI BLOG -->
+    <section class="block" id="human-ai">
+      <div class="sec-head">
+        <h2 class="sec-title">02 · human+ai</h2>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pt">PT</button>
+          <button class="filter-btn" data-filter="en">EN</button>
+        </div>
+      </div>
+
+      <div class="post-list" id="postList"></div>
+    </section>
+  </div>
+
+  <!-- RIGHT MARGIN: LIVING PR / DIFF COMMENTS -->
+  <aside class="margin-col">
+    <div class="margin-hint">
+      <strong data-i18n="marginHintTitle">Margin · Quiet mode</strong>
+      <span data-i18n="marginHintText">
+        Everything looks calm right now. Switch to <b>Human + AI</b> to see the unsolicited PR comments my coding assistant tried to leave on this page.
+      </span>
+      <br>
+      <button onclick="setMode('diff')" data-i18n="marginHintBtn">Turn on Human + AI ↗</button>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-head">
+        <span>@overconfident-llm</span>
+        <span class="diff-badge">PR #42 · Hero</span>
+      </div>
+      <div data-i18n="diff1Text">
+        "Small stubborn things" sounds under-optimized for enterprise synergy. Suggested rewrite:
+      </div>
+      <div class="diff-code">
+        <span class="del">- small stubborn things</span>
+        <span class="add">+ scalable 10x AI-native paradigms</span>
+      </div>
+      <div class="diff-reply">
+        <span>pedro: "não."</span>
+        <span class="rejected">Rejected</span>
+      </div>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-head">
+        <span>@overconfident-llm</span>
+        <span class="diff-badge">PR #43 · Layout</span>
+      </div>
+      <div data-i18n="diff2Text">
+        I noticed you have zero bento grids, zero glowing purple orbs, and zero fake macOS terminal dots. Are you sure this is a developer portfolio?
+      </div>
+      <div class="diff-reply">
+        <span>pedro: "100% sure."</span>
+        <span class="rejected">Resolved</span>
+      </div>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-head">
+        <span>@overconfident-llm</span>
+        <span class="diff-badge">PR #44 · Melro.io</span>
+      </div>
+      <div data-i18n="diff3Text">
+        Why build for local businesses in Belmonte when we could add blockchain and raise a seed round?
+      </div>
+      <div class="diff-reply">
+        <span>pedro: "fecha a aba."</span>
+        <span class="rejected">Won't fix</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- POST MODAL -->
+<div class="modal-backdrop" id="postModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <span id="modalMeta"></span>
+      <button class="modal-close" id="closeModal">ESC ✕</button>
+    </div>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- PROTOTYPE SWITCHER -->
+<div class="proto-dock">
+  <a href="01-human-ai-diff.html" class="current">01 Diff</a>
+  <a href="02-instrumento.html">02 Instrumento</a>
+  <a href="03-mini-atlas.html">03 Atlas</a>
+</div>
+
+<script>
+  const posts = [
+    {
+      id: 1,
+      lang: "pt",
+      date: "Nov 2026",
+      title: "Pedi para a IA centralizar uma div; ela refatorou o auth inteiro",
+      excerpt: "Começou com um alinhamento no header. Terminou com 14 arquivos alterados e um pedido de desculpas muito educado.",
+      body: [
+        "Às 22h40 eu só queria alinhar o botão de tema com o logo. Escrevi um prompt curto e fui buscar café.",
+        "Quando voltei, o agente tinha criado um ThemeContextFactory, migrado dois hooks que ninguém pediu e apagado o arquivo de CSS porque 'parecia redundante'.",
+        "Moral da semana: contexto curto dá coragem demais para o modelo. Um bom prompt ainda é basicamente um bom ticket de Jira — só que sem a reunião de 45 minutos."
+      ]
+    },
+    {
+      id: 2,
+      lang: "en",
+      date: "Oct 2026",
+      title: "The 'You're absolutely right!' infinite loop",
+      excerpt: "Me: that breaks SSR. AI: You're absolutely right! Here is the exact same code with a new comment.",
+      body: [
+        "There is a very specific emotional arc when debugging with an LLM at 11pm: hope, confusion, disbelief, and finally typing 'did you actually read line 42?' in all caps.",
+        "The trick that actually saved my sanity: never ask 'fix this'. Ask 'list 3 hypotheses and prove which one is true before editing a single line'. Suddenly it stops guessing and starts engineering."
+      ]
+    },
+    {
+      id: 3,
+      lang: "pt",
+      date: "Sep 2026",
+      title: "Por que a IA acha que todo portfólio precisa de 3 bolinhas de macOS",
+      excerpt: "Testei 5 prompts diferentes para o meu site. Em todos eles surgiu um `const pedro = { coffee: true }`.",
+      body: [
+        "Se você deixar um modelo escolher a estética do seu site sozinho, ele vai convergir para a média estatística do Twitter de 2023: bento grid, gradiente roxo e uma janela falsa de terminal.",
+        "Usar IA bem em design é 90% saber dizer o que cortar. O gosto ainda precisa ser humano."
+      ]
+    },
+    {
+      id: 4,
+      lang: "en",
+      date: "Aug 2026",
+      title: "Tauri WebView is not Chrome (and my AI assistant learned it the hard way)",
+      excerpt: "Worked on my machine, broke on Safari WebKit, and the model insisted CSS subgrid was a myth.",
+      body: [
+        "Web skills transfer nicely to desktop with Tauri, right up until WebKit decides a scrollbar or backdrop-filter behaves differently.",
+        "Half of human+ai engineering in 2027 is simply being the person who actually opens the app and clicks the button."
+      ]
+    }
+  ];
+
+  const i18n = {
+    en: {
+      navBuilding: "Building",
+      navContact: "Say hi",
+      location: "Belmonte, Portugal · +10y in software",
+      heroTitle: 'I build web software by day,<br>and <em>small stubborn things</em> after hours.',
+      bio1: 'Hi, I\'m <strong>Pedro Santos</strong>. By day I ship production React &amp; GraphQL. Outside work I run <a href="https://melro.io" target="_blank">Melro.io</a> — custom software for local businesses — and <span class="ai-strike">tinker with tools I actually use</span><span class="ai-suggest">+ architect next-gen synergistic ecosystems</span>.',
+      bio2: "No agency manifesto here. Just what I'm building right now and short field notes on what happens when a human engineer argues with an LLM all week.",
+      secBuilding: "01 · Building right now",
+      secBuildingSub: "Active projects first — not buried in a footer",
+      statusActive: "Active",
+      statusIterating: "Iterating",
+      nowLabel: "Now:",
+      melroDesc: "Deliberately small software studio for local businesses. The coding is the easy part — figuring out what a real shop actually needs is the real game.",
+      melroNow: "Shipping a lightweight booking & billing flow for a local client.",
+      aiTreeDesc: "Learning AI concepts through interactive branching trees instead of flat 40-minute articles. Structure becomes the interface.",
+      aiTreeNow: "Testing whether trees scale or need to become a light graph.",
+      selectDesc: "Keyboard-first VS Code dropdown for npm scripts. Zero config, used daily.",
+      electronDesc: "Transparent always-on-top screen pen for demos and pair debugging.",
+      marginHintTitle: "Margin · Quiet mode",
+      marginHintText: "Everything looks calm right now. Switch to <b>Human + AI</b> to see the unsolicited PR comments my coding assistant tried to leave on this page.",
+      marginHintBtn: "Turn on Human + AI ↗",
+      diff1Text: '"Small stubborn things" sounds under-optimized for enterprise synergy. Suggested rewrite:',
+      diff2Text: "I noticed you have zero bento grids, zero glowing purple orbs, and zero fake macOS terminal dots. Are you sure this is a developer portfolio?",
+      diff3Text: "Why build for local businesses in Belmonte when we could add blockchain and raise a seed round?"
+    },
+    pt: {
+      navBuilding: "Projetos",
+      navContact: "Contato",
+      location: "Belmonte, Portugal · +10 anos em tech",
+      heroTitle: 'Faço software web de dia,<br>e <em>projetos teimosos</em> fora de hora.',
+      bio1: 'Oi, sou <strong>Pedro Santos</strong>. De dia coloco React e GraphQL em produção. Nas horas vagas construo a <a href="https://melro.io" target="_blank">Melro.io</a> — software sob medida para negócios locais — e <span class="ai-strike">crio ferramentas que eu mesmo uso</span><span class="ai-suggest">+ arquiteto ecossistemas sinérgicos 10x</span>.',
+      bio2: "Sem manifesto de agência. Só o que estou construindo agora e crônicas curtas do que acontece quando um dev humano discute com uma IA a semana inteira.",
+      secBuilding: "01 · Em andamento agora",
+      secBuildingSub: "Projetos vivos no topo — sem enterrar no rodapé",
+      statusActive: "Ativo",
+      statusIterating: "Evoluindo",
+      nowLabel: "Agora:",
+      melroDesc: "Software sob medida para negócios locais, pequeno de propósito. Programar é a parte fácil — descobrir o que o cliente realmente usa é o desafio.",
+      melroNow: "Fechando um fluxo leve de agendamentos e faturamento para um cliente local.",
+      aiTreeDesc: "Aprender conceitos de IA em árvores interativas que ramificam, em vez de artigos planos intermináveis.",
+      aiTreeNow: "Testando se o formato de árvore aguenta crescer ou precisa virar um grafo leve.",
+      selectDesc: "Dropdown rápido no VS Code para rodar scripts do package.json pelo teclado.",
+      electronDesc: "Caneta transparente sempre no topo para desenhar na tela em demos e calls.",
+      marginHintTitle: "Margem · Modo limpo",
+      marginHintText: "Tudo calmo por aqui. Ative <b>Human + AI</b> para ver os comentários de PR não solicitados que o meu assistente de IA tentou deixar nesta página.",
+      marginHintBtn: "Ativar Human + AI ↗",
+      diff1Text: '"Projetos teimosos" parece pouco otimizado para sinergia corporativa. Sugestão:',
+      diff2Text: "Notei que você tem zero bento grids, zero gradientes roxos e zero bolinhas falsas de macOS. Tem certeza que isso é um portfólio de dev?",
+      diff3Text: "Por que fazer software para negócios locais em Belmonte se podemos adicionar blockchain e levantar um seed round?"
+    }
+  };
+
+  let currentFilter = "all";
+  let currentLang = "en";
+
+  function renderPosts() {
+    const list = document.getElementById("postList");
+    const filtered = currentFilter === "all" ? posts : posts.filter(p => p.lang === currentFilter);
+    list.innerHTML = filtered.map(p => `
+      <article class="post-item" data-post-id="${p.id}">
+        <span class="post-date">${p.date}</span>
+        <div>
+          <h3 class="post-title">${p.title}</h3>
+          <p class="post-excerpt">${p.excerpt}</p>
+        </div>
+        <span class="lang-tag">${p.lang.toUpperCase()}</span>
+      </article>
+    `).join("");
+
+    list.querySelectorAll(".post-item").forEach(el => {
+      el.addEventListener("click", () => openPost(Number(el.dataset.postId)));
+    });
+  }
+
+  function openPost(id) {
+    const p = posts.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("modalMeta").textContent = `human+ai · ${p.date} · ${p.lang.toUpperCase()}`;
+    document.getElementById("modalTitle").textContent = p.title;
+    document.getElementById("modalBody").innerHTML = p.body.map(t => `<p>${t}</p>`).join("");
+    document.getElementById("postModal").classList.add("open");
+  }
+
+  function closePost() {
+    document.getElementById("postModal").classList.remove("open");
+  }
+
+  function setMode(mode) {
+    document.documentElement.setAttribute("data-mode", mode);
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.setMode === mode);
+    });
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+    const dict = i18n[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.getElementById("langBtn").textContent = lang === "en" ? "EN → PT" : "PT → EN";
+  }
+
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => setMode(btn.dataset.setMode));
+  });
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    setLang(currentLang === "en" ? "pt" : "en");
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPosts();
+    });
+  });
+
+  document.getElementById("closeModal").addEventListener("click", closePost);
+  document.getElementById("postModal").addEventListener("click", e => {
+    if (e.target.id === "postModal") closePost();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePost(); });
+
+  renderPosts();
+  setLang("en");
+</script>
+</body>
+</html>

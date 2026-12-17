@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Mini-Atlas Vivo — pedrosantos.dev (2027)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1116;
+    --surface: #151A22;
+    --surface-2: #1C232E;
+    --ink: #EEF2F6;
+    --ink-2: #9AA6B8;
+    --ink-3: #647285;
+    --line: #232C3A;
+    --accent: #A3E635;
+    --accent-soft: rgba(163, 230, 53, 0.12);
+    --accent-2: #38BDF8;
+  }
+  [data-theme="light"] {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --surface-2: #EEF2F6;
+    --ink: #111827;
+    --ink-2: #4B5563;
+    --ink-3: #6B7280;
+    --line: #E5E7EB;
+    --accent: #0F766E;
+    --accent-soft: rgba(15, 118, 110, 0.1);
+    --accent-2: #0284C7;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background 200ms ease, color 200ms ease;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .h-row {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15.5px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand span { color: var(--accent); }
+  .ctrls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--ink); }
+
+  /* Split Hero: Bio left, Contained Mini-Atlas right */
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr 410px;
+    gap: 40px;
+    padding: 52px 0 44px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  .bio {
+    color: var(--ink-2);
+    font-size: 16px;
+    margin: 0 0 22px;
+    max-width: 48ch;
+  }
+  .bio strong { color: var(--ink); font-weight: 500; }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .links a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .links a:hover { color: var(--accent); }
+
+  /* Contained Atlas Box */
+  .atlas-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px 12px;
+    position: relative;
+  }
+  .atlas-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .atlas-svg {
+    width: 100%;
+    height: 245px;
+    display: block;
+  }
+  .atlas-edge {
+    stroke: var(--line);
+    stroke-width: 1.5;
+    fill: none;
+    transition: stroke 180ms ease, stroke-width 180ms ease;
+  }
+  .atlas-edge.lit {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .atlas-node {
+    cursor: pointer;
+  }
+  .atlas-node circle {
+    fill: var(--surface-2);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    transition: all 180ms ease;
+  }
+  .atlas-node.root circle {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+  .atlas-node.active circle,
+  .atlas-node:hover circle {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .atlas-node text {
+    fill: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    transition: fill 180ms ease;
+    pointer-events: none;
+  }
+  .atlas-node.active text,
+  .atlas-node:hover text {
+    fill: var(--ink);
+    font-weight: 500;
+  }
+  .atlas-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .atlas-caption strong { color: var(--accent); font-weight: 500; }
+
+  /* Projects Grid */
+  .sec {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 22px;
+  }
+  .sec-head h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+  }
+  .p-card:hover,
+  .p-card.lit {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    transform: translateY(-2px);
+  }
+  .p-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .p-top h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    margin: 0;
+  }
+  .p-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-3);
+  }
+  .p-badge.live {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .p-card p {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+  }
+  .p-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* human+ai Incident Reports */
+  .inc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 60px;
+  }
+  .inc-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: border-color 160ms ease;
+  }
+  .inc-item:hover { border-color: var(--accent-2); }
+  .inc-row {
+    display: grid;
+    grid-template-columns: 54px 1fr auto;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .inc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-2);
+  }
+  .inc-title {
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+  .inc-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .inc-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-2);
+    font-size: 14.5px;
+    max-width: 68ch;
+  }
+  .inc-item.open .inc-body { display: block; }
+
+  /* Prototype switcher pill */
+  .proto-dock {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #151A22;
+    border: 1px solid #2A3444;
+    color: #F8FAFC;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .proto-dock a {
+    color: #9AA6B8;
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .proto-dock a:hover { color: #FFFFFF; }
+  .proto-dock a.current { background: #A3E635; color: #0E1116; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero-split { grid-template-columns: 1fr; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .inc-row { grid-template-columns: 44px 1fr; }
+    .inc-meta { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap h-row">
+    <a class="brand" href="#">pedrosantos<span>.dev</span></a>
+    <div class="ctrls">
+      <button class="btn" id="langBtn">EN → PT</button>
+      <button class="btn" id="themeBtn">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-split">
+    <div>
+      <div class="kicker" data-i18n="kicker">Belmonte, PT · Software Engineer (+10y)</div>
+      <h1 data-i18n="title">Building production web apps by day, my own bets at night.</h1>
+      <p class="bio" data-i18n-html="bio">
+        I'm <strong>Pedro Santos</strong>. Day job: React &amp; GraphQL at scale. Side quests: <strong>Melro.io</strong> (local business software), <strong>AI Tree</strong>, and small tools. Hover the atlas to jump around.
+      </p>
+      <div class="links">
+        <a href="#projects" data-i18n="lProj">Projects ↓</a>
+        <a href="#human-ai">human+ai ↓</a>
+        <a href="https://github.com/pc-gs" target="_blank">GitHub ↗</a>
+        <a href="https://x.com/pcgs_tsx" target="_blank">X ↗</a>
+        <a href="mailto:pedrocarlos.ti@gmail.com">Email ↗</a>
+      </div>
+    </div>
+
+    <!-- CONTAINED DETERMINISTIC MINI-ATLAS -->
+    <div class="atlas-box">
+      <div class="atlas-head">
+        <span>ATLAS · 2027</span>
+        <span data-i18n="atlasHint">hover or click a node</span>
+      </div>
+      <svg class="atlas-svg" viewBox="0 0 380 240" id="atlasSvg">
+        <!-- Curved deterministic branches -->
+        <path class="atlas-edge" data-edge="dayjob" d="M 76,120 C 130,120 135,44 195,44" />
+        <path class="atlas-edge" data-edge="melro" d="M 76,120 C 135,120 140,86 205,86" />
+        <path class="atlas-edge" data-edge="aitree" d="M 76,120 C 135,120 140,130 205,130" />
+        <path class="atlas-edge" data-edge="tools" d="M 76,120 C 130,120 135,174 195,174" />
+        <path class="atlas-edge" data-edge="humanai" d="M 76,120 C 125,120 135,214 195,214" />
+
+        <!-- Root node -->
+        <g class="atlas-node root" data-node="root">
+          <circle cx="58" cy="120" r="16" />
+          <text x="58" y="124" text-anchor="middle">PS</text>
+        </g>
+
+        <!-- Branch nodes -->
+        <g class="atlas-node" data-node="dayjob">
+          <circle cx="204" cy="44" r="6" />
+          <text x="218" y="48">Day job · React + GraphQL</text>
+        </g>
+        <g class="atlas-node" data-node="melro">
+          <circle cx="214" cy="86" r="7" />
+          <text x="228" y="90">Melro.io (active)</text>
+        </g>
+        <g class="atlas-node" data-node="aitree">
+          <circle cx="214" cy="130" r="7" />
+          <text x="228" y="134">AI Tree (iterating)</text>
+        </g>
+        <g class="atlas-node" data-node="tools">
+          <circle cx="204" cy="174" r="6" />
+          <text x="218" y="178">Select Script &amp; Electron Draw</text>
+        </g>
+        <g class="atlas-node" data-node="humanai">
+          <circle cx="204" cy="214" r="6" />
+          <text x="218" y="218">human+ai (mini blog)</text>
+        </g>
+      </svg>
+      <div class="atlas-caption">
+        <strong id="atlasFocus">Pedro Santos</strong>
+        <span id="atlasDetail">Belmonte, PT · 5 active branches</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec" id="projects">
+    <div class="sec-head">
+      <h2 data-i18n="secProj">01 · Active &amp; shipped</h2>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3)" data-i18n="secProjSub">Synced with the atlas above</span>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <!-- HUMAN+AI -->
+  <section class="sec" id="human-ai" style="border-bottom:0">
+    <div class="sec-head">
+      <h2>02 · human+ai · incident reports</h2>
+      <div class="ctrls">
+        <button class="btn" data-f="all" style="border-color:var(--accent);color:var(--ink)">All</button>
+        <button class="btn" data-f="pt">PT</button>
+        <button class="btn" data-f="en">EN</button>
+      </div>
+    </div>
+    <div class="inc-list" id="incList"></div>
+  </section>
+</main>
+
+<div class="proto-dock">
+  <a href="01-human-ai-diff.html">01 Diff</a>
+  <a href="02-instrumento.html">02 Instrumento</a>
+  <a href="03-mini-atlas.html" class="current">03 Atlas</a>
+</div>
+
+<script>
+  let lang = 'en';
+  let filter = 'all';
+
+  const nodeMeta = {
+    root:    { en: ['Pedro Santos', 'Belmonte, PT · 5 branches'], pt: ['Pedro Santos', 'Belmonte, PT · 5 ramos'] },
+    dayjob:  { en: ['Day job', 'React + GraphQL in production'], pt: ['Dia a dia', 'React + GraphQL em produção'] },
+    melro:   { en: ['Melro.io', 'Custom software for local businesses'], pt: ['Melro.io', 'Software sob medida local'] },
+    aitree:  { en: ['AI Tree', 'Interactive branching AI learning'], pt: ['AI Tree', 'Árvores interativas para aprender IA'] },
+    tools:   { en: ['Shipped tools', 'Select Script + Electron Draw'], pt: ['Ferramentas', 'Select Script + Electron Draw'] },
+    humanai: { en: ['human+ai', 'Funny dev stories with AI'], pt: ['human+ai', 'Causos reais de dev com IA'] }
+  };
+
+  const projects = [
+    {
+      node: 'melro', name: 'Melro.io', live: true, url: 'https://melro.io',
+      badge: { en: 'Active · 2023—now', pt: 'Ativo · 2023—hoje' },
+      desc: {
+        en: 'Software for local businesses. Deliberately small so I own the whole loop: scoping, shipping, supporting.',
+        pt: 'Software para negócios locais. Pequeno de propósito para eu viver o ciclo inteiro: escopo, entrega e suporte.'
+      },
+      stack: 'React · Next.js · Node'
+    },
+    {
+      node: 'aitree', name: 'AI Tree', live: true, url: 'https://github.com/pc-gs',
+      badge: { en: 'Iterating · 2023—now', pt: 'Evoluindo · 2023—hoje' },
+      desc: {
+        en: 'Visual branching tree for learning AI concepts — the inspiration behind the mini-atlas in this header.',
+        pt: 'Árvore visual interativa para aprender IA — a mesma ideia que inspirou o mini-atlas no topo.'
+      },
+      stack: 'Next.js · TypeScript · Supabase'
+    },
+    {
+      node: 'tools', name: 'Select Script', live: false, url: 'https://github.com/pc-gs',
+      badge: { en: 'Shipped · 2024', pt: 'Lançado · 2024' },
+      desc: {
+        en: 'Keyboard-first VS Code dropdown for package.json scripts. One command, zero config.',
+        pt: 'Dropdown pelo teclado no VS Code para scripts do package.json. Um comando, zero config.'
+      },
+      stack: 'TypeScript · VS Code API'
+    },
+    {
+      node: 'tools', name: 'Electron Draw', live: false, url: 'https://github.com/pc-gs',
+      badge: { en: 'Shipped · 2023', pt: 'Lançado · 2023' },
+      desc: {
+        en: 'Transparent always-on-top screen overlay to sketch over any app during demos and pair calls.',
+        pt: 'Camada transparente sempre no topo para riscar a tela durante demos e calls.'
+      },
+      stack: 'Electron · TypeScript · Canvas'
+    }
+  ];
+
+  const incidents = [
+    {
+      num: '#04', lang: 'pt', date: 'Nov 2026',
+      title: 'O dia em que a IA resolveu o erro de TypeScript apagando o tipo',
+      body: 'Pedi para corrigir um erro de inferência num hook GraphQL. A IA colocou `as any`, adicionou um comentário `// fixed type safety` e perguntou se eu queria um resumo executivo da mudança.'
+    },
+    {
+      num: '#03', lang: 'en', date: 'Oct 2026',
+      title: 'Why I stopped asking AI to "make my portfolio stand out"',
+      body: 'It gave me a floating 3D robot arm, a physics graph that ate 40% CPU, and neon blinking ASCII. Turns out restraint is still a human job.'
+    },
+    {
+      num: '#02', lang: 'pt', date: 'Sep 2026',
+      title: 'Prompt curto, estrago grande: 14 arquivos mudados por 1 botão',
+      body: 'Regra de ouro em 2027: se você não consegue explicar o escopo em 2 frases claras, o agente vai inventar o resto com a confiança de um arquiteto sênior que nunca viu o banco de dados.'
+    }
+  ];
+
+  const copy = {
+    en: {
+      kicker: 'Belmonte, PT · Software Engineer (+10y)',
+      title: 'Building production web apps by day, my own bets at night.',
+      bio: 'I\'m <strong>Pedro Santos</strong>. Day job: React &amp; GraphQL at scale. Side quests: <strong>Melro.io</strong> (local business software), <strong>AI Tree</strong>, and small tools. Hover the atlas to jump around.',
+      lProj: 'Projects ↓',
+      atlasHint: 'hover or click a node',
+      secProj: '01 · Active & shipped',
+      secProjSub: 'Synced with the atlas above'
+    },
+    pt: {
+      kicker: 'Belmonte, PT · Engenheiro de Software (+10 anos)',
+      title: 'Software web em produção de dia, minhas apostas à noite.',
+      bio: 'Sou <strong>Pedro Santos</strong>. De dia: React &amp; GraphQL em produção. Fora de hora: <strong>Melro.io</strong> (software local), <strong>AI Tree</strong> e ferramentas pequenas. Passe o mouse no atlas para navegar.',
+      lProj: 'Projetos ↓',
+      atlasHint: 'passe o mouse ou clique num nó',
+      secProj: '01 · Ativos e lançados',
+      secProjSub: 'Sincronizado com o atlas acima'
+    }
+  };
+
+  function highlightNode(nodeKey) {
+    document.querySelectorAll('.atlas-node').forEach(n => {
+      n.classList.toggle('active', n.dataset.node === nodeKey);
+    });
+    document.querySelectorAll('.atlas-edge').forEach(e => {
+      e.classList.toggle('lit', e.dataset.edge === nodeKey);
+    });
+    document.querySelectorAll('.p-card').forEach(c => {
+      c.classList.toggle('lit', c.dataset.node === nodeKey);
+    });
+    const m = nodeMeta[nodeKey] || nodeMeta.root;
+    document.getElementById('atlasFocus').textContent = m[lang][0];
+    document.getElementById('atlasDetail').textContent = m[lang][1];
+  }
+
+  document.querySelectorAll('.atlas-node').forEach(node => {
+    const key = node.dataset.node;
+    node.addEventListener('mouseenter', () => highlightNode(key));
+    node.addEventListener('click', () => {
+      highlightNode(key);
+      if (key === 'humanai') document.getElementById('human-ai').scrollIntoView({ behavior: 'smooth' });
+      else if (key !== 'root' && key !== 'dayjob') document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function renderProjects() {
+    const grid = document.getElementById('projGrid');
+    grid.innerHTML = projects.map(p => `
+      <article class="p-card" data-node="${p.node}" onclick="window.open('${p.url}','_blank')">
+        <div class="p-top">
+          <h3>${p.name}</h3>
+          <span class="p-badge ${p.live ? 'live' : ''}">${p.badge[lang]}</span>
+        </div>
+        <p>${p.desc[lang]}</p>
+        <div class="p-foot">
+          <span>${p.stack}</span>
+          <span>↗</span>
+        </div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.p-card').forEach(c => {
+      c.addEventListener('mouseenter', () => highlightNode(c.dataset.node));
+    });
+  }
+
+  function renderIncidents() {
+    const list = document.getElementById('incList');
+    const items = filter === 'all' ? incidents : incidents.filter(i => i.lang === filter);
+    list.innerHTML = items.map(i => `
+      <article class="inc-item">
+        <div class="inc-row">
+          <span class="inc-num">${i.num}</span>
+          <span class="inc-title">${i.title}</span>
+          <span class="inc-meta">${i.date} · ${i.lang.toUpperCase()}</span>
+        </div>
+        <div class="inc-body">${i.body}</div>
+      </article>
+    `).join('');
+
+    list.querySelectorAll('.inc-item').forEach(el => {
+      el.addEventListener('click', () => el.classList.toggle('open'));
+    });
+  }
+
+  function applyLang() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = copy[lang][el.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = copy[lang][el.dataset.i18nHtml];
+    });
+    document.getElementById('langBtn').textContent = lang === 'en' ? 'EN → PT' : 'PT → EN';
+    renderProjects();
+    highlightNode('root');
+  }
+
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'pt' : 'en';
+    applyLang();
+  });
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const t = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'light' : 'dark');
+  });
+  document.querySelectorAll('[data-f]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.f;
+      document.querySelectorAll('[data-f]').forEach(b => {
+        b.style.borderColor = 'var(--line)';
+        b.style.color = 'var(--ink-2)';
+      });
+      btn.style.borderColor = 'var(--accent)';
+      btn.style.color = 'var(--ink)';
+      renderIncidents();
+    });
+  });
+
+  applyLang();
+  renderIncidents();
+</script>
+</body>
+</html>

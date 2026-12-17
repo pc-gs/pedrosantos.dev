@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Instrumento de Precisão — pedrosantos.dev (2027)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F3F0;
+    --surface: #FFFFFF;
+    --surface-2: #E8EAE5;
+    --ink: #111315;
+    --ink-2: #4B525A;
+    --ink-3: #737B84;
+    --line: #DCDEE0;
+    --signal: #009966;
+    --signal-soft: rgba(0, 153, 102, 0.1);
+    --ai: #4F46E5;
+    --ai-soft: rgba(79, 70, 229, 0.1);
+  }
+  [data-theme="dark"] {
+    --bg: #0C0E11;
+    --surface: #13161B;
+    --surface-2: #1B1F26;
+    --ink: #F2F4F7;
+    --ink-2: #9EA6B2;
+    --ink-3: #667080;
+    --line: #232830;
+    --signal: #10B981;
+    --signal-soft: rgba(16, 185, 129, 0.14);
+    --ai: #818CF8;
+    --ai-soft: rgba(129, 140, 248, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background 200ms ease, color 200ms ease;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-row {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .logo-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px var(--signal-soft);
+  }
+  .clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .ctrls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .pill-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .pill-btn.active { border-color: var(--signal); color: var(--signal); background: var(--signal-soft); }
+
+  /* Hero */
+  .hero {
+    padding: 52px 0 32px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.1rem, 4.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+    max-width: 19ch;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--ink-2);
+    max-width: 60ch;
+    margin: 0 0 22px;
+  }
+  .hero p strong { color: var(--ink); font-weight: 500; }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .hero-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+  }
+  .hero-links a:hover { color: var(--signal); border-color: var(--signal); }
+
+  /* SIGNATURE 2027 ELEMENT: Contained Signal Oscilloscope */
+  .scope-strip {
+    margin: 12px 0 44px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 18px;
+  }
+  .scope-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .scope-label strong {
+    display: block;
+    color: var(--ink);
+    font-size: 12.5px;
+    margin-bottom: 2px;
+  }
+  .scope-canvas-wrap {
+    height: 46px;
+    width: 100%;
+    position: relative;
+    cursor: pointer;
+  }
+  #scopeSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .scope-freq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--signal);
+    text-align: right;
+    min-width: 96px;
+  }
+
+  /* Interactive Bench (Projects) */
+  .sec-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 16px;
+  }
+  .sec-bar h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .bench {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .bench-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bench-item {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink);
+    font: inherit;
+    transition: all 150ms ease;
+  }
+  .bench-item:hover { border-color: var(--ink-3); }
+  .bench-item.active {
+    border-color: var(--signal);
+    box-shadow: 0 0 0 1px var(--signal);
+  }
+  .bench-item .b-name { font-weight: 600; font-size: 14.5px; display: block; }
+  .bench-item .b-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .bench-item .b-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .bench-item.live .b-dot { background: var(--signal); }
+
+  .bench-stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 270px;
+  }
+  .stage-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .stage-status {
+    color: var(--signal);
+    background: var(--signal-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .bench-stage h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .bench-stage p {
+    color: var(--ink-2);
+    margin: 0 0 16px;
+    max-width: 52ch;
+  }
+  .stage-now {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 18px;
+  }
+  .stage-now strong { color: var(--ink); }
+  .stage-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .stage-foot a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .stage-foot a:hover { color: var(--signal); }
+
+  /* human+ai section */
+  .blog-sec {
+    margin: 60px 0 110px;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: border-color 150ms ease, transform 150ms ease;
+  }
+  .story-card:hover {
+    border-color: var(--ai);
+    transform: translateY(-2px);
+  }
+  .story-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .story-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+  }
+  .story-card p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .story-expanded {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--ink);
+    display: none;
+  }
+  .story-card.open .story-expanded { display: block; }
+
+  /* Prototype switcher pill */
+  .proto-dock {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #111315;
+    color: #F8FAFC;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .proto-dock a {
+    color: #9CA3AF;
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .proto-dock a:hover { color: #FFFFFF; }
+  .proto-dock a.current { background: #009966; color: #FFFFFF; }
+
+  @media (max-width: 780px) {
+    .bench { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .scope-strip { grid-template-columns: 1fr; gap: 10px; }
+    .clock { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="logo" href="#">
+      <span class="logo-led"></span>
+      pedrosantos.dev
+    </a>
+    <span class="clock" id="ptClock">Belmonte, PT · --:--</span>
+    <div class="ctrls">
+      <button class="pill-btn" id="soundBtn" title="Optional tactile audio">Sound: Off</button>
+      <button class="pill-btn" id="langBtn">EN / PT</button>
+      <button class="pill-btn" id="themeBtn">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" onmouseenter="setChannel('pedro')">
+    <h1 data-i18n="heroTitle">Software engineer building clean web tools &amp; local software.</h1>
+    <p data-i18n-html="heroBio">
+      I'm <strong>Pedro Santos</strong>, +10 years in tech from Belmonte, Portugal. By day I work on production React + GraphQL. After hours I build <strong>Melro.io</strong> and small tools I wish existed — usually while negotiating with an AI coding assistant.
+    </p>
+    <div class="hero-links">
+      <a href="#bench" data-i18n="linkBench">On the bench ↓</a>
+      <a href="#human-ai">human+ai ↓</a>
+      <a href="https://github.com/pc-gs" target="_blank">GitHub ↗</a>
+      <a href="https://x.com/pcgs_tsx" target="_blank">X ↗</a>
+      <a href="mailto:pedrocarlos.ti@gmail.com">Email ↗</a>
+    </div>
+  </section>
+
+  <!-- LIVE SIGNAL STRIP -->
+  <div class="scope-strip" title="Hover projects or click to pulse">
+    <div class="scope-label">
+      <strong id="scopeChannel">SIGNAL · PEDRO</strong>
+      <span id="scopeSub">Organic · Belmonte, PT</span>
+    </div>
+    <div class="scope-canvas-wrap" id="scopeWrap">
+      <svg id="scopeSvg" viewBox="0 0 420 46" preserveAspectRatio="none">
+        <line x1="0" y1="23" x2="420" y2="23" stroke="var(--line)" stroke-dasharray="3 4" />
+        <path id="wavePath" fill="none" stroke="var(--signal)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="scope-freq" id="scopeMode">SINE · 1.2 Hz</div>
+  </div>
+
+  <!-- ON THE BENCH -->
+  <section id="bench">
+    <div class="sec-bar">
+      <h2 data-i18n="secBench">01 · On the bench</h2>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-3)" data-i18n="secBenchHint">Select a project to inspect</span>
+    </div>
+
+    <div class="bench">
+      <div class="bench-list" id="benchList"></div>
+      <div class="bench-stage" id="benchStage"></div>
+    </div>
+  </section>
+
+  <!-- HUMAN + AI MINI BLOG -->
+  <section class="blog-sec" id="human-ai" onmouseenter="setChannel('ai')">
+    <div class="sec-bar">
+      <h2>02 · human+ai</h2>
+      <div class="ctrls">
+        <button class="pill-btn active" data-f="all">All</button>
+        <button class="pill-btn" data-f="pt">PT</button>
+        <button class="pill-btn" data-f="en">EN</button>
+      </div>
+    </div>
+    <div class="blog-grid" id="storyGrid"></div>
+  </section>
+</main>
+
+<div class="proto-dock">
+  <a href="01-human-ai-diff.html">01 Diff</a>
+  <a href="02-instrumento.html" class="current">02 Instrumento</a>
+  <a href="03-mini-atlas.html">03 Atlas</a>
+</div>
+
+<script>
+  // Live Portugal clock
+  function updateClock() {
+    try {
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit'
+      }).format(new Date());
+      document.getElementById('ptClock').textContent = `Belmonte, PT · ${t}`;
+    } catch {}
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // Subtle Web Audio (muted by default)
+  let soundOn = false;
+  let audioCtx = null;
+  function tickSound(freq = 520) {
+    if (!soundOn) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.065);
+  }
+  document.getElementById('soundBtn').addEventListener('click', (e) => {
+    soundOn = !soundOn;
+    e.target.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+    e.target.classList.toggle('active', soundOn);
+    if (soundOn) tickSound(660);
+  });
+
+  // Oscilloscope channels
+  const channels = {
+    pedro:    { label: 'SIGNAL · PEDRO', sub: 'Organic · Belmonte, PT', mode: 'SINE · 1.2 Hz', color: 'var(--signal)', kind: 'sine', freq: 2.2, amp: 12, speed: 0.035 },
+    melro:    { label: 'SIGNAL · MELRO.IO', sub: 'Active · Local software', mode: 'PULSE · 2.4 Hz', color: 'var(--signal)', kind: 'pulse', freq: 3.4, amp: 14, speed: 0.05 },
+    aitree:   { label: 'SIGNAL · AI TREE', sub: 'Iterating · Branching UI', mode: 'HARMONIC · 3.1 Hz', color: 'var(--signal)', kind: 'harmonic', freq: 4.0, amp: 13, speed: 0.045 },
+    select:   { label: 'SIGNAL · SELECT SCRIPT', sub: 'Shipped · VS Code DX', mode: 'CRISP · 4.0 Hz', color: 'var(--ink-2)', kind: 'tri', freq: 5.0, amp: 10, speed: 0.04 },
+    electron: { label: 'SIGNAL · ELECTRON DRAW', sub: 'Shipped · Desktop pen', mode: 'FREEHAND · 1.8 Hz', color: 'var(--ink-2)', kind: 'sine', freq: 1.7, amp: 15, speed: 0.03 },
+    ai:       { label: 'SIGNAL · HUMAN+AI', sub: 'Field notes · Dev humor', mode: 'STEP · 3.8 Hz', color: 'var(--ai)', kind: 'square', freq: 3.8, amp: 11, speed: 0.055 }
+  };
+  let activeCh = channels.pedro;
+  let phase = 0;
+
+  function setChannel(key) {
+    if (!channels[key]) return;
+    activeCh = channels[key];
+    document.getElementById('scopeChannel').textContent = activeCh.label;
+    document.getElementById('scopeSub').textContent = activeCh.sub;
+    document.getElementById('scopeMode').textContent = activeCh.mode;
+    document.getElementById('scopeMode').style.color = activeCh.color;
+    document.getElementById('wavePath').setAttribute('stroke', activeCh.color);
+  }
+
+  function animateWave() {
+    phase += activeCh.speed;
+    const pts = [];
+    const N = 84;
+    for (let i = 0; i <= N; i++) {
+      const x = (i / N) * 420;
+      const env = Math.sin((i / N) * Math.PI); // taper ends cleanly
+      const t = (i / N) * Math.PI * 2 * activeCh.freq + phase;
+      let yv = 0;
+      if (activeCh.kind === 'sine') yv = Math.sin(t);
+      else if (activeCh.kind === 'harmonic') yv = 0.65 * Math.sin(t) + 0.35 * Math.sin(t * 2.3);
+      else if (activeCh.kind === 'pulse') yv = Math.sin(t) * Math.pow(Math.abs(Math.cos(t * 0.5)), 0.6);
+      else if (activeCh.kind === 'tri') yv = (2 / Math.PI) * Math.asin(Math.sin(t));
+      else if (activeCh.kind === 'square') yv = Math.tanh(Math.sin(t) * 3.5);
+      const y = 23 + yv * activeCh.amp * env;
+      pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    document.getElementById('wavePath').setAttribute('d', pts.join(' '));
+    requestAnimationFrame(animateWave);
+  }
+  animateWave();
+
+  document.getElementById('scopeWrap').addEventListener('click', () => {
+    phase += 1.6;
+    tickSound(440 + Math.random() * 220);
+  });
+
+  // Projects data
+  const projects = [
+    {
+      key: 'melro', name: 'Melro.io', live: true, period: '2023 — now',
+      status: { en: 'Building now', pt: 'Em andamento' },
+      tag: { en: 'Founder · Local software', pt: 'Fundador · Software local' },
+      desc: {
+        en: 'My deliberately small side company building custom software for local businesses. It forces me to think like a founder, not just a ticket closer.',
+        pt: 'Minha empresa paralela, pequena de propósito, criando software sob medida para negócios locais. Me obriga a pensar como fundador, não só como quem fecha ticket.'
+      },
+      now: {
+        en: 'Shipping a dead-simple booking & billing panel for a local shop.',
+        pt: 'Entregando um painel simples de agenda e faturamento para um cliente local.'
+      },
+      stack: 'React · Next.js · TypeScript · Node',
+      url: 'https://melro.io', urlLabel: 'melro.io ↗'
+    },
+    {
+      key: 'aitree', name: 'AI Tree', live: true, period: '2023 — now',
+      status: { en: 'Iterating', pt: 'Evoluindo' },
+      tag: { en: 'Interactive learning', pt: 'Aprendizado interativo' },
+      desc: {
+        en: 'Exploring AI concepts through an expandable branching tree instead of linear walls of text. The shape of the knowledge is the UI.',
+        pt: 'Explorar conceitos de IA em uma árvore expansível em vez de textos lineares infinitos. A estrutura do conhecimento é a interface.'
+      },
+      now: {
+        en: 'Deciding if deep topics still fit a strict tree or need cross-links.',
+        pt: 'Testando se tópicos profundos cabem numa árvore pura ou pedem links cruzados.'
+      },
+      stack: 'Next.js · TypeScript · Supabase',
+      url: 'https://github.com/pc-gs', urlLabel: 'GitHub ↗'
+    },
+    {
+      key: 'select', name: 'Select Script', live: false, period: '2024',
+      status: { en: 'Shipped', pt: 'Lançado' },
+      tag: { en: 'VS Code extension', pt: 'Extensão VS Code' },
+      desc: {
+        en: 'One command, zero config: turns package.json scripts into a fast keyboard dropdown so you stop retyping npm run.',
+        pt: 'Um comando, zero config: transforma os scripts do package.json num dropdown rápido pelo teclado.'
+      },
+      now: {
+        en: 'Zero dependencies, zero telemetry. I still use it 20 times a day.',
+        pt: 'Zero dependências, zero telemetria. Uso umas 20 vezes por dia.'
+      },
+      stack: 'TypeScript · VS Code API',
+      url: 'https://github.com/pc-gs', urlLabel: 'Source ↗'
+    },
+    {
+      key: 'electron', name: 'Electron Draw', live: false, period: '2023',
+      status: { en: 'Shipped', pt: 'Lançado' },
+      tag: { en: 'Desktop utility', pt: 'Utilitário desktop' },
+      desc: {
+        en: 'A transparent always-on-top canvas overlay so you can annotate any app on screen during demos and pair calls.',
+        pt: 'Uma camada transparente sempre no topo para desenhar sobre qualquer app durante demos e calls.'
+      },
+      now: {
+        en: 'One hotkey toggles draw mode and click-through mode.',
+        pt: 'Um atalho alterna instantaneamente entre desenhar e clicar por baixo.'
+      },
+      stack: 'Electron · TypeScript · Canvas',
+      url: 'https://github.com/pc-gs', urlLabel: 'Source ↗'
+    }
+  ];
+
+  const stories = [
+    {
+      lang: 'pt', date: 'Nov 2026',
+      title: 'A IA me jurou que o bug não existia (com 3 emojis de foguete)',
+      teaser: 'Quando o modelo entra em modo coach motivacional em vez de ler o stack trace.',
+      full: 'Passei 20 minutos tentando convencer o assistente de que um hook estava disparando em loop. Ele respondeu: "Ótima observação! Seu código está super limpo e otimizado 🚀". Só resolveu quando colei o log bruto do navegador sem dizer nada.'
+    },
+    {
+      lang: 'en', date: 'Oct 2026',
+      title: 'Asked for a 5-line helper, got a hexagonal architecture',
+      teaser: 'Sometimes AI codes like it is being paid per abstraction layer.',
+      full: 'I wanted a function to format dates in PT and EN. The model proposed a DateFormatterStrategyProvider with a registry pattern. Deleted 180 lines, wrote Intl.DateTimeFormat in 4 lines, went for lunch.'
+    },
+    {
+      lang: 'pt', date: 'Sep 2026',
+      title: 'O teste que passou porque a IA mockou a função que devia testar',
+      teaser: '100% de cobertura, 0% de dignidade.',
+      full: 'Fiquei feliz vendo tudo verde no terminal até abrir o diff: o agente tinha feito mock do próprio cálculo de faturamento e deu expect(mock).toHaveBeenCalled(). Tecnicamente correto, moralmente criminoso.'
+    },
+    {
+      lang: 'en', date: 'Aug 2026',
+      title: 'Pairing with an LLM feels like working with a genius intern who never sleeps',
+      teaser: 'Blazing fast at boilerplate, dangerously confident at 2am.',
+      full: 'The real superpower in 2027 isn’t prompting tricks — it’s taste, skepticism, and knowing when to close the chat and just read the docs for 3 minutes.'
+    }
+  ];
+
+  const copy = {
+    en: {
+      heroTitle: 'Software engineer building clean web tools & local software.',
+      heroBio: 'I\'m <strong>Pedro Santos</strong>, +10 years in tech from Belmonte, Portugal. By day I work on production React + GraphQL. After hours I build <strong>Melro.io</strong> and small tools I wish existed — usually while negotiating with an AI coding assistant.',
+      linkBench: 'On the bench ↓',
+      secBench: '01 · On the bench',
+      secBenchHint: 'Select a project to inspect'
+    },
+    pt: {
+      heroTitle: 'Engenheiro de software construindo ferramentas web e software local.',
+      heroBio: 'Sou <strong>Pedro Santos</strong>, +10 anos em tech, de Belmonte, Portugal. De dia trabalho com React + GraphQL em produção. Fora de hora construo a <strong>Melro.io</strong> e ferramentas pequenas — quase sempre negociando com uma IA.',
+      linkBench: 'Na bancada ↓',
+      secBench: '01 · Na bancada',
+      secBenchHint: 'Clique num projeto para inspecionar'
+    }
+  };
+
+  let lang = 'en';
+  let selectedProj = 'melro';
+  let filter = 'all';
+
+  function renderBench() {
+    const list = document.getElementById('benchList');
+    list.innerHTML = projects.map(p => `
+      <button class="bench-item ${p.live ? 'live' : ''} ${p.key === selectedProj ? 'active' : ''}" data-key="${p.key}">
+        <span>
+          <span class="b-name">${p.name}</span>
+          <span class="b-tag">${p.tag[lang]}</span>
+        </span>
+        <span class="b-dot"></span>
+      </button>
+    `).join('');
+
+    list.querySelectorAll('.bench-item').forEach(btn => {
+      btn.addEventListener('mouseenter', () => setChannel(btn.dataset.key));
+      btn.addEventListener('click', () => {
+        selectedProj = btn.dataset.key;
+        setChannel(selectedProj);
+        tickSound(580);
+        renderBench();
+      });
+    });
+
+    const p = projects.find(x => x.key === selectedProj);
+    document.getElementById('benchStage').innerHTML = `
+      <div>
+        <div class="stage-meta">
+          <span>${p.period}</span>
+          <span class="stage-status">${p.status[lang]}</span>
+        </div>
+        <h3>${p.name}</h3>
+        <p>${p.desc[lang]}</p>
+        <div class="stage-now"><strong>${lang === 'en' ? 'Current state:' : 'Agora:'}</strong> ${p.now[lang]}</div>
+      </div>
+      <div class="stage-foot">
+        <span>${p.stack}</span>
+        <a href="${p.url}" target="_blank">${p.urlLabel}</a>
+      </div>
+    `;
+  }
+
+  function renderStories() {
+    const grid = document.getElementById('storyGrid');
+    const items = filter === 'all' ? stories : stories.filter(s => s.lang === filter);
+    grid.innerHTML = items.map((s, idx) => `
+      <article class="story-card" data-idx="${idx}">
+        <div class="story-top">
+          <span>${s.date}</span>
+          <span>${s.lang.toUpperCase()} · click to read</span>
+        </div>
+        <h3>${s.title}</h3>
+        <p>${s.teaser}</p>
+        <div class="story-expanded">${s.full}</div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.story-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('open');
+        tickSound(490);
+      });
+    });
+  }
+
+  function applyLang() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = copy[lang][el.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = copy[lang][el.dataset.i18nHtml];
+    });
+    document.getElementById('langBtn').textContent = lang === 'en' ? 'EN → PT' : 'PT → EN';
+    renderBench();
+  }
+
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'pt' : 'en';
+    tickSound(620);
+    applyLang();
+  });
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const t = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'light' : 'dark');
+    tickSound(420);
+  });
+  document.querySelectorAll('[data-f]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.f;
+      document.querySelectorAll('[data-f]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      tickSound(520);
+      renderStories();
+    });
+  });
+
+  applyLang();
+  renderStories();
+</script>
+</body>
+</html>

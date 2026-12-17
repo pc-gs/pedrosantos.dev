@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Santos — O Toque, 2027</title>
+<style>
+  :root{--plaster:#e6dbc7;--plaster2:#efe7d6;--ink:#2b241c;--dim:#6f6152;--line:#c9bb9f;
+    --sienna:#a03d12;--hot:#ff4d00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plaster2);color:var(--ink);font-family:Georgia,'Times New Roman',serif;
+    font-size:1.07rem;line-height:1.7}
+  ::selection{background:rgba(160,61,18,.3)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .top{display:flex;justify-content:space-between;padding:.8rem 1.3rem;font-size:.76rem;color:var(--dim)}
+  .top a{color:var(--ink);text-decoration:none;margin-left:1rem}
+  .hero{max-width:760px;margin:0 auto;padding:1.5rem 1.3rem 0;text-align:center}
+  .kick{font-size:.72rem;letter-spacing:.22em;color:var(--sienna)}
+  .hero h1{margin:.5rem 0 .3rem;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.08;font-weight:400;letter-spacing:-.015em}
+  .hero h1 b{font-weight:700}
+  /* ————— o palco do toque ————— */
+  .stage{display:flex;gap:130px;position:relative;max-width:720px;margin:1.4rem auto 0;
+    aspect-ratio:539/468;background:var(--plaster);border:1px solid var(--line);
+    transition:gap 3s cubic-bezier(.6,0,.3,1)}
+  .stage.junto{gap:0}
+  .half{flex:1 1 0;position:relative;overflow:hidden;min-width:0}
+  .half img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover}
+  .half.l img{left:0}
+  .half.r img{right:0;filter:saturate(.5) hue-rotate(-16deg) brightness(1.03) contrast(.98);
+    transition:filter 2s ease .8s}
+  .stage.tocado .half.r img{filter:saturate(.92) hue-rotate(0) brightness(1)}
+  .grid{position:absolute;inset:0;pointer-events:none;opacity:.5;transition:opacity 2s ease .8s;
+    background-image:linear-gradient(rgba(40,60,90,.14) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(40,60,90,.14) 1px,transparent 1px);
+    background-size:28px 28px}
+  .stage.tocado .grid{opacity:0}
+  .etiqueta{position:absolute;top:.9rem;font-size:.68rem;letter-spacing:.22em;z-index:3;
+    background:rgba(20,16,12,.72);color:#f2ead8;padding:.3rem .8rem;white-space:nowrap}
+  .half.l .etiqueta{left:.9rem}
+  .half.r .etiqueta{right:.9rem;background:rgba(40,60,90,.8)}
+  .saida{position:absolute;bottom:.9rem;right:.9rem;z-index:3;font-size:.66rem;letter-spacing:.08em;
+    background:rgba(40,60,90,.8);color:#dfe8f2;padding:.3rem .7rem}
+  .spark{position:absolute;left:50%;top:46%;width:16px;height:16px;margin:-8px;z-index:4;border-radius:50%;
+    background:radial-gradient(circle,#fff8ea 0%,var(--hot) 45%,transparent 72%);
+    box-shadow:0 0 24px 9px rgba(255,77,0,.55);cursor:pointer;opacity:0;transform:scale(.4);
+    transition:opacity .5s ease,transform .5s ease}
+  .spark.ligado{opacity:1;transform:scale(1);animation:pulso 3s ease-in-out 1s infinite}
+  @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+  .anel{position:absolute;left:50%;top:46%;z-index:4;width:16px;height:16px;margin:-8px;border-radius:50%;
+    border:2px solid var(--hot);opacity:0;pointer-events:none}
+  .stage.tocado .anel{animation:onda 1.6s ease-out .1s 2}
+  @keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(9);opacity:0}}
+  .legenda{max-width:720px;margin:.9rem auto 0;padding:0 1.3rem;min-height:3.4em;font-size:1rem}
+  .legenda .gap{color:var(--sienna);font-family:ui-monospace,Menlo,monospace;font-size:.9em}
+  .replay{display:block;margin:.4rem auto 0;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;
+    letter-spacing:.06em;color:var(--sienna);background:none;border:1px solid var(--line);
+    border-radius:99px;padding:.35rem 1.1rem;cursor:pointer}
+  .replay:hover{border-color:var(--sienna)}
+  /* ————— conteúdo ————— */
+  .wrap{max-width:66ch;margin:0 auto;padding:1rem 1.3rem 4rem}
+  h2{font-size:.78rem;font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--dim);
+    margin:3rem 0 .6rem;font-weight:400}
+  a{color:var(--sienna);text-decoration:underline;text-decoration-color:rgba(160,61,18,.4);text-underline-offset:4px}
+  a:hover{text-decoration-color:var(--sienna)}
+  ul.lines{list-style:none;margin:0;padding:0}
+  ul.lines li{padding:.55rem 0;border-top:1px solid var(--line);display:flex;gap:.8rem;align-items:baseline}
+  ul.lines li:last-child{border-bottom:1px solid var(--line)}
+  ul.lines .s{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:var(--dim);white-space:nowrap}
+  ul.lines a{color:var(--ink);text-decoration:none;font-weight:700}
+  ul.lines a:hover{color:var(--sienna)}
+  ul.lines p{margin:.1rem 0 0;font-size:.95rem;color:var(--dim)}
+  footer{margin-top:3.5rem;border-top:1px solid var(--line);padding-top:1rem;
+    font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:var(--dim)}
+  @media (prefers-reduced-motion:reduce){.stage,.half.r img,.grid,.spark{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="top mono"><span>pedro santos · o toque, 2027</span>
+<nav><a href="#bancada">bancada</a><a href="#human-ai">human+ai</a></nav></div>
+
+<header class="hero">
+  <div class="kick mono">A CRIAÇÃO · VERSÃO ANIMADA</div>
+  <h1>O humano estende a mão.<br>A máquina estende <b>o rascunho</b>.</h1>
+</header>
+
+<div class="stage" id="stage" role="img" aria-label="As duas mãos da Criação aproximam-se até se tocarem">
+  <div class="half l">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Michelangelo_-_Creation_of_Adam_%28hand_crop%29.jpg" alt="">
+    <span class="etiqueta mono">HUMANO</span>
+  </div>
+  <div class="half r">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Michelangelo_-_Creation_of_Adam_%28hand_crop%29.jpg" alt="">
+    <div class="grid"></div>
+    <span class="etiqueta mono">MÁQUINA</span>
+    <span class="saida mono">output: draft · temp 0.7</span>
+  </div>
+  <div class="spark" id="spark" title="a faísca"></div>
+  <div class="anel"></div>
+</div>
+
+<p class="legenda mono" id="legenda" style="text-align:center">a aproximar… <span class="gap">1,9 cm</span> e a fechar.</p>
+<button class="replay" id="replay" type="button">↻ repetir o toque</button>
+
+<div class="wrap">
+  <h2>QUEM SOU — 10 SEGUNDOS</h2>
+  <p style="margin-top:0">Sou o Pedro — software engineer em Belmonte. De dia, React + GraphQL em produção. De noite, <a href="https://melro.io">Melro.io</a>, software para negócios locais. A máquina sugere, eu assino.</p>
+
+  <h2 id="bancada">NA BANCADA</h2>
+  <ul class="lines">
+    <li><span class="s">◐ 2023→</span><div><a href="#melro">Melro.io</a><p>o loop completo, não só tickets.</p></div></li>
+    <li><span class="s">◐ 2023→</span><div><a href="#aitree">AI Tree</a><p>a estrutura do conhecimento é a interface.</p></div></li>
+    <li><span class="s">● 2024</span><div><a href="#select">Select Script</a><p>Cmd+Shift+P, ss, enter.</p></div></li>
+    <li><span class="s">○ 22–23</span><div><a href="#draw">Electron Draw</a><p>parado, sem vergonha.</p></div></li>
+  </ul>
+
+  <h2 id="human-ai">HUMAN+AI — A FAÍSCA, POR ESCRITO</h2>
+  <ul class="lines">
+    <li><span class="s">16 SET</span><div><a href="#h1">Site co-escrito com IA — de propósito</a><p>o log é o caderno, não o palco.</p></div></li>
+    <li><span class="s">09 SET</span><div><a href="#h2">Tauri é webview, não browser</a><p>o Chrome perdoa, a webview não.</p></div></li>
+    <li><span class="s">03 SET</span><div><a href="#h3">Bom prompt é bom ticket</a><p>contexto, aceite, o que NÃO fazer.</p></div></li>
+  </ul>
+
+  <footer>Fresco: Michelangelo, Sistina, 1508–1512 · domínio público via Wikimedia Commons · o toque contado em 1 ficheiro, 0 frameworks · <a href="mailto:pedrocarlos.ti@gmail.com">email</a></footer>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),spark=document.getElementById('spark'),
+      leg=document.getElementById('legenda'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tocar(){
+    stage.classList.add('junto');
+    leg.innerHTML='a aproximar… <span class="gap">1,9 cm</span> e a fechar.';
+    setTimeout(function(){
+      stage.classList.add('tocado');spark.classList.add('ligado');
+      leg.innerHTML='contacto — <span class="gap">1,9 cm → 0</span>. A faísca passa para o lado humano.';
+    },RM?0:3100);
+  }
+  function repoe(){
+    stage.classList.remove('junto','tocado');spark.classList.remove('ligado');
+    void stage.offsetWidth;
+    setTimeout(tocar,RM?0:400);
+  }
+  document.getElementById('replay').addEventListener('click',repoe);
+  spark.addEventListener('click',function(){
+    document.getElementById('human-ai').scrollIntoView({behavior:RM?'auto':'smooth'});
+  });
+  setTimeout(tocar,600);
+})();
+</script>
+</body>
+</html>
