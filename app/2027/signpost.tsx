@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { SignpostBird } from "./signpost-bird";
 
 const detours = {
   Lisboa: "Lisboa? Only if we stop for pastéis de nata.",
@@ -12,7 +14,16 @@ const detours = {
 type Town = keyof typeof detours;
 
 export function Signpost() {
-  const [selected, setSelected] = useState<Town | null>(null);
+  const router = useRouter();
+  const [selected, setSelected] = useState<Town | "Home" | null>(null);
+  const leaving = selected === "Home";
+
+  useEffect(() => {
+    if (!leaving) return;
+    // Leave just enough time for a single wingbeat before returning home.
+    const timer = window.setTimeout(() => router.push("/"), 280);
+    return () => window.clearTimeout(timer);
+  }, [leaving, router]);
 
   function detour(town: Town) {
     return (
@@ -22,7 +33,9 @@ export function Signpost() {
         aria-label={`Ask the melro about ${town}`}
         aria-pressed={selected === town}
         onClick={() => setSelected(selected === town ? null : town)}
-      />
+      >
+        <span className="sign-light" aria-hidden="true" />
+      </button>
     );
   }
 
@@ -45,6 +58,7 @@ export function Signpost() {
           fetchPriority="high"
         />
       </picture>
+      {selected && <SignpostBird key={selected} speaking={!leaving} />}
       <div className="road-lights" aria-hidden="true">
         <i />
         <i />
@@ -59,7 +73,7 @@ export function Signpost() {
           if (event.key === "Escape") setSelected(null);
         }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget))
+          if (!leaving && !event.currentTarget.contains(event.relatedTarget))
             setSelected(null);
         }}
       >
@@ -68,11 +82,22 @@ export function Signpost() {
           className="sign home-sign"
           href="/"
           aria-label="Home"
+          data-leaving={leaving || undefined}
           onFocus={() => setSelected(null)}
-        />
+          onNavigate={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              return;
+            event.preventDefault();
+            setSelected("Home");
+          }}
+        >
+          <span className="sign-light" aria-hidden="true" />
+        </Link>
         {detour("Porto")}
         <div role="status" className="bird-reply">
-          {selected && <span key={selected}>{detours[selected]}</span>}
+          {selected && !leaving && (
+            <span key={selected}>{detours[selected]}</span>
+          )}
         </div>
       </div>
     </div>

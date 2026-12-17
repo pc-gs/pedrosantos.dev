@@ -94,6 +94,80 @@
   animation: lost-star 1.8s steps(5) infinite alternate;
 }
 
+/* The perch is in a different place in the square artwork. */
+.signpost-bird {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  left: 32.41%;
+  top: 3.315%;
+  width: 5.895%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signpost-bird {
+    display: block;
+  }
+  .post-wings {
+    transform-box: view-box;
+    animation: unfold-wings 340ms step-end 2;
+  }
+  .post-wings,
+  .post-beak {
+    opacity: 0;
+  }
+  .post-wings:only-child {
+    animation: unfold-wings 280ms step-end;
+  }
+  .post-beak {
+    animation: answer-call 1.65s step-end;
+  }
+}
+@keyframes unfold-wings {
+  0%,
+  58% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  13%,
+  46% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(-200%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-300%);
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes answer-call {
+  0%,
+  14%,
+  29%,
+  44%,
+  66%,
+  80%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  21%,
+  35%,
+  55%,
+  73%,
+  86% {
+    opacity: 1;
+  }
+}
+
 /* Each sign and its stretch of cobbles belong to one keyboard target.
    Sign and road coordinates are relative to the full illustration. */
 .sign {
@@ -121,6 +195,7 @@
   clip-path: polygon(var(--road));
 }
 .sign.lisboa {
+  --board: 0 50%, 21% 0, 98% 7%, 100% 10%, 100% 96%, 98% 100%, 22% 96%;
   --x: 12.7%;
   --y: 45%;
   --width: 13.4%;
@@ -128,6 +203,7 @@
   --road: 0 60%, 10% 62%, 17% 74%, 41% 90%, 32% 100%, 0 71%;
 }
 .home-sign {
+  --board: 0 14%, 4% 0, 96% 0, 100% 14%, 100% 86%, 96% 100%, 4% 100%, 0 86%;
   --x: 29.7%;
   --y: 21%;
   --width: 16.5%;
@@ -135,16 +211,104 @@
   --road: 48% 46%, 55% 46%, 54% 60%, 65% 100%, 34% 100%, 48% 60%;
 }
 .sign.porto {
+  --board: 0 10%, 2% 7%, 79% 0, 100% 50%, 79% 96%, 2% 100%, 0 96%;
   --x: 73.2%;
   --y: 45%;
   --width: 13.7%;
   --height: 13%;
   --road: 100% 60%, 90% 62%, 83% 74%, 61% 90%, 67% 100%, 100% 71%;
 }
-.sign:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  outline: 2px dashed #ffe1a4;
-  outline-offset: 3px;
-  background-color: #ffb17420;
+/* Light follows the carved silhouette. The larger road hit areas stay invisible. */
+.sign-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.2s ease-out;
+  filter: drop-shadow(0 0 3px #ffcb71) drop-shadow(0 0 10px #ff7908);
+}
+.sign-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(var(--board));
+  background:
+    linear-gradient(
+      #ffe49af5,
+      #ffae4570 9%,
+      transparent 22% 69%,
+      #ffaf4090 93%,
+      #ffc96e
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 37%,
+      #ec60101f 55%,
+      #ff9a32aa 90%
+    );
+  animation: warm-wood 1.9s steps(6) infinite alternate;
+  animation-play-state: paused;
+}
+@keyframes warm-wood {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sign:is(:focus-visible, [aria-pressed="true"], [data-leaving]) .sign-light {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .sign:hover .sign-light {
+    opacity: 1;
+  }
+}
+.sign:is(:hover, :focus-visible, [aria-pressed="true"], [data-leaving])
+  .sign-light::before {
+  animation-play-state: running;
+}
+.directions .sign:focus-visible {
+  outline: 2px solid transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost::before,
+  .lost::after,
+  .crossroads::after,
+  .sign-light::before {
+    animation: none;
+  }
+}
+/* A solid marker also distinguishes keyboard focus from a selected sign. */
+.sign:focus-visible .sign-light::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  width: 14px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: #fff6ce;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 25%,
+    80% 25%,
+    80% 50%,
+    65% 50%,
+    65% 75%,
+    55% 75%,
+    55% 100%,
+    45% 100%,
+    45% 75%,
+    35% 75%,
+    35% 50%,
+    20% 50%,
+    20% 25%,
+    0 25%
+  );
 }
 .bird-reply {
   position: absolute;
@@ -194,6 +358,11 @@
     width: 15%;
     top: 42%;
     left: 42%;
+  }
+  .signpost-bird {
+    left: 28.63%;
+    top: 14.35%;
+    width: 11.96%;
   }
   .sign.lisboa {
     --x: 5%;
