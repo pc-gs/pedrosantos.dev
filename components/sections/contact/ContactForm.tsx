@@ -4,6 +4,7 @@ import {
   Fragment,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
@@ -36,19 +37,54 @@ async function stamp() {
 function Delivery({ close }: { close: () => void }) {
   const [flight, setFlight] = useState(0);
   const title = useRef<HTMLHeadingElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+
+  // The dialog folds the paper. The actual bird on Pedro's shoulder carries it.
+  useLayoutEffect(() => {
+    const paper = scene.current;
+    if (!paper) return;
+    const perch = paper
+      .closest(".homeward")
+      ?.querySelector<HTMLElement>(".perch-shoulder");
+    if (!perch) return;
+    const alignLetter = () => {
+      const sheet = paper.getBoundingClientRect();
+      const bird = perch.getBoundingClientRect();
+      // Beak in the 64 × 48 Melro viewBox. Only the inner span moves in flight.
+      perch.style.setProperty(
+        "--pickup-x",
+        `${sheet.left + sheet.width / 2 - bird.left - (bird.width * 48) / 64}px`,
+      );
+      perch.style.setProperty(
+        "--pickup-y",
+        `${sheet.top + sheet.height / 2 - 20 - bird.top - (bird.height * 22) / 48}px`,
+      );
+    };
+    alignLetter();
+    perch.classList.add("carrying");
+    const observer = new ResizeObserver(alignLetter);
+    observer.observe(paper);
+    observer.observe(perch);
+    return () => {
+      observer.disconnect();
+      perch.classList.remove("carrying");
+      perch.style.removeProperty("--pickup-x");
+      perch.style.removeProperty("--pickup-y");
+    };
+  }, [flight]);
+
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
   }, [flight]);
   return (
-    <div className="sent-card">
-      <div className="dusk-view" aria-hidden="true" />
+    <div className="sent-card" ref={scene}>
       <Fragment key={flight}>
         <SealedLetter />
         <div className="delivery-copy">
           <h2 id="post-title" tabIndex={-1} ref={title}>
             Letter sent!
           </h2>
-          <p>The melro knows the way home. Thanks for writing to me.</p>
+          <p>Thanks for writing. The melro knows the way home.</p>
           <div className="post-actions">
             <button
               type="button"
@@ -80,6 +116,7 @@ export function ContactForm({
   const ticket = useRef<ReturnType<typeof stamp> | null>(null);
   const sending = useRef(false);
   const [busy, setBusy] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const errorNotice = useRef<HTMLParagraphElement>(null);
@@ -103,11 +140,11 @@ export function ContactForm({
     if (!dialog.current || dialog.current.open) return;
     if (!ticket.current) getStamp();
     dialog.current.showModal();
-    if (dialog.current.classList.contains("dispatched")) {
-      dialog.current
-        .querySelector<HTMLElement>("#post-title")
-        ?.focus({ preventScroll: true });
-    } else if (window.matchMedia("(pointer:fine)").matches) {
+    setOpened(true);
+    if (
+      !dialog.current.classList.contains("dispatched") &&
+      window.matchMedia("(pointer:fine)").matches
+    ) {
       form.current?.querySelector("textarea")?.focus({ preventScroll: true });
     }
   }, []);
@@ -117,6 +154,7 @@ export function ContactForm({
 
   function close() {
     dialog.current?.close();
+    setOpened(false);
     trigger.current?.focus({ preventScroll: true });
     if (sent) {
       setSent(false);
@@ -299,7 +337,7 @@ export function ContactForm({
               </div>
             </form>
           </div>
-          {sent && <Delivery close={close} />}
+          {sent && opened && <Delivery close={close} />}
         </div>
       </dialog>
     </>

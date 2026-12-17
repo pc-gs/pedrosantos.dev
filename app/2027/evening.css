@@ -65,7 +65,11 @@
   display: block;
 }
 
-.vista:after {
+.valley-stage {
+  position: absolute;
+  inset: 0;
+}
+.valley-stage:after {
   content: "";
   position: absolute;
   inset: 90% 0 0;

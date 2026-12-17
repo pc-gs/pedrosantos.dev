@@ -1,40 +1,113 @@
-/* Keep the original paper in the layout while its three panels fold. */
+/* Keep the paper in place to fold it, then reveal the existing valley and portrait
+   below the transparent dialog. The original .vista still reserves its space. */
+.messenger {
+  display: block;
+  position: relative;
+}
+.rolled-letter {
+  display: none;
+}
+/* The confirmation covers the viewport, including the reserved scrollbar gutter. */
+html:has(.postbox.dispatched[open]) {
+  scrollbar-gutter: auto;
+}
+.homeward {
+  --valley-height: min(33.333vw, max(42dvh, 100dvh - 260px));
+  --depart: 2.9s;
+  --round-trip: 5.2s;
+}
+.belmonte:has(.postbox.dispatched[open]) .journey {
+  display: none;
+}
+.homeward:has(.postbox.dispatched[open]) {
+  z-index: 4;
+}
+.homeward:has(.postbox.dispatched[open]) .vista {
+  z-index: 3;
+}
+.homeward:has(.postbox.dispatched[open]) .valley-stage {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--valley-height);
+  isolation: isolate;
+}
+.homeward:has(.postbox.dispatched[open]) .valley-stage::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100dvh;
+  background:
+    radial-gradient(1px 1px at 12% 25%, #ffedb9, transparent),
+    radial-gradient(1.5px 1.5px at 75% 14%, #ffedb9, transparent),
+    radial-gradient(1px 1px at 90% 29%, #fff5df, transparent),
+    radial-gradient(1.5px 1.5px at 22% 43%, #ffd1b7, transparent),
+    radial-gradient(1px 1px at 6% 9%, #fff5df, transparent),
+    radial-gradient(1.5px 1.5px at 83% 49%, #fff5df, transparent),
+    linear-gradient(var(--paper), #161d42);
+  z-index: -1;
+}
+.homeward:has(.postbox.dispatched[open]) .backdrop > img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+.homeward:has(.postbox.dispatched[open]) .portrait {
+  max-width: min(42dvh, var(--valley-height));
+}
+.homeward:has(.postbox.dispatched[open])
+  .portrait
+  :is(.cameo, .perch-shoulder) {
+  visibility: visible;
+}
+.postbox.dispatched[open] {
+  overflow: visible;
+}
+.dispatched .scroll-frame {
+  max-height: calc(100dvh - 38px);
+}
+.postbox.dispatched::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
 .dispatched .writing-scroll {
   visibility: hidden;
 }
 .dispatched .post-close {
+  position: fixed;
+  top: max(env(safe-area-inset-top), 12px);
+  right: max(14px, 4vw);
   color: var(--ink);
-  top: 16px;
-  right: 13px;
+}
+.dispatched .post-close:hover {
+  color: var(--accent);
 }
 .sent-card {
   position: absolute;
   inset: 0;
-  isolation: isolate;
-  overflow: hidden;
   color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border-radius: 6px;
-}
-.dusk-view {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(transparent 46%, var(--paper) 68%),
-    url("/2027/centum-cellas.webp") 62% top / auto 68% no-repeat,
-    var(--paper);
-  image-rendering: pixelated;
 }
 .delivery-copy {
-  padding: 0 var(--pad) clamp(22px, 6vw, 40px);
+  position: fixed;
+  inset: 0 0 var(--valley-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 12px 22px 0;
 }
 .delivery-copy p {
   font: 400 17px/1.5 var(--text);
   color: #d6d5e5;
   margin-top: 8px;
+  max-width: 32em;
+  text-wrap: balance;
+}
+.delivery-copy .post-actions {
+  justify-content: center;
+  gap: clamp(16px, 4vw, 36px);
+  margin-top: 22px;
 }
 .folio .delivery-copy h2:focus {
   outline: 0;
@@ -55,25 +128,10 @@
   font-weight: 500;
 }
 
-/* The beak meets the top of the letter at the centre of the moving layer. */
 .dispatch {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.courier {
-  position: absolute;
-  z-index: 1;
-  right: 50%;
-  top: 50%;
-  width: 19%;
-  transform: translate(5%, -46%);
-}
-.courier svg {
-  display: block;
-  width: 100%;
-  transform: scaleX(-1);
-  filter: drop-shadow(0 1px 0 #fbc487);
 }
 .folded-sheet {
   position: absolute;
@@ -133,19 +191,44 @@
 .wax .perched path:nth-child(3) {
   fill: #de4731;
 }
+
+.carrying .rolled-letter {
+  display: block;
+  position: absolute;
+  left: 75%;
+  top: 45.8333%;
+  width: 56%;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(-12deg);
+  filter: drop-shadow(0 2px 1px #35101f66);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .dispatched .writing-scroll {
     animation: lift-ink 0.22s both;
   }
-  .dispatched .post-close,
-  .dusk-view {
+  .dispatched .post-close {
     animation: ink-in 0.55s 0.85s backwards;
   }
   .delivery-copy {
-    animation: ink-in 0.38s 1.92s backwards;
+    animation: ink-in 0.42s 2.4s backwards;
+  }
+  .delivery-copy .post-actions {
+    animation: show-controls 2.4s step-end;
+  }
+  @keyframes show-controls {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+  .dispatched::backdrop {
+    animation: reveal-valley 1.65s both;
   }
   .dispatch {
-    animation: carry 5.85s linear both;
+    animation: ink-in 0.16s 0.09s backwards;
   }
   .bottom-fold {
     animation: fold-up 0.58s 0.15s ease-in-out backwards;
@@ -154,7 +237,7 @@
     animation: fold-down 0.55s 0.61s ease-in-out backwards;
   }
   .folded-sheet {
-    animation: collect 5.85s linear both;
+    animation: roll-letter 0.58s 1.37s cubic-bezier(0.65, 0, 0.4, 1) forwards;
   }
   .top-fold .letterhead {
     animation: lift-ink 0.2s 0.67s both;
@@ -162,14 +245,31 @@
   .wax {
     animation: seal 0.43s 1.06s cubic-bezier(0.21, 0.88, 0.4, 1.25) backwards;
   }
-  .courier {
-    animation: pick-up 1.03s 1.48s cubic-bezier(0.27, 0.4, 0.32, 1) backwards;
+  /* End the greeting while the dialog is open. Each delivery, including a replay,
+     starts its wingbeats from frame one instead of resuming the old animation. */
+  .homeward:has(.postbox[open])
+    .perch-shoulder:not(.carrying)
+    :is(.post-wings, .post-beak) {
+    animation: none;
   }
-  .courier .upwing {
-    animation: upstroke 0.33s step-end 1.48s 14;
+  .carrying .rolled-letter {
+    animation:
+      receive-scroll 1.2s 1.7s both,
+      deliver-scroll var(--round-trip) var(--depart) forwards;
   }
-  .courier .downwing {
-    animation: downstroke 0.33s step-end 1.48s 14;
+  .carrying .messenger {
+    transform-origin: 50% 66%;
+    animation: over-the-valley var(--round-trip) linear var(--depart) both;
+  }
+  .perch.carrying .messenger .melro .post-wings {
+    animation: unfold-wings 0.25s step-end var(--depart) 20;
+  }
+  .perch.carrying .melro-feet {
+    animation: tuck-feet var(--round-trip) var(--depart);
+  }
+  .perch.carrying .messenger .melro .post-beak {
+    animation: answer-call 1.65s step-end
+      calc(var(--depart) + var(--round-trip));
   }
 }
 @keyframes lift-ink {
@@ -230,81 +330,153 @@
     transform: translate(-50%, -50%) rotate(-9deg);
   }
 }
-@keyframes collect {
+
+@keyframes reveal-valley {
   0%,
-  27% {
-    transform: translateY(0);
-  }
   35% {
-    transform: translateY(27%) scale(0.54);
+    background: var(--paper);
+    backdrop-filter: blur(3px);
   }
-  43% {
-    transform: translateY(50%) scale(0.103);
-  }
-  48% {
-    transform: translateY(50%) rotate(31deg) scale(0.103);
-  }
-  55%,
-  71%,
-  89% {
-    transform: translateY(50%) rotate(12deg) scale(0.103);
-  }
-  62%,
-  81%,
   100% {
-    transform: translateY(50%) rotate(24deg) scale(0.103);
+    background: transparent;
+    backdrop-filter: none;
   }
 }
-@keyframes pick-up {
-  from {
-    transform: translate(-290%, -103%) rotate(-12deg);
+@keyframes roll-letter {
+  0% {
+    transform: scale(1);
   }
-  63% {
-    transform: translate(-50%, -87%) rotate(12deg);
+  72% {
+    opacity: 1;
   }
-  to {
-    transform: translate(5%, -46%);
+  100% {
+    transform: scale(0.23, 0.18);
+    opacity: 0;
   }
 }
-@keyframes carry {
+@keyframes receive-scroll {
   0%,
-  2% {
+  5% {
     opacity: 0;
-    transform: none;
+    transform: translate(calc(var(--pickup-x) - 50%), var(--pickup-y)) scale(2);
   }
-  4%,
-  17% {
+  20% {
     opacity: 1;
-    transform: none;
+    transform: translate(calc(var(--pickup-x) - 50%), var(--pickup-y)) scale(2);
   }
-  28% {
-    transform: translateY(-8%);
+  40% {
+    transform: translate(
+        calc(var(--pickup-x) * 0.82 - 50%),
+        calc(var(--pickup-y) - 16px)
+      )
+      scale(1.7) rotate(12deg);
   }
-  43% {
-    transform: translate(-9%, -13%);
-  }
-  50% {
-    transform: translate(-4%, -25%) rotate(-6deg);
-  }
-  60% {
-    transform: translate(6%, -29%) rotate(-2deg);
-  }
-  69% {
-    transform: translate(16%, -22%) scale(0.84) rotate(6deg);
-  }
-  80% {
-    transform: translate(27%, -30%) scale(0.65) rotate(-5deg);
-  }
-  92% {
-    transform: translate(39%, -35%) scale(0.38);
-    opacity: 1;
+  86% {
+    transform: translateX(-50%) rotate(-19deg);
   }
   100% {
-    transform: translate(48%, -39%) scale(0.19);
+    opacity: 1;
+    transform: translateX(-50%) rotate(-12deg);
+  }
+}
+@keyframes deliver-scroll {
+  0% {
+    transform: translateX(-50%) rotate(-12deg);
+  }
+  17% {
+    transform: translateX(-50%) rotate(16deg);
+  }
+  33% {
+    transform: translateX(-50%) rotate(-9deg);
+  }
+  52% {
+    transform: translateX(-50%) rotate(14deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
     opacity: 0;
   }
 }
-@media (max-width: 500px) {
+@keyframes tuck-feet {
+  4%,
+  94% {
+    opacity: 0;
+  }
+}
+@keyframes over-the-valley {
+  0%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: translateY(4%) scale(1.04, 0.92);
+  }
+  14% {
+    transform: translate(6vw, calc(var(--valley-height) * -0.32)) rotate(4deg)
+      scale(1.08);
+  }
+  24% {
+    transform: translate(18vw, calc(var(--valley-height) * -0.51)) rotate(12deg);
+  }
+  34% {
+    transform: translate(30vw, calc(var(--valley-height) * -0.43)) rotate(16deg)
+      scale(0.86);
+  }
+  45% {
+    transform: translate(42vw, calc(var(--valley-height) * -0.56)) rotate(8deg)
+      scale(0.58);
+    opacity: 1;
+  }
+  54%,
+  55% {
+    transform: translate(54vw, calc(var(--valley-height) * -0.5)) scale(0.16);
+    opacity: 0;
+  }
+  56%,
+  65% {
+    transform: translate(57vw, calc(var(--valley-height) * -0.64))
+      scale(-0.23, 0.23);
+    opacity: 0;
+  }
+  76% {
+    transform: translate(39vw, calc(var(--valley-height) * -0.54))
+      scale(-0.62, 0.62) rotate(12deg);
+    opacity: 1;
+  }
+  88% {
+    transform: translate(12vw, calc(var(--valley-height) * -0.41)) scale(-1, 1)
+      rotate(17deg);
+  }
+  95% {
+    animation-timing-function: step-end;
+    transform: translate(2vw, -25%) scale(-1, 1);
+  }
+  96% {
+    animation-timing-function: ease-out;
+    transform: translate(1vw, -17%);
+  }
+}
+@media (max-width: 740px) {
+  .homeward {
+    --valley-height: min(51.55vw, 52dvh);
+  }
+}
+@media (max-width: 520px) {
+  .homeward {
+    --valley-height: min(84vw, 43dvh);
+  }
+  .homeward:has(.postbox.dispatched[open]) .portrait {
+    width: 49%;
+  }
+  .folio .delivery-copy h2 {
+    font-size: clamp(42px, 11vw, 52px);
+  }
+  .wax {
+    width: 27%;
+  }
   .delivery-copy p {
     font-size: 16px;
   }
@@ -314,35 +486,30 @@
   .delivery-copy .post-actions {
     margin-top: 16px;
   }
-  .courier {
-    width: 24%;
-  }
-  .dusk-view {
-    background-position: 63% top;
-  }
-  .wax {
-    width: 27%;
-  }
 }
-@media (max-width: 360px) {
+@media (max-height: 500px) {
+  .homeward {
+    --valley-height: 48dvh;
+  }
+  .folio .delivery-copy h2 {
+    font-size: 34px;
+  }
+  .delivery-copy p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
   .delivery-copy .post-actions {
-    margin-top: 10px;
-    justify-content: center;
-    flex-direction: column-reverse;
+    margin-top: 8px;
   }
   .delivery-copy {
-    padding: 0 18px 14px;
+    padding: 4px 48px;
+    overflow: auto;
+    justify-content: safe center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dispatch {
-    transform: translateY(-25%);
-  }
-  .courier .downwing,
+  .dispatch,
   .post-replay {
     display: none;
-  }
-  .folded-sheet {
-    transform: translateY(50%) rotate(16deg) scale(0.11);
   }
 }

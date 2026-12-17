@@ -40,30 +40,6 @@ export function Flock({ dusk = false }: { dusk?: boolean }) {
   );
 }
 
-export function Blackbird() {
-  return (
-    <svg viewBox="0 0 38 36" shape-rendering="crispEdges" fill="#171326">
-      <path d="M37 20v3h-6v-1h-9v1H12v-1H8v-2H5v-6h2v-2h6v1h2v2h8v2h3v1h6v2Z" />
-      <path fill="#ed9346" d="M0 16h2v-1h3v3H0z" />
-      <path fill="#fff2b0" d="M8 14h2v2H8z" />
-      <path fill="#b46b47" d="M5 14h1v4H5zm2-2h6v1H7zm6 1h2v1h-2z" />
-      <path fill="#3c344a" d="M12 17h8v1h4v2h-8v-1h-4z" />
-      <g className="upwing">
-        <path d="M12 18v-6h2V8h2V5h3V2h5V1h8v2h-2v3h-3v3h-2v3h-3v3h-2v4z" />
-        <path
-          d="M12 15v-3h2V8h2V5h3V2h5V1h8v1h-7v1h-5v3h-3v3h-2v3h-2v3z"
-          fill="#b46b47"
-        />
-        <path d="M14 16v-3h2v-3h3V7h4v2h-2v3h-2v4z" fill="#413550" />
-      </g>
-      <g className="downwing">
-        <path d="M12 17h8v3h2v3h3v3h2v3h3v3h2v2h-8v-1h-5v-3h-3v-3h-2v-4h-2z" />
-        <path d="M13 18h5v2h1v3h2v3h-3v-1h-2v-3h-2z" fill="#40344c" />
-      </g>
-    </svg>
-  );
-}
-
 export function PerchedBird() {
   return (
     <svg className="perched" viewBox="0 0 25 19" shapeRendering="crispEdges">

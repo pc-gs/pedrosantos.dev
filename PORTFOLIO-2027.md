@@ -39,7 +39,7 @@ As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre
 
 Em [A note from Belmonte](http://127.0.0.1:3277/#about), “Email me” desenrola o pergaminho sobre a página. O [endereço direto](http://127.0.0.1:3277/contact) abre a mesma carta. O ícone ao lado de “Email me” e a opção “Copy email” copiam o endereço ou permitem selecioná-lo à mão. Esc fecha a carta e devolve o foco ao botão. O rascunho fica na página até ao envio ou até saíres dela.
 
-A [rota de envio](app/api/send-email/route.ts) usa o Resend e as [verificações do servidor](lib/letter-server.ts). O formulário só mostra a dobra, a cera e o voo quando o servidor confirma que o Resend aceitou a mensagem. “Replay flight” repete a animação sem reenviar a carta. Com movimento reduzido, o melro aparece com a carta no bico numa imagem fixa.
+A [rota de envio](app/api/send-email/route.ts) usa o Resend e as [verificações do servidor](lib/letter-server.ts). O formulário só mostra a dobra, a cera e o voo quando o servidor confirma que o Resend aceitou a mensagem. O pergaminho selado chega ao bico do próprio melro do [retrato](app/2027/perch.tsx). Ele cruza o vale e regressa ao ombro sem a carta. “Replay flight” repete a animação sem reenviar a carta. Com movimento reduzido, o melro aparece com a carta no bico numa imagem fixa.
 
 A versão postal está guardada na branch `codex/belmonte-carta` (commit `fe6abfa`). A versão medieval vive em `codex/belmonte-pergaminho`. Para comparar, abre cada versão numa worktree e usa portas diferentes. Com credenciais reais, o botão “Send letter” envia email. Para testar sem entregas, define `RESEND_BASE_URL` para um servidor local que simule `POST /emails` e usa uma `RESEND_API_KEY` fictícia.
 

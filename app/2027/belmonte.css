@@ -748,28 +748,6 @@
   bottom: 30%;
   animation-delay: -3.2s;
 }
-@keyframes upstroke {
-  0% {
-    opacity: 1;
-  }
-  38%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes downstroke {
-  0%,
-  54% {
-    opacity: 0;
-  }
-  55% {
-    opacity: 1;
-  }
-  90%,
-  100% {
-    opacity: 0;
-  }
-}
 /* All positions follow the original 2172 × 724 sky, including its phone crop. */
 .wingbeat > path {
   animation: beat 0.92s steps(1) infinite;

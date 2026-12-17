@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Melro } from "./melro";
 
 export function Perch({
   place,
+  children,
 }: {
   place: "shoulder" | "workshop" | "writing";
+  children?: ReactNode;
 }) {
   const button = useRef<HTMLButtonElement>(null);
   const [greeting, setGreeting] = useState(0);
@@ -36,6 +38,7 @@ export function Perch({
     return () => observer.disconnect();
   }, []);
 
+  const bird = <Melro key={greeting} speaking={greeting > 0} />;
   return (
     <button
       ref={button}
@@ -52,7 +55,14 @@ export function Perch({
         if (event.pointerType === "mouse") setGreeting((n) => n + 1);
       }}
     >
-      <Melro key={greeting} speaking={greeting > 0} />
+      {place === "shoulder" ? (
+        <span className="messenger">
+          {bird}
+          {children}
+        </span>
+      ) : (
+        bird
+      )}
     </button>
   );
 }

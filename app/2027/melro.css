@@ -82,12 +82,12 @@
   /* Hand over to the interactive perch only when the feet touch down. */
   .journey:is([data-state="resting"], [data-state="flying"])
     ~ main
-    .perch-shoulder {
+    .perch-shoulder:not(.carrying) {
     visibility: hidden;
   }
   .journey:is([data-state="resting"], [data-state="flying"])
     ~ main
-    .perch-shoulder
+    .perch-shoulder:not(.carrying)
     .melro
     :is(.post-wings, .post-beak) {
     animation: none;
