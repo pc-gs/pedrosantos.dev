@@ -95,14 +95,6 @@
   height: auto;
   display: block;
 }
-main:has(.homeward) + .meadow-footer {
-  background: #0b0f23;
-  position: relative;
-}
-main:has(.homeward) + .meadow-footer .measure {
-  padding-block: 14px 18px;
-  border: 0;
-}
 @media (min-width: 1650px) {
   .letter {
     padding-top: 2vw;
@@ -172,9 +164,6 @@ main:has(.homeward) + .meadow-footer .measure {
   .portrait {
     left: -3%;
     width: 43%;
-  }
-  main:has(.homeward) + .meadow-footer .measure {
-    padding-block: 10px 15px;
   }
   .letter > :is(h1, h2) {
     font-size: clamp(28px, 8.85vw, 38px);
@@ -254,9 +243,6 @@ main:has(.homeward) + .meadow-footer .measure {
       #000 83%
     );
   }
-}
-main:has(.homeward) + .meadow-footer .meadow {
-  display: none;
 }
 .nightfall::before,
 .nightfall::after {

@@ -22,7 +22,7 @@ export function Navigation({
 }: {
   edition: Edition;
   children?: React.ReactNode;
-  active?: "projects" | "writing" | "contact";
+  active?: "projects" | "writing" | "contact" | "not-found";
 }) {
   return (
     <header className="folio-top measure">
@@ -76,7 +76,7 @@ export function Navigation({
 export function BelmonteNav({
   active,
 }: {
-  active: "projects" | "writing" | "contact";
+  active: "projects" | "writing" | "contact" | "not-found";
 }) {
   return (
     <Navigation edition="belmonte" active={active}>
@@ -91,7 +91,7 @@ export function BelmonteNav({
 export function Colophon({ edition }: { edition: Edition }) {
   if (edition === "belmonte")
     return (
-      <footer className="meadow-footer">
+      <footer className="belmonte-footer">
         <div className="measure">
           <nav aria-label="Footer">
             <Link href="/">{profile.name}</Link>
@@ -109,13 +109,6 @@ export function Colophon({ edition }: { edition: Edition }) {
           <a className="up" href="#top">
             Back to top <ArrowUp size={16} />
           </a>
-        </div>
-        <div className="meadow" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
         </div>
       </footer>
     );

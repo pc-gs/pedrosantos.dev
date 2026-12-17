@@ -676,45 +676,40 @@
 .home-name:hover {
   color: var(--accent);
 }
-.meadow-footer .measure,
-.meadow-footer :is(nav, .feeds, a) {
+.belmonte-footer .measure,
+.belmonte-footer :is(nav, .feeds, a) {
   display: flex;
   align-items: center;
 }
-.meadow-footer .measure {
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+.belmonte-footer {
+  position: relative;
+  background: #0b0f23;
+}
+.belmonte-footer .measure {
+  padding-block: 14px 18px;
   gap: 0 clamp(22px, 3vw, 46px);
   color: var(--secondary);
   font-size: 14px;
 }
-.meadow-footer :is(nav, .feeds) {
+.belmonte-footer :is(nav, .feeds) {
   gap: clamp(18px, 2vw, 30px);
 }
-.meadow-footer nav a:first-child {
+.belmonte-footer nav a:first-child {
   color: var(--ink);
   font-weight: 550;
 }
-.meadow-footer a {
+.belmonte-footer a {
   min-height: 44px;
   gap: 7px;
 }
-.meadow-footer .feeds {
+.belmonte-footer .feeds {
   margin-left: auto;
 }
-.meadow-footer a:hover {
+.belmonte-footer a:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.meadow {
-  position: relative;
-  overflow: hidden;
-  pointer-events: none;
-  height: 118px;
-  background: url("/2027/meadow.svg") center bottom / 1152px 144px repeat-x;
-}
-.meadow i,
 .road-lights i {
   position: absolute;
   background: #ffdf88;
@@ -724,26 +719,6 @@
   left: 8%;
   bottom: 64%;
   animation: firefly 6.4s ease-in-out infinite;
-}
-.meadow i:nth-child(2) {
-  left: 25%;
-  bottom: 50%;
-  animation-delay: -2.3s;
-}
-.meadow i:nth-child(3) {
-  left: 56%;
-  bottom: 68%;
-  animation-delay: -3.8s;
-}
-.meadow i:nth-child(4) {
-  left: 77%;
-  bottom: 62%;
-  animation-delay: -1s;
-}
-.meadow i:nth-child(5) {
-  left: 91%;
-  bottom: 76%;
-  animation-delay: -5.2s;
 }
 @keyframes firefly {
   0%,
@@ -815,40 +790,34 @@
   .belmonte > .folio-top .github-link {
     margin: 0;
   }
-  .meadow-footer .measure {
+  .belmonte-footer .measure {
     font-size: 13px;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 12px;
-    padding-top: 12px;
   }
-  .meadow-footer nav {
+  .belmonte-footer nav {
     width: 100%;
     gap: 16px;
   }
-  .meadow-footer nav a:first-child {
+  .belmonte-footer nav a:first-child {
     margin-right: auto;
   }
-  .meadow-footer .feeds {
+  .belmonte-footer .feeds {
     margin-left: 0;
     gap: 16px;
   }
-  .meadow {
-    height: 80px;
-    background-size: 768px 96px;
-    background-position: 72% bottom;
-  }
-  .meadow i,
   .road-lights i {
     width: 2px;
     height: 2px;
   }
-  .meadow i:nth-child(even) {
-    display: none;
+}
+@media (max-width: 520px) {
+  .belmonte-footer .measure {
+    padding-block: 10px 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .meadow i,
   .road-lights i {
     opacity: 0.55;
   }

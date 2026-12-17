@@ -1,0 +1,77 @@
+/* Keep the foreground props and the melro together in the mobile crop. */
+.desk-horizon {
+  overflow: clip;
+  background: linear-gradient(var(--paper) 60%, #0b0f23);
+}
+.desk-view {
+  position: relative;
+  left: 50%;
+  width: max(100%, min(870px, 210vw));
+  transform: translateX(-50%);
+  mask-image: linear-gradient(transparent, black 24% 89%, transparent);
+}
+.desk-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 740px) {
+  .desk-view.workshop {
+    transform: translateX(-57%);
+  }
+  .desk-view.writing {
+    transform: translateX(-47%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Registered to the light sources on each 2172 × 724 illustration. */
+  .desk-view::before {
+    content: "";
+    position: absolute;
+    width: 15%;
+    aspect-ratio: 1;
+    left: 52.45%;
+    top: 62.5%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(#ffbd45a8, #ff87052e 42%, transparent 68%);
+    mix-blend-mode: screen;
+    animation: lamplight 3.2s steps(6) infinite;
+  }
+  .desk-view.workshop::before {
+    left: 67.5%;
+    top: 55%;
+    animation-duration: 6s;
+  }
+  .desk-view.workshop::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 60.5%;
+    width: 0.93%;
+    height: 0.9%;
+    background: #191925;
+    animation: crt-blink 1.15s steps(1) infinite;
+  }
+}
+@keyframes crt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes lamplight {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  31%,
+  44% {
+    opacity: 0.62;
+  }
+  37%,
+  70% {
+    opacity: 0.35;
+  }
+  83% {
+    opacity: 0.75;
+  }
+}

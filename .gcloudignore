@@ -13,6 +13,8 @@ review/
 
 .env*
 *.tsbuildinfo
+prototipos/
+prototipos-2027/
 # Unselected design studies, including the original photo
 public/2027/pedro.jpg
 public/2027/pedro-ink.webp

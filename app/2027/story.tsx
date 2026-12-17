@@ -1,3 +1,4 @@
+import { Desk } from "./desk";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -219,6 +220,7 @@ export function Story(path: Path) {
           )}
         </nav>
       </main>
+      {edition === "belmonte" && <Desk projects={projects} />}
     </>
   );
 }

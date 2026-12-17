@@ -1,3 +1,4 @@
+import { Desk } from "./desk";
 import Link from "next/link";
 
 import { ArrowRight, ArrowUpRight, Github, Globe } from "lucide-react";
@@ -113,6 +114,7 @@ export function Archive({ kind }: { kind: "projects" | "writing" }) {
           section={kind}
         />
       </main>
+      <Desk projects={projects} />
     </>
   );
 }
