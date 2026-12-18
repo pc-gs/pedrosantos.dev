@@ -1,12 +1,13 @@
+import { siteDescription, siteUrl } from "./metadata";
+
 export function generatePersonStructuredData() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Pedro Santos",
     jobTitle: "Software Engineer",
-    description:
-      "Software engineer shipping production React and Next.js by day, building Melro.io on the side. Open to full-time and contract work.",
-    url: "https://pedrosantos.dev",
+    description: siteDescription,
+    url: siteUrl,
     sameAs: [
       "https://github.com/pc-gs",
       "https://linkedin.com/in/pedro-santos",
@@ -45,9 +46,8 @@ export function generateWebSiteStructuredData() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "pedrosantos.dev",
-    url: "https://pedrosantos.dev",
-    description:
-      "Software engineer shipping production React and Next.js by day, building Melro.io on the side. Open to full-time and contract work.",
+    url: siteUrl,
+    description: siteDescription,
     author: {
       "@type": "Person",
       name: "Pedro Santos",
@@ -88,12 +88,12 @@ export function generateArticleStructuredData({
     author: {
       "@type": "Person",
       name: "Pedro Santos",
-      url: "https://pedrosantos.dev/about",
+      url: `${siteUrl}/#about`,
     },
     publisher: {
       "@type": "Person",
       name: "Pedro Santos",
-      url: "https://pedrosantos.dev",
+      url: siteUrl,
     },
     ...(tags && tags.length > 0 ? { keywords: tags.join(", ") } : {}),
     ...(section ? { isPartOf: { "@type": "CollectionPage", name: section } } : {}),
@@ -132,7 +132,7 @@ export function generateCollectionStructuredData({
     name,
     description,
     url,
-    isPartOf: { "@type": "WebSite", name: "pedrosantos.dev", url: "https://pedrosantos.dev" },
+    isPartOf: { "@type": "WebSite", name: "pedrosantos.dev", url: siteUrl },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: items.length,

@@ -2,14 +2,13 @@
 
 import {
   Fragment,
-  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
 } from "react";
-import { Mail, RotateCcw, X } from "lucide-react";
+import { RotateCcw, X } from "lucide-react";
 import { CopyAction } from "@/app/2027/copy-action";
 import { Letterhead, Quill, PaperRoll, SealedLetter } from "./LetterArt";
 import { letterSchema } from "@/lib/letter";
@@ -103,21 +102,27 @@ function Delivery({ close }: { close: () => void }) {
   );
 }
 
+export type LetterStatus = "idle" | "sending" | "sent";
+
 export function ContactForm({
   email,
-  autoOpen = false,
+  opened,
+  status,
+  setStatus,
+  onClose,
 }: {
   email: string;
-  autoOpen?: boolean;
+  opened: boolean;
+  status: LetterStatus;
+  setStatus: (status: LetterStatus) => void;
+  onClose: () => void;
 }) {
+  const busy = status === "sending";
+  const sent = status === "sent";
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const ticket = useRef<ReturnType<typeof stamp> | null>(null);
   const sending = useRef(false);
-  const [busy, setBusy] = useState(false);
-  const [opened, setOpened] = useState(false);
-  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const errorNotice = useRef<HTMLParagraphElement>(null);
 
@@ -136,28 +141,23 @@ export function ContactForm({
     return job;
   }
 
-  const open = useCallback(() => {
-    if (!dialog.current || dialog.current.open) return;
+  useEffect(() => {
+    if (!opened || !dialog.current || dialog.current.open) return;
     if (!ticket.current) getStamp();
     dialog.current.showModal();
-    setOpened(true);
     if (
       !dialog.current.classList.contains("dispatched") &&
       window.matchMedia("(pointer:fine)").matches
     ) {
       form.current?.querySelector("textarea")?.focus({ preventScroll: true });
     }
-  }, []);
-  useEffect(() => {
-    if (autoOpen) open();
-  }, [autoOpen, open]);
+  }, [opened]);
 
   function close() {
     dialog.current?.close();
-    setOpened(false);
-    trigger.current?.focus({ preventScroll: true });
+    onClose();
     if (sent) {
-      setSent(false);
+      setStatus("idle");
       ticket.current = null;
     }
   }
@@ -181,7 +181,8 @@ export function ContactForm({
     }
     setError("");
     sending.current = true;
-    setBusy(true);
+    setStatus("sending");
+    let accepted = false;
     try {
       let mark = await (ticket.current ?? getStamp());
       if (Date.now() >= mark.expires) mark = await getStamp();
@@ -208,7 +209,7 @@ export function ContactForm({
         );
         return;
       }
-      setSent(true);
+      accepted = true;
       form.current?.reset();
       if (dialog.current) dialog.current.scrollTop = 0;
     } catch (reason) {
@@ -222,124 +223,108 @@ export function ContactForm({
       );
     } finally {
       sending.current = false;
-      setBusy(false);
+      setStatus(accepted ? "sent" : "idle");
     }
   }
   return (
-    <>
-      <div className="email-contact">
-        <button
-          className="post-open"
-          ref={trigger}
-          type="button"
-          onClick={open}
-          aria-haspopup="dialog"
-        >
-          <Mail size={18} aria-hidden="true" />{" "}
-          {sent ? "Letter sent!" : busy ? "Sending…" : "Email me"}
-        </button>
-        <CopyAction email={email} />
-        <noscript>{email}</noscript>
-      </div>
-      <dialog
-        className={sent ? "postbox dispatched" : "postbox"}
-        aria-labelledby="post-title"
-        ref={dialog}
-        onCancel={(event) => {
-          event.preventDefault();
-          close();
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close();
-        }}
+    <dialog
+      className={sent ? "postbox dispatched" : "postbox"}
+      aria-labelledby="post-title"
+      ref={dialog}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <button
+        type="button"
+        className="post-close"
+        aria-label="Close letter"
+        onClick={close}
       >
-        <button
-          type="button"
-          className="post-close"
-          aria-label="Close letter"
-          onClick={close}
-        >
-          <X size={21} aria-hidden="true" />
-        </button>
-        <div className="scroll-frame">
-          <div className="writing-scroll" inert={sent}>
-            <PaperRoll edge="upper" />
-            <PaperRoll edge="lower" />
-            <form
-              className="stationery"
-              ref={form}
-              onSubmit={submit}
-              aria-busy={busy}
-              onInput={() => {
-                if (error) setError("");
-              }}
-            >
-              <Letterhead active={!sent} />
-              <textarea
-                id="letter-body"
-                rows={5}
-                name="message"
-                aria-label="Your message"
-                minLength={10}
-                maxLength={5000}
-                required
-                placeholder="I wish there were a button for…"
-                readOnly={busy}
-              />
-              <div className="signature">
-                <label>
-                  Your name
-                  <input
-                    name="name"
-                    autoComplete="name"
-                    required
-                    minLength={2}
-                    maxLength={100}
-                    readOnly={busy}
-                  />
-                </label>
-                <label>
-                  Your email
-                  <input
-                    name="email"
-                    autoComplete="email"
-                    type="email"
-                    maxLength={254}
-                    required
-                    readOnly={busy}
-                  />
-                </label>
-              </div>
-              <label className="post-trap" aria-hidden="true">
-                Website
+        <X size={21} aria-hidden="true" />
+      </button>
+      <div className="scroll-frame">
+        <div className="writing-scroll" inert={sent}>
+          <PaperRoll edge="upper" />
+          <PaperRoll edge="lower" />
+          <form
+            className="stationery"
+            ref={form}
+            onSubmit={submit}
+            aria-busy={busy}
+            onInput={() => {
+              if (error) setError("");
+            }}
+          >
+            <Letterhead active={!sent} />
+            <textarea
+              id="letter-body"
+              rows={5}
+              name="message"
+              aria-label="Your message"
+              minLength={10}
+              maxLength={5000}
+              required
+              placeholder="I wish there were a button for…"
+              readOnly={busy}
+            />
+            <div className="signature">
+              <label>
+                Your name
                 <input
-                  name="website"
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  readOnly={busy}
                 />
               </label>
-              {error && (
-                <p className="post-error" ref={errorNotice} role="alert">
-                  {error}
-                </p>
-              )}
-              <div className="post-actions">
-                <CopyAction email={email} showLabel />
-                <button
-                  type="submit"
-                  className="post-send"
-                  aria-disabled={busy}
-                  aria-live="polite"
-                >
-                  <Quill /> {busy ? "Sending…" : "Send letter"}
-                </button>
-              </div>
-            </form>
-          </div>
-          {sent && opened && <Delivery close={close} />}
+              <label>
+                Your email
+                <input
+                  name="email"
+                  autoComplete="email"
+                  type="email"
+                  maxLength={254}
+                  required
+                  readOnly={busy}
+                />
+              </label>
+            </div>
+            <label className="post-trap" aria-hidden="true">
+              Website
+              <input
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </label>
+            {error && (
+              <p className="post-error" ref={errorNotice} role="alert">
+                {error}
+              </p>
+            )}
+            <div className="post-actions">
+              <CopyAction email={email} showLabel />
+              <button
+                type="submit"
+                className="post-send"
+                aria-disabled={busy}
+                aria-live="polite"
+              >
+                <Quill /> {busy ? "Sending…" : "Send letter"}
+              </button>
+            </div>
+          </form>
         </div>
-      </dialog>
-    </>
+        {sent && opened && <Delivery close={close} />}
+      </div>
+    </dialog>
   );
 }

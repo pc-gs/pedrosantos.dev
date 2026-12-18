@@ -1,12 +1,5 @@
 /* Keep the paper in place to fold it, then reveal the existing valley and portrait
    below the transparent dialog. The original .vista still reserves its space. */
-.messenger {
-  display: block;
-  position: relative;
-}
-.rolled-letter {
-  display: none;
-}
 /* The confirmation covers the viewport, including the reserved scrollbar gutter. */
 html:has(.postbox.dispatched[open]) {
   scrollbar-gutter: auto;

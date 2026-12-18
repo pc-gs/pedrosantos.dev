@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  Geist,
-  JetBrains_Mono,
-} from "next/font/google";
+import { siteTitle, siteUrl, siteDescription } from "@/lib/metadata";
+import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -31,11 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Pedro Santos — Software Engineer & founder of Melro.io",
+    default: siteTitle,
     template: "%s — Pedro Santos",
   },
-  description:
-    "Software engineer from Belmonte, Portugal. I make software, break it, fix it, and learn something along the way: production React and Next.js by day, Melro.io on the side. Open to full-time and contract work.",
+  description: siteDescription,
   keywords: [
     "Pedro Santos",
     "Software Engineer",
@@ -56,32 +52,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Pedro Santos" }],
   creator: "Pedro Santos",
   publisher: "Pedro Santos",
-  metadataBase: new URL("https://pedrosantos.dev"),
-  alternates: {
-    canonical: "/",
-    types: {
-      "application/rss+xml": [
-        { url: "/rss.xml", title: "Pedro Santos — Writing" },
-        { url: "/log/feed.xml", title: "Pedro Santos — The log" },
-      ],
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://pedrosantos.dev",
-    siteName: "pedrosantos.dev",
-    title: "Pedro Santos — Software Engineer & founder of Melro.io",
-    description:
-      "Software engineer from Belmonte, Portugal: production React and Next.js by day, Melro.io on the side. I make software, break it, fix it, and learn something along the way.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pedro Santos — Software Engineer & founder of Melro.io",
-    description:
-      "I make software, break it, fix it, and learn something along the way: production React and Next.js by day, Melro.io on the side.",
-    creator: "@pcgs_tsx",
-  },
+  metadataBase: new URL(siteUrl),
   robots: {
     index: true,
     follow: true,

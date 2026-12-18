@@ -1067,3 +1067,31 @@
     display: none;
   }
 }
+
+.post-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: inherit;
+  gap: 6px;
+}
+.post-open:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 375px) {
+  .post-open {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .post-open svg {
+    width: 14px;
+  }
+}
+@media (scripting: none) {
+  .post-open {
+    display: none;
+  }
+}

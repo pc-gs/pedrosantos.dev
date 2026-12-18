@@ -3,24 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { renderMarkdown } from "@/lib/markdown";
 import type { Project } from "@/lib/types";
-import {
-  getWriting,
-  belmonteWork,
-  work,
-  dateLabel,
-  type Edition,
-  type Entry,
-} from "./data";
+import { getWriting, belmonteWork, work, dateLabel, type Entry } from "./data";
 import { AppIcon, BelmonteNav } from "./shared";
 import { CopyAction } from "./copy-action";
 import { MiraDemo } from "./mira-demo";
 import "./reader.css";
 
-type Path = { edition: Edition; kind: string; slug: string };
-export function findItem({ kind, slug }: Path, writing = getWriting()) {
+type Path = { kind: "work" | Entry["kind"]; slug: string };
+function findItem({ kind, slug }: Path, writing: Entry[]) {
   const item =
     kind === "work"
       ? work.find((p) => p.slug === slug)
@@ -29,13 +22,7 @@ export function findItem({ kind, slug }: Path, writing = getWriting()) {
   return item;
 }
 
-function CaseStudy({
-  project,
-  edition,
-}: {
-  project: Project;
-  edition: Edition;
-}) {
+function CaseStudy({ project }: { project: Project }) {
   const { caseStudy, stack, links, title, slug, period } = project;
   return (
     <>
@@ -43,7 +30,7 @@ function CaseStudy({
         <span>
           {period} · {stack.join(" / ")}
         </span>
-        {edition === "belmonte" && <CopyAction />}
+        <CopyAction />
       </div>
       <div className="project-title">
         <AppIcon slug={slug} />
@@ -51,7 +38,7 @@ function CaseStudy({
       </div>
       <p className="lead">{project.summary}</p>
       <div className="repo-links">
-        {edition === "belmonte" && slug === "mira" && (
+        {slug === "mira" && (
           <a className="repo" href="#demo">
             Try the demo <ArrowRight size={17} />
           </a>
@@ -94,21 +81,20 @@ function CaseStudy({
           ),
         )}
       </div>
-      {edition === "belmonte" && slug === "mira" && <MiraDemo />}
+      {slug === "mira" && <MiraDemo />}
     </>
   );
 }
 
-function Piece({ item, home }: { item: Entry; home: string }) {
+function Piece({ item }: { item: Entry }) {
+  const body = item.body.replaceAll(
+    'href="/log"',
+    'href="/writing?filter=log"',
+  );
   const assisted = item.kind === "blog" ? item.coWritten : item.aiAssisted;
   const notes = item.kind === "blog" ? item.process : undefined;
   const prompts =
     item.kind === "log" && item.prompt ? [item.prompt] : notes?.prompts;
-  const notesLink =
-    home === "" ? home + "/writing?filter=log" : home + "#writing";
-  const body = item.body
-    .replaceAll('href="/log"', `href="${notesLink}"`)
-    .replaceAll('href="/contact"', `href="/contact"`);
   return (
     <>
       <div className="story-label">
@@ -116,7 +102,7 @@ function Piece({ item, home }: { item: Entry; home: string }) {
           <time dateTime={item.date}>{dateLabel(item.date)}</time> ·{" "}
           {item.readingTime} {item.draft && " · Draft"}
         </span>
-        {home === "" && <CopyAction />}
+        <CopyAction />
       </div>
       <h1>{item.title}</h1>
       <div className="reader-body" dangerouslySetInnerHTML={{ __html: body }} />
@@ -138,14 +124,11 @@ function Piece({ item, home }: { item: Entry; home: string }) {
 }
 
 export function Story(path: Path) {
-  const { edition, kind, slug } = path;
+  const { kind, slug } = path;
   const writing = getWriting();
   const item = findItem(path, writing);
-  const home = edition === "belmonte" ? "" : "/2027/" + edition;
   const projects = kind === "work";
-  const back = home + (projects ? "#projects" : "#writing");
-  const projectList = edition === "belmonte" ? belmonteWork : work;
-  const list = projects ? projectList : writing;
+  const list = projects ? belmonteWork : writing;
   const next =
     list[
       (list.findIndex(
@@ -155,7 +138,7 @@ export function Story(path: Path) {
         list.length
     ];
   const nextLink =
-    next && `${home}/${"kind" in next ? next.kind : "work"}/${next.slug}`;
+    next && `/${"kind" in next ? next.kind : "work"}/${next.slug}`;
   const relatedPosts = projects
     ? writing.filter((post) => post.project === slug)
     : [];
@@ -165,33 +148,21 @@ export function Story(path: Path) {
       : undefined;
   return (
     <>
-      {edition === "belmonte" ? (
-        <>
-          <BelmonteNav active={projects ? "projects" : "writing"} />
-          <div className="reading-progress" aria-hidden="true" />
-        </>
-      ) : (
-        <nav className="reader-nav measure" aria-label="Portfolio">
-          <Link href={back}>
-            <ArrowLeft size={17} />
-            {projects ? "Projects" : "Writing"}
-          </Link>
-          <Link href={home}>Pedro Santos</Link>
-        </nav>
-      )}
+      <BelmonteNav active={projects ? "projects" : "writing"} />
+      <div className="reading-progress" aria-hidden="true" />
       <main className="reading measure" id="content">
         <article>
           {"caseStudy" in item ? (
-            <CaseStudy project={item} edition={edition} />
+            <CaseStudy project={item} />
           ) : (
-            <Piece item={item} home={home} />
+            <Piece item={item} />
           )}
         </article>
         <nav className="related" aria-label="Read next">
           {relatedPosts.map((entry) => (
             <Link
               key={entry.kind + entry.slug}
-              href={home + "/" + entry.kind + "/" + entry.slug}
+              href={"/" + entry.kind + "/" + entry.slug}
             >
               <span>
                 {entry.title}
@@ -201,7 +172,7 @@ export function Story(path: Path) {
             </Link>
           ))}
           {relatedProject && (
-            <Link href={home + "/work/" + relatedProject.slug}>
+            <Link href={"/work/" + relatedProject.slug}>
               Explore {relatedProject.title}
               <ArrowRight />
             </Link>
@@ -212,15 +183,13 @@ export function Story(path: Path) {
               <ArrowRight />
             </Link>
           )}
-          {edition === "belmonte" && (
-            <Link href={projects ? "/work" : home + "/writing"}>
-              {projects ? "All projects" : "All writing"}
-              <ArrowRight />
-            </Link>
-          )}
+          <Link href={projects ? "/work" : "/writing"}>
+            {projects ? "All projects" : "All writing"}
+            <ArrowRight />
+          </Link>
         </nav>
       </main>
-      {edition === "belmonte" && <Desk projects={projects} />}
+      <Desk projects={projects} />
     </>
   );
 }

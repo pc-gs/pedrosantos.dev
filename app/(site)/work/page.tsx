@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
+import { siteImage, pageMetadata } from "@/lib/metadata";
 import { Archive } from "@/app/2027/archive";
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  image: siteImage,
+  path: "/work",
   title: "Projects",
-  alternates: { canonical: "/work" },
-};
+  description:
+    "Explore what I’m building at Melro.io, from Mira to past experiments, and the code behind each project.",
+});
+
 export default function Page() {
   return <Archive kind="projects" />;
 }

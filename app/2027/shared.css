@@ -1,5 +1,4 @@
-.folio,
-.chooser {
+.folio {
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
@@ -19,8 +18,7 @@
   width: min(calc(100% - var(--gutter) * 2), var(--measure));
   margin-inline: auto;
 }
-.folio *:focus-visible,
-.chooser a:focus-visible {
+.folio *:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -36,11 +34,8 @@
 .folio-top,
 .folio-top nav,
 .folio-top a,
-.colophon,
-.colophon a,
 .connections,
 .connections a,
-.full-link,
 .text-action {
   display: flex;
   align-items: center;
@@ -57,18 +52,14 @@
 }
 .folio-top a,
 .connections a,
-.colophon a,
-.text-action,
-.full-link {
+.text-action {
   min-height: 44px;
   gap: 7px;
   width: fit-content;
 }
 .folio-top nav a:hover,
 .folio-top a.github-link:hover,
-.colophon a:hover,
 .connections a:hover,
-.full-link:hover,
 .text-action:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -97,38 +88,11 @@
   align-items: center;
   margin-bottom: 20px;
 }
-.folio .text-action,
-.folio .full-link {
+.folio .text-action {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.2;
 }
-.biography {
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: clamp(110px, 11vw, 136px) minmax(0, 57ch);
-  justify-content: center;
-  align-items: center;
-  column-gap: clamp(28px, 3.5vw, 54px);
-  padding-block: clamp(30px, 3.2vw, 50px);
-}
-.biography img {
-  grid-row: 1/4;
-  width: 100%;
-  aspect-ratio: 1;
-}
-.studio .biography img {
-  width: 85%;
-  border-radius: 50%;
-}
-.biography p {
-  margin-top: 7px;
-  font-size: 17px;
-  line-height: 1.53;
-  color: var(--secondary);
-  text-wrap: pretty;
-}
-.biography p a,
 .reading p a {
   color: var(--ink);
   text-decoration: underline;
@@ -140,21 +104,6 @@
   margin-top: 8px;
   font-size: 15px;
   font-weight: 550;
-}
-.colophon {
-  border-top: 1px solid var(--line);
-  gap: 0 24px;
-  padding: 24px 0 34px;
-  font: 14px var(--text);
-  color: var(--secondary);
-  flex-wrap: wrap;
-}
-.colophon .compare {
-  margin-left: auto;
-}
-.colophon a:last-child {
-  justify-content: center;
-  width: 44px;
 }
 @media (max-width: 700px) {
   .folio-top {
@@ -173,20 +122,6 @@
   .github-link svg:last-child {
     display: none;
   }
-  .biography {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 6px 20px;
-  }
-  .biography img {
-    grid-row: auto;
-  }
-  .biography p,
-  .biography .connections {
-    grid-column: 1/-1;
-  }
-  .biography p {
-    font-size: 16px;
-  }
   .connections {
     gap: 0 18px;
     margin-top: 2px;
@@ -195,24 +130,8 @@
   .connections a {
     gap: 4px;
   }
-  .colophon {
-    gap: 0 18px;
-    font-size: 13px;
-  }
-  .colophon a:first-child {
-    width: 100%;
-  }
 }
 @media (max-width: 480px) {
-  .colophon .compare {
-    margin: 0;
-  }
-  .colophon {
-    gap: 0 12px;
-  }
-  .colophon a:last-child {
-    margin-left: auto;
-  }
   .folio-top nav {
     gap: 14px;
   }
@@ -227,8 +146,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .folio *,
-  .chooser * {
+  .folio * {
     animation: none !important;
     transition: none !important;
   }

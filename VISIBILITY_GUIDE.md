@@ -85,10 +85,10 @@
   - Blog preview section
   - More detailed project descriptions
   - Testimonials (if available)
-- [ ] Create dedicated pages:
-  - `/projects` - Detailed project case studies
-  - `/blog` - Technical articles
-  - `/about` - Extended bio with more keywords
+- [ ] Review public pages:
+  - `/work` - Project case studies
+  - `/writing` - Essays and notes
+  - `/#about` - About and contact on the home page
 
 ### 9. **Performance & Core Web Vitals** (Priority: MEDIUM)
 

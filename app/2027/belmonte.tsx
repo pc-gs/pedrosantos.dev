@@ -1,5 +1,5 @@
 import "./evening.css";
-import { ContactForm } from "@/components/sections/contact/ContactForm";
+import { EmailMe } from "@/components/sections/contact/EmailMe";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -60,7 +60,7 @@ export function Belmonte() {
           />
           <WindFarm />
         </div>
-        <Navigation edition="belmonte" />
+        <Navigation />
         <div className="intro measure">
           <h1 aria-label="Hi, I’m Pedro Santos.">
             <span>Hi,</span> <span>I’m</span>{" "}
@@ -177,7 +177,7 @@ export function Letter({ standalone = false }: { standalone?: boolean }) {
           software studio Amanda and I run here in Belmonte.
         </p>
         <Connections>
-          <ContactForm email={profile.email} autoOpen={standalone} />
+          <EmailMe email={profile.email} autoOpen={standalone} />
         </Connections>
       </div>
       <Evening />

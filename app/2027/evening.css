@@ -376,3 +376,11 @@
     display: none;
   }
 }
+
+.messenger {
+  display: block;
+  position: relative;
+}
+.rolled-letter {
+  display: none;
+}

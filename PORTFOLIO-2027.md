@@ -1,35 +1,27 @@
 # Portfólio 2027
 
-Belmonte é a versão escolhida para a página inicial. Em produção, os projetos estão em `/work`, os textos em `/writing` e a carta em `/contact`. As propostas alternativas e a comparação em português estão disponíveis em desenvolvimento.
-
-Para voltar a abrir a prévia nesta worktree, com a porta 3277 livre, usa os comandos abaixo.
+Belmonte é a página inicial em `/`. O link About aponta para `/#about`. Para abrir a versão atual localmente, executa estes comandos na `main`.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev --hostname 127.0.0.1 --port 3277
 ```
 
-[Comparar as versões](http://127.0.0.1:3277/2027) · [Belmonte](http://127.0.0.1:3277/2027/belmonte) · [Studio](http://127.0.0.1:3277/2027/studio) · [Journal](http://127.0.0.1:3277/2027/journal)
+## Recuperar os protótipos
 
-| Versão | O que experimentar | O que privilegia |
-| --- | --- | --- |
-| Belmonte | Pesquisa projetos pela tecnologia e filtra artigos e notas. Experimenta a demonstração do Mira. | Identidade pessoal e acesso rápido ao conteúdo recente |
-| Studio | Ativa a caneta ou o marcador e desenha no título. Experimenta desfazer, limpar e voltar ao cursor. | Uma amostra da interação do Mira e acesso direto ao código |
-| Journal | Alterna entre notas e artigos, abre um texto e segue para a leitura seguinte. | Escrita técnica e consulta do arquivo |
+A branch local `codex/arquivo-prototipos-2027` (commit `e1652e7`) guarda as versões Belmonte, Studio e Journal, as duas paisagens e os 15 estudos HTML em `prototipos/` e `prototipos-2027/`. Nessa branch, corre o servidor de desenvolvimento e abre `/2027` ou `/2027/paisagem`. Na `main`, a pasta `app/2027/` contém apenas componentes e estilos de Belmonte.
 
 ## Belmonte
 
-[Comparar as duas paisagens](http://127.0.0.1:3277/2027/paisagem) permite ver as capas em paralelo ou sobrepô-las e arrastar a divisória. Cada legenda abre a ilustração no tamanho original. O commit local `1666fec` guarda as três propostas iniciais completas.
+A [capa original](public/2027/belmonte.webp) conserva o rio e a bandeira vermelha. É uma interpretação em pixel art da vila.
 
-A capa em uso é a primeira, com o rio e a bandeira vermelha. A imagem continua em [belmonte.webp](public/2027/belmonte.webp). A [alternativa](public/2027/belmonte-serra.webp) mantém a luz do entardecer e a escala do casario. As fotografias, o vídeo de drone e a [Melro](https://melro.io/#about) serviram de referência para os campos e a muralha de pedra sem bandeiras. A fachada branca voltada para a Covilhã fica fora do enquadramento. A vista é uma interpretação em pixel art.
-
-[Projetos](http://127.0.0.1:3277/2027/belmonte/projects) e [textos](http://127.0.0.1:3277/2027/belmonte/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. Prime `/` para pesquisar e Esc para limpar a pesquisa. As páginas individuais de Belmonte têm a opção “Copy link”.
+[Projetos](http://127.0.0.1:3277/work) e [textos](http://127.0.0.1:3277/writing) têm listas próprias. Os parâmetros `q` e `filter` permitem partilhar pesquisas. Prime `/` para pesquisar e Esc para limpar a pesquisa. As páginas individuais de Belmonte têm a opção “Copy link”.
 
 A capa de Belmonte mostra até dois projetos ativos, por ordem de prioridade. O campo `status: "ongoing"` em [content/projects.ts](content/projects.ts) identifica o trabalho atual. Hoje são Mira e Melro.io. Os projetos anteriores mantêm as páginas individuais e os links para o código. Quando só se conhece o ano de início, a página indica “Started in” sem atribuir uma data de fim.
 
 “Writing” dá prioridade às duas publicações técnicas mais recentes. Um artigo ou nota com a etiqueta `meta` aparece no arquivo completo, acessível em “All writing”. A demonstração vive no estudo de caso do Mira. A versão anterior com o mapa na capa ficou guardada no commit local `7904acb`.
 
-[Experimentar o Mira](http://127.0.0.1:3277/2027/belmonte/work/mira#demo) abre uma demonstração de desenho no navegador. Escolhe uma cor e traça o caminho da ponte ao castelo com o rato ou o dedo. Para voltar a deslocar a página sobre o mapa, escolhe a seta ou prime Esc. O desenho fica apenas na página e desaparece ao recarregar.
+[Experimentar o Mira](http://127.0.0.1:3277/work/mira#demo) abre uma demonstração de desenho no navegador. Escolhe uma cor e traça o caminho da ponte ao castelo com o rato ou o dedo. Para voltar a deslocar a página sobre o mapa, escolhe a seta ou prime Esc. O desenho fica apenas na página e desaparece ao recarregar.
 
 A abertura apresenta Pedro e Belmonte. A história do primeiro botão começa no suporte técnico e retoma a ideia no convite por email. O computador junto à introdução responde a um clique ou a Enter. O exemplo de aprendizagem com IA parte do [README do Mira](https://github.com/pc-gs/MIRA).
 
@@ -37,7 +29,7 @@ As eólicas, as nuvens, os pássaros e os reflexos do rio são camadas SVG sobre
 
 ### A carta para Belmonte
 
-Em [A note from Belmonte](http://127.0.0.1:3277/#about), “Email me” desenrola o pergaminho sobre a página. O [endereço direto](http://127.0.0.1:3277/contact) abre a mesma carta. O ícone ao lado de “Email me” e a opção “Copy email” copiam o endereço ou permitem selecioná-lo à mão. Esc fecha a carta e devolve o foco ao botão. O rascunho fica na página até ao envio ou até saíres dela.
+Em [A note from Belmonte](http://127.0.0.1:3277/#about), “Email me” carrega o formulário e desenrola o pergaminho sobre a página. O [endereço direto](http://127.0.0.1:3277/contact) abre a mesma carta. O ícone ao lado de “Email me” e a opção “Copy email” copiam o endereço ou permitem selecioná-lo à mão. Esc fecha a carta e devolve o foco ao botão. O rascunho fica na página até ao envio ou até saíres dela.
 
 A [rota de envio](app/api/send-email/route.ts) usa o Resend e as [verificações do servidor](lib/letter-server.ts). O formulário só mostra a dobra, a cera e o voo quando o servidor confirma que o Resend aceitou a mensagem. O pergaminho selado chega ao bico do próprio melro do [retrato](app/2027/perch.tsx). Ele cruza o vale e regressa ao ombro sem a carta. “Replay flight” repete a animação sem reenviar a carta. Com movimento reduzido, o melro aparece com a carta no bico numa imagem fixa.
 
@@ -47,21 +39,19 @@ A versão postal está guardada na branch `codex/belmonte-carta` (commit `fe6abf
 
 O desenho ao anoitecer inspira-se na [Torre de Centum Cellas](https://www.cm-belmonte.pt/diretorio/centro-interpretativo-centum-cellas/) e interpreta livremente a paisagem. As páginas de projetos e de leitura mostram outros pontos de vista da vila.
 
-O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, com o cabelo preso e o melro no ombro. Apenas a ilustração é distribuída com o site. O retrato a tinta azul do Journal parte da fotografia usada no Studio. A biografia fala de aplicações para várias plataformas. A descrição do Cordel distingue o trabalho em Tauri da [versão pública em Swift](https://github.com/pc-gs/Cordel) para macOS.
+O retrato em pixel art do Belmonte foi desenhado a partir das fotos de Pedro, com o cabelo preso e o melro no ombro. Apenas a ilustração é distribuída com o site.
 
 ## Publicar um projeto e contar a história
 
-1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. Usa `status: "ongoing"` para trabalho ativo em Belmonte. O Studio destaca os primeiros dois projetos com `featured: true`, mesmo que já tenham sido concluídos.
+1. Em [content/projects.ts](content/projects.ts), usa o Mira como modelo. Escolhe um `slug` estável e aponta o link de tipo `source` para o repositório específico. O campo `order` define a posição na lista. Usa `status: "ongoing"` para trabalho ativo em Belmonte.
 2. Faz a descrição responder a uma pergunta simples. O que consegue fazer alguém que abre a aplicação pela primeira vez? No estudo de caso, explica o problema, uma decisão técnica e o resultado que conseguiste observar.
 3. Para uma nota curta, cria um ficheiro em [content/log](content/log). Para um artigo, usa [content/blog](content/blog). O nome do ficheiro determina o endereço. Usa a data real, em formato `YYYY-MM-DD`, entre aspas. Inclui no texto uma ligação para o ficheiro ou exemplo que o leitor pode experimentar. Para associar o texto a um projeto, adiciona o respetivo slug no cabeçalho YAML, por exemplo `project: "mira"`. Isto liga as duas páginas e permite pesquisar pelo nome do projeto em “Writing”.
 4. Faz a revisão antes de remover `draft: true`. O [artigo sobre o Mira](content/blog/inside-mira.md) permanece um rascunho. As listas de [textos](app/2027/data.ts) excluem rascunhos, tal como o blog e o RSS em produção.
 5. Valida com `bun run typecheck`, `bun run lint` e `bun run build`. Os dados são locais e entram na compilação. Criar um repositório no GitHub por si só não altera o portfólio.
 
-## Antes de escolher uma versão para produção
+## Partilhas
 
-A rota `/` mantém o design anterior. As alterações aos conteúdos partilhados também aparecem no design anterior desta branch. As rotas de comparação têm `noindex` e não estão no sitemap. Continuam acessíveis pelo URL a quem tiver acesso ao servidor. Não as publiques com material confidencial.
-
-Ao promover uma versão, leva a capa e o leitor para as rotas públicas existentes, conserva os endereços de artigos e projetos, remove o seletor de propostas e revê os metadados. Confirma os dados de disponibilidade e contacto em [content/profile.ts](content/profile.ts).
+[Os metadados](lib/metadata.ts) mantêm o endereço canónico, os dois feeds e as prévias de cada página. Cada projeto, artigo e nota gera a sua própria [imagem de partilha](lib/og.tsx). A home, os arquivos e a página de contacto partilham a [imagem geral](app/opengraph-image.tsx).
 
 ## Referências e decisões
 

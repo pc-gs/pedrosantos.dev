@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import { siteImage, pageMetadata } from "@/lib/metadata";
 import { BelmonteNav } from "@/app/2027/shared";
 import { Letter } from "@/app/2027/belmonte";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  image: siteImage,
+  path: "/contact",
   title: "Contact",
   description: "Send Pedro Santos a letter in Belmonte, Portugal.",
-  alternates: { canonical: "/contact" },
-};
+});
+
 export default function Contact() {
   return (
     <>

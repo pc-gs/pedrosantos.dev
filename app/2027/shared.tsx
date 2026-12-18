@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Github,
   Rss,
-  Mail,
   Terminal,
   SquareDashedMousePointer,
   Sprout,
@@ -13,14 +12,12 @@ import {
 import Image from "next/image";
 import { PerchedBird } from "./blackbird";
 import { profile } from "@/content/profile";
-import { github, type Edition } from "./data";
+import { github } from "./data";
 
 export function Navigation({
-  edition,
   children,
   active,
 }: {
-  edition: Edition;
   children?: React.ReactNode;
   active?: "projects" | "writing" | "contact" | "not-found";
 }) {
@@ -28,7 +25,7 @@ export function Navigation({
     <header className="folio-top measure">
       {children}
       <nav aria-label="Main">
-        {edition === "belmonte" && active ? (
+        {active ? (
           <>
             <Link
               href="/work"
@@ -42,11 +39,6 @@ export function Navigation({
             >
               Writing
             </Link>
-          </>
-        ) : edition === "journal" ? (
-          <>
-            <a href="#writing">Writing</a>
-            <a href="#projects">Projects</a>
           </>
         ) : (
           <>
@@ -79,7 +71,7 @@ export function BelmonteNav({
   active: "projects" | "writing" | "contact" | "not-found";
 }) {
   return (
-    <Navigation edition="belmonte" active={active}>
+    <Navigation active={active}>
       <Link href="/" className="home-name" aria-label="Pedro Santos, home">
         <span>Pedro Santos</span>
         <span aria-hidden="true">PS.</span>
@@ -88,90 +80,35 @@ export function BelmonteNav({
   );
 }
 
-export function Colophon({ edition }: { edition: Edition }) {
-  if (edition === "belmonte")
-    return (
-      <footer className="belmonte-footer">
-        <div className="measure">
-          <nav aria-label="Footer">
-            <Link href="/">{profile.name}</Link>
-            <Link href="/work">Projects</Link>
-            <Link href="/writing">Writing</Link>
-          </nav>
-          <div className="feeds">
-            <a href="/rss.xml">
-              <Rss size={14} /> Essays
-            </a>
-            <a href="/log/feed.xml">
-              <Rss size={14} /> Notes
-            </a>
-          </div>
-          <a className="up" href="#top">
-            Back to top <ArrowUp size={16} />
+export function Colophon() {
+  return (
+    <footer className="belmonte-footer">
+      <div className="measure">
+        <nav aria-label="Footer">
+          <Link href="/">{profile.name}</Link>
+          <Link href="/work">Projects</Link>
+          <Link href="/writing">Writing</Link>
+        </nav>
+        <div className="feeds">
+          <a href="/rss.xml">
+            <Rss size={14} /> Essays
+          </a>
+          <a href="/log/feed.xml">
+            <Rss size={14} /> Notes
           </a>
         </div>
-      </footer>
-    );
-  return (
-    <footer className="measure colophon">
-      <Link href={`/2027/${edition}`}>{profile.name}</Link>
-      <a href="/rss.xml">
-        <Rss size={14} /> Essays
-      </a>
-      <a href="/log/feed.xml">
-        <Rss size={14} /> Notes
-      </a>
-      <Link href="/2027" className="compare">
-        Compare designs
-      </Link>
-      <a href="#top" aria-label="Back to top">
-        <ArrowUp size={18} />
-      </a>
+        <a className="up" href="#top">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </div>
     </footer>
   );
 }
 
-const portraits = {
-  journal: { src: "pedro-ink.webp", alt: "A blue ink portrait of Pedro" },
-  studio: { src: "pedro.jpg", alt: "Pedro Santos" },
-};
-
-export function About({ edition }: { edition: keyof typeof portraits }) {
-  const { src, alt } = portraits[edition];
-  return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="measure biography"
-    >
-      <Image
-        unoptimized
-        src={`/2027/${src}`}
-        alt={alt}
-        width={136}
-        height={136}
-      />
-      <h2 id="about-title">
-        {edition === "journal" ? "About the author" : "About me"}
-      </h2>
-      <p>
-        I started in tech support. Now I build apps for Windows, Linux and macOS
-        with Tauri. Amanda and I run <a href={profile.founded.url}>Melro.io</a>,
-        our independent software studio in Belmonte.
-      </p>
-      <Connections />
-    </section>
-  );
-}
-
-export function Connections({ children }: { children?: React.ReactNode }) {
+export function Connections({ children }: { children: React.ReactNode }) {
   return (
     <div className="connections">
-      {children ?? (
-        <Link href="/contact">
-          <Mail size={17} /> Email me
-        </Link>
-      )}
+      {children}
       {profile.socials
         .filter((s) => s.icon === "linkedin" || s.icon === "github")
         .map((s) => (

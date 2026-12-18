@@ -5,7 +5,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <BelmonteFrame>
       {children}
-      <Colophon edition="belmonte" />
+      <Colophon />
     </BelmonteFrame>
   );
 }

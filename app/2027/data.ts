@@ -3,9 +3,6 @@ import { getAllLogEntries } from "@/lib/log";
 import { getAllProjects } from "@/content/projects";
 import { profile } from "@/content/profile";
 
-export const editions = ["belmonte", "studio", "journal"] as const;
-export type Edition = (typeof editions)[number];
-
 export const github = profile.socials.find((s) => s.icon === "github")!.href;
 export const work = getAllProjects();
 // Keep the same reading order on the landing page, in the archive and in “Next project”.
@@ -27,22 +24,4 @@ export function getWriting() {
 }
 
 export type Entry = ReturnType<typeof getWriting>[number];
-export type Preview = Pick<
-  Entry,
-  "kind" | "slug" | "title" | "date" | "readingTime" | "description"
->;
-
-export function getPreviews(): Preview[] {
-  return getWriting().map(
-    ({ kind, slug, title, date, readingTime, description }) => ({
-      kind,
-      slug,
-      title,
-      date,
-      readingTime,
-      description,
-    }),
-  );
-}
-
 export { dateLabel } from "./dates";

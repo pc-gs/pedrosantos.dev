@@ -1,3 +1,4 @@
+import { pageMetadata, siteUrl } from "@/lib/metadata";
 import { Story } from "@/app/2027/story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,8 +8,6 @@ import {
   generateArticleStructuredData,
   generateBreadcrumbStructuredData,
 } from "@/lib/structured-data";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pedrosantos.dev";
 
 export const dynamicParams = false;
 
@@ -23,19 +22,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const entry = getLogEntryBySlug(slug);
-  if (!entry) return {};
-  return {
+  if (!entry) notFound();
+  return pageMetadata({
+    path: `/log/${entry.slug}`,
     title: entry.title,
-    description: entry.description || undefined,
-    alternates: { canonical: `/log/${entry.slug}` },
-    openGraph: {
-      title: entry.title,
-      description: entry.description || undefined,
-      type: "article",
-      publishedTime: entry.date,
-      tags: entry.tags,
-    },
-  };
+    description: entry.description || entry.title,
+    article: entry,
+  });
 }
 
 export default async function LogEntryPage({
@@ -49,13 +42,12 @@ export default async function LogEntryPage({
 
   return (
     <>
-      {" "}
       <JsonLd
         data={generateArticleStructuredData({
           type: "TechArticle",
           title: entry.title,
           description: entry.description,
-          url: `${SITE_URL}/log/${entry.slug}`,
+          url: `${siteUrl}/log/${entry.slug}`,
           datePublished: entry.date,
           tags: entry.tags,
           section: "The log",
@@ -63,12 +55,12 @@ export default async function LogEntryPage({
       />
       <JsonLd
         data={generateBreadcrumbStructuredData([
-          { name: "Home", url: SITE_URL },
-          { name: "The log", url: `${SITE_URL}/writing` },
-          { name: entry.title, url: `${SITE_URL}/log/${entry.slug}` },
+          { name: "Home", url: siteUrl },
+          { name: "The log", url: `${siteUrl}/writing` },
+          { name: entry.title, url: `${siteUrl}/log/${entry.slug}` },
         ])}
       />
-      <Story edition="belmonte" kind="log" slug={slug} />
+      <Story kind="log" slug={slug} />
     </>
   );
 }

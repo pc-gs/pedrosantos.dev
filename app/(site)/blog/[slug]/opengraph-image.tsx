@@ -21,7 +21,7 @@ export default async function Image({
   return new ImageResponse(
     (
       <OgCard
-        eyebrow="Writing"
+        eyebrow="Essay"
         title={post?.title ?? "Writing — Pedro Santos"}
         subtitle={post?.description}
         mark={post?.coWritten ? "co-written · human-edited" : undefined}

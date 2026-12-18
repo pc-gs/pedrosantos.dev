@@ -21,7 +21,7 @@ export default async function Image({
   return new ImageResponse(
     (
       <OgCard
-        eyebrow={`Work · ${project?.period ?? ""}`}
+        eyebrow={`Project · ${project?.period ?? ""}`}
         title={project?.title ?? "Work"}
         subtitle={project?.tagline}
       />
