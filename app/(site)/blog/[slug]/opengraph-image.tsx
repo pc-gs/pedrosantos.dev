@@ -24,7 +24,7 @@ export default async function Image({
         eyebrow="Essay"
         title={post?.title ?? "Writing — Pedro Santos"}
         subtitle={post?.description}
-        mark={post?.coWritten ? "co-written · human-edited" : undefined}
+        mark={post?.coWritten ? "Written with AI assistance" : undefined}
       />
     ),
     OG_SIZE,

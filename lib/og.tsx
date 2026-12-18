@@ -17,7 +17,7 @@ export function OgCard({
   subtitle?: string;
   mark?: string;
 }) {
-  const titleSize = title.length > 64 ? 56 : title.length > 40 ? 70 : 84;
+  const titleSize = title.length > 64 ? 56 : title.length > 28 ? 68 : 84;
   return (
     <div
       style={{
@@ -57,7 +57,7 @@ export function OgCard({
           style={{
             display: "flex",
             fontSize: titleSize,
-            lineHeight: 1.06,
+            lineHeight: 1.16,
             fontWeight: 700,
             letterSpacing: -2,
             lineClamp: 3,
