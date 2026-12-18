@@ -44,7 +44,7 @@ export function Belmonte() {
   const writing = getWriting();
   const recent = writing
     .filter((post) => !post.tags.includes("meta"))
-    .slice(0, 2);
+    .slice(0, 3);
   return (
     <>
       <MelroJourney />

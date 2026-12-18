@@ -11,7 +11,7 @@ export const belmonteWork = [
   ...activeWork,
   ...work.filter((p) => p.status !== "ongoing"),
 ];
-export const belmontePicks = activeWork.slice(0, 2);
+export const belmontePicks = activeWork.slice(0, 3);
 
 export function getWriting() {
   const essays = getAllPosts().filter((post) => !post.draft);

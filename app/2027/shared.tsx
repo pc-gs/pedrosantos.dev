@@ -146,6 +146,15 @@ export function Glyph({ folder = false }: { folder?: boolean }) {
 }
 
 export function AppIcon({ slug }: { slug: string }) {
+  if (slug === "bem-dito")
+    return (
+      <span className="app-icon ico-bem-dito" aria-hidden="true">
+        <svg width="76%" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 6H5v1H3v2H2v5h5v-4H5V9h2zm10 12h2v-1h2v-2h1v-5h-5v4h2v1h-2z" />
+          <path fill="#f1c585" d="M9 11h6v2H9z" />
+        </svg>
+      </span>
+    );
   if (slug === "mira" || slug === "cordel")
     return (
       <Image

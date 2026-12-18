@@ -15,7 +15,7 @@ export function GET() {
   const xml = buildRssFeed({
     title: "Pedro Santos — Writing",
     description:
-      "Essays on building software, co-written with AI and human-edited. Each post shows how it was made.",
+      "Pedro Santos on building software. Essays written with AI assistance include a note on how they were made.",
     items,
     path: "/rss.xml",
   });

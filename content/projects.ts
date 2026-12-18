@@ -2,6 +2,37 @@ import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    slug: "bem-dito",
+    title: "bem-dito",
+    tagline: "A writing companion that explains the fix.",
+    summary:
+      "I’m building and using a macOS app that catches small mistakes as I type. It can explain an English correction in Portuguese, right where I’m writing.",
+    role: "Creator",
+    status: "ongoing",
+    period: "2026 — present",
+    year: 2026,
+    featured: true,
+    order: 0,
+    tags: ["Writing", "Language learning", "AI"],
+    stack: ["Swift", "SwiftUI", "macOS"],
+    links: [],
+    caseStudy: {
+      tldr: "A macOS menu bar app that turns writing corrections into practice.",
+      problem: {
+        thesis: "Every word is spelled correctly.",
+        body: "Take “It depends of the app.” A Portuguese speaker has a good reason to reach for *of*. We say *depende de*. A useful correction shows me where the two languages part ways.",
+      },
+      approach: {
+        thesis: "What can the Mac catch on its own?",
+        body: "Local rules catch familiar patterns like *depends of* and suggest *depends on*. For a second opinion on a sentence, bem-dito can send the changed text to an AI provider I choose after I pause typing.",
+      },
+      outcome: {
+        thesis: "A second chance at the same phrase",
+        body: "The app can turn recurring mistakes into short review exercises. Fill in the gap in “It depends ___ the app” a few days later and the little underline has done something useful beyond fixing one message.",
+      },
+    },
+  },
+  {
     slug: "mira",
     title: "Mira",
     tagline: "Draw on your screen during a call.",
