@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Pencil, RotateCcw, Trash2, Undo2, MousePointer2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 const inks = [
   { name: "Chalk", color: "#fffbea" },
@@ -27,6 +28,7 @@ export function MiraDemo() {
   const [paths, setPaths] = useState(example);
   const pen = useRef<SVGPathElement>(null);
   const active = useRef<number | null>(null);
+  const triedDemo = useRef(false);
 
   // Drawing on the SVG takes focus away from the toolbar.
   useEffect(() => {
@@ -55,7 +57,13 @@ export function MiraDemo() {
   function end(e: PointerEvent<SVGSVGElement>) {
     if (active.current !== e.pointerId) return;
     const d = pen.current?.getAttribute("d");
-    if (d && ink) setPaths((prev) => [...prev, { d, color: ink }]);
+    if (d && ink) {
+      setPaths((prev) => [...prev, { d, color: ink }]);
+      if (!triedDemo.current && d.includes("L")) {
+        triedDemo.current = true;
+        track({ name: "mira_demo_used" });
+      }
+    }
     pen.current?.removeAttribute("d");
     active.current = null;
   }

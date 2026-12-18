@@ -17,6 +17,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 ENV NEXT_PUBLIC_SITE_URL=https://pedrosantos.dev
+ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID
 
 RUN bun run build
 

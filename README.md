@@ -104,11 +104,43 @@ RESEND_FROM_EMAIL=...         # verified Resend domain
 RESEND_TO_EMAIL=...           # where submissions land
 
 NEXT_PUBLIC_SITE_URL=https://pedrosantos.dev
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=  # optional, read at build time
 ```
 
 Nothing here is required to build: without any of it the site prerenders fully;
 only the contact form needs Resend to deliver. The route creates the Resend
 client at request time on purpose, so builds never need the key.
+
+### Umami Cloud
+
+The [Umami Cloud dashboard](https://cloud.umami.is/analytics/eu/websites/bd6c0184-27a8-40b0-ac8e-7aab2d78e8c0)
+uses the EU region. The public website ID is configured as
+`_UMAMI_WEBSITE_ID` in `cloudbuild.yaml`. No API key is needed. To override it, pass
+`--substitutions=_UMAMI_WEBSITE_ID=<website-id>` with each Cloud Build submission.
+The Docker build passes it to Next.js. Changing the runtime environment alone
+won't change pre-rendered pages. A blank ID disables the integration.
+
+Only production builds served on `pedrosantos.dev` or `www.pedrosantos.dev`
+load the script. The loader respects Do Not Track and Global Privacy Control.
+To [exclude your own visits](https://docs.umami.is/docs/exclude-my-own-visits),
+set `localStorage.setItem("umami.disabled", "1")` on the site in each browser.
+
+Page views follow public route changes. Archive searches, filters and fragments
+are excluded. Only simple `utm_source`, `utm_medium` and `utm_campaign` labels
+are kept. Never put personal details in campaign labels. External referrers
+are reduced to their origin.
+
+| Event | When it fires | Properties |
+| --- | --- | --- |
+| `project_view` | Open a project detail page | `project` |
+| `mira_demo_used` | Finish the first pen stroke on a visit to Mira | — |
+| `github_repo_click` | Click a link to a repository under `pc-gs` | `repo` |
+| `article_end` | The end of an essay or note stays visible in the foreground for 3 seconds, once per visit | `kind`, `slug` |
+| `letter_open` | The letter dialog opens, including on `/contact` | — |
+| `letter_sent` | The API confirms Resend accepted the message | — |
+
+No letter fields, drawing coordinates or visitor IDs are passed as event data.
+Run `bun test tests/analytics.test.js` to check the integration without sending events.
 
 ## Deploy — Google Cloud Run
 

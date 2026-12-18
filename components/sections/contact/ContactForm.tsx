@@ -12,6 +12,7 @@ import { RotateCcw, X } from "lucide-react";
 import { CopyAction } from "@/app/2027/copy-action";
 import { Letterhead, Quill, PaperRoll, SealedLetter } from "./LetterArt";
 import { letterSchema } from "@/lib/letter";
+import { track } from "@/lib/analytics";
 import "./stationery.css";
 import "./delivery.css";
 
@@ -145,6 +146,7 @@ export function ContactForm({
     if (!opened || !dialog.current || dialog.current.open) return;
     if (!ticket.current) getStamp();
     dialog.current.showModal();
+    track({ name: "letter_open" });
     if (
       !dialog.current.classList.contains("dispatched") &&
       window.matchMedia("(pointer:fine)").matches
@@ -210,6 +212,7 @@ export function ContactForm({
         return;
       }
       accepted = true;
+      track({ name: "letter_sent" });
       form.current?.reset();
       if (dialog.current) dialog.current.scrollTop = 0;
     } catch (reason) {

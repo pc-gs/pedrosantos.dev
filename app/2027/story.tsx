@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { renderMarkdown } from "@/lib/markdown";
+import { ReadingEnd } from "@/components/site/analytics";
+import { umamiWebsiteId } from "@/lib/analytics";
 import type { Project } from "@/lib/types";
 import { getWriting, belmonteWork, work, dateLabel, type Entry } from "./data";
 import { AppIcon, BelmonteNav } from "./shared";
@@ -106,6 +108,9 @@ function Piece({ item }: { item: Entry }) {
       </div>
       <h1>{item.title}</h1>
       <div className="reader-body" dangerouslySetInnerHTML={{ __html: body }} />
+      {umamiWebsiteId && (
+        <ReadingEnd kind={item.kind} slug={item.slug} />
+      )}
       {assisted && (
         <details className="byline">
           <summary>Written with AI assistance</summary>

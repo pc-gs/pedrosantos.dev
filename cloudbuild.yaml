@@ -1,8 +1,14 @@
+substitutions:
+  # Public ID from the EU website's tracking code, not an API key.
+  _UMAMI_WEBSITE_ID: 'bd6c0184-27a8-40b0-ac8e-7aab2d78e8c0'
+
 steps:
   # 1. Build the container image
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'build'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_UMAMI_WEBSITE_ID=${_UMAMI_WEBSITE_ID}'
       - '-t'
       - 'gcr.io/$PROJECT_ID/pedrosantos-dev:latest'
       - '.'
